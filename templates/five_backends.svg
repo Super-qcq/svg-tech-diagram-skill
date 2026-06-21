@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 820" width="1200" height="820"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="spectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FB7185"/>
+      <stop offset="25%" style="stop-color:#38BDF8"/>
+      <stop offset="55%" style="stop-color:#34D399"/>
+      <stop offset="80%" style="stop-color:#FBBF24"/>
+      <stop offset="100%" style="stop-color:#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title-main   { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle     { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .card-title   { font-size: 18px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .card-sub     { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .section-label{ font-size: 11px; fill: #94A3B8; font-weight: 600; letter-spacing: 0.5px; dominant-baseline: central; }
+    .body-text    { font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .item-text    { font-family: 'SF Mono','Menlo',monospace; font-size: 11px; fill: #E2E8F0; dominant-baseline: central; }
+    .pill-txt     { font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .footer-text  { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-em    { fill: #38BDF8; font-weight: 600; }
+    .spec-label   { font-size: 11px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+  </style>
+  <rect width="1200" height="820" fill="url(#canvasBg)"/>
+
+  <!-- title -->
+  <text x="600" y="42" class="title-main">五个 Backend <tspan class="title-accent">·</tspan> 同一个接口, 五种执行哲学</text>
+  <text x="600" y="72" class="subtitle">从解释执行到硬件虚拟化, 自省能力与执行效率的光谱分布</text>
+
+  <!-- ============ Card 1: Unicorn (rose) ============ -->
+  <g transform="translate(40, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="222" height="500" rx="12"
+          fill="#260B13" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="222" height="5" rx="12" fill="#FB7185"/>
+    <rect x="0" y="3" width="222" height="4" fill="#FB7185"/>
+
+    <text x="20" y="36" class="card-title">Unicorn</text>
+    <rect x="20" y="54" width="100" height="22" rx="11" fill="#450A0A" stroke="#FB7185" stroke-width="0.9"/>
+    <text x="70" y="65" class="pill-txt" fill="#FB7185">解释执行</text>
+
+    <text x="20" y="100" class="section-label">底层引擎</text>
+    <text x="20" y="120" class="body-text">QEMU 2.x TCG</text>
+
+    <text x="20" y="148" class="section-label">执行方式</text>
+    <text x="20" y="168" class="body-text">ARM 指令逐块翻译</text>
+    <text x="20" y="186" class="body-text">为 IR, 再编译为</text>
+    <text x="20" y="204" class="body-text">x86 后执行</text>
+
+    <text x="20" y="234" class="section-label">自省能力</text>
+    <text x="20" y="254" class="body-text" style="fill:#6EE7B7">+ 指令级 Hook</text>
+    <text x="20" y="272" class="body-text" style="fill:#6EE7B7">+ 内存监控 / Trace</text>
+
+    <text x="20" y="302" class="section-label">短板</text>
+    <text x="20" y="322" class="body-text" style="fill:#FCA5A5">x 不支持多线程</text>
+    <text x="20" y="340" class="body-text" style="fill:#FCA5A5">x 老 QEMU 指令兼容</text>
+    <text x="20" y="358" class="body-text" style="fill:#FCA5A5">x 翻译开销最大</text>
+
+    <rect x="20" y="384" width="182" height="32" rx="6" fill="#450A0A" opacity="0.5"/>
+    <text x="111" y="400" class="pill-txt" fill="#FCA5A5" style="font-size:13px">性能 1x  (基准)</text>
+
+    <rect x="20" y="430" width="182" height="50" rx="6" fill="#0B1320"/>
+    <text x="111" y="447" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#FCA5A5; font-weight:600">兜底方案</text>
+    <text x="111" y="465" class="footer-text" text-anchor="middle" style="font-size:11px">其他 Backend 不可用时</text>
+  </g>
+
+  <!-- ============ Card 2: Unicorn2 (cyan) ============ -->
+  <g transform="translate(272, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="222" height="500" rx="12"
+          fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.6"/>
+    <rect x="0" y="0" width="222" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="222" height="4" fill="#38BDF8"/>
+
+    <text x="20" y="36" class="card-title">Unicorn2</text>
+    <rect x="20" y="54" width="120" height="22" rx="11" fill="#082F49" stroke="#38BDF8" stroke-width="0.9"/>
+    <text x="80" y="65" class="pill-txt" fill="#38BDF8">★ 分析首选</text>
+
+    <text x="20" y="100" class="section-label">底层引擎</text>
+    <text x="20" y="120" class="body-text">QEMU 5.x TCG</text>
+
+    <text x="20" y="148" class="section-label">执行方式</text>
+    <text x="20" y="168" class="body-text">同 Unicorn, 但 TB</text>
+    <text x="20" y="186" class="body-text">Cache 与上下文切</text>
+    <text x="20" y="204" class="body-text">换均经过优化</text>
+
+    <text x="20" y="234" class="section-label">自省能力</text>
+    <text x="20" y="254" class="body-text" style="fill:#6EE7B7">+ Hook / Trace 全</text>
+    <text x="20" y="272" class="body-text" style="fill:#6EE7B7">+ 协作式多线程</text>
+
+    <text x="20" y="302" class="section-label">短板</text>
+    <text x="20" y="322" class="body-text" style="fill:#FCA5A5">x 仍是解释执行</text>
+    <text x="20" y="340" class="body-text" style="fill:#FCA5A5">x 性能不及 JIT</text>
+    <text x="20" y="358" class="body-text" style="fill:#FCA5A5">x 重生产场景吃力</text>
+
+    <rect x="20" y="384" width="182" height="32" rx="6" fill="#082F49" opacity="0.5"/>
+    <text x="111" y="400" class="pill-txt" fill="#7DD3FC" style="font-size:13px">性能 1.2x</text>
+
+    <rect x="20" y="430" width="182" height="50" rx="6" fill="#0B1320"/>
+    <text x="111" y="447" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#7DD3FC; font-weight:600">默认推荐</text>
+    <text x="111" y="465" class="footer-text" text-anchor="middle" style="font-size:11px">日常逆向 / 调试 / 补环境</text>
+  </g>
+
+  <!-- ============ Card 3: Dynarmic (emerald) ============ -->
+  <g transform="translate(504, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="222" height="500" rx="12"
+          fill="#0A1F14" stroke="#34D399" stroke-width="1.6"/>
+    <rect x="0" y="0" width="222" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="222" height="4" fill="#34D399"/>
+
+    <text x="20" y="36" class="card-title">Dynarmic</text>
+    <rect x="20" y="54" width="120" height="22" rx="11" fill="#064E3B" stroke="#34D399" stroke-width="0.9"/>
+    <text x="80" y="65" class="pill-txt" fill="#6EE7B7">✓ 生产王者</text>
+
+    <text x="20" y="100" class="section-label">底层引擎</text>
+    <text x="20" y="120" class="body-text">JIT 动态重编译</text>
+
+    <text x="20" y="148" class="section-label">执行方式</text>
+    <text x="20" y="168" class="body-text">跨基本块编译,</text>
+    <text x="20" y="186" class="body-text">寄存器分配 / 内联</text>
+    <text x="20" y="204" class="body-text">/ 死代码消除</text>
+
+    <text x="20" y="234" class="section-label">自省能力</text>
+    <text x="20" y="254" class="body-text" style="fill:#FCA5A5">- 无指令级 Hook</text>
+    <text x="20" y="272" class="body-text" style="fill:#FCA5A5">- 无内存监控/Trace</text>
+
+    <text x="20" y="302" class="section-label">短板</text>
+    <text x="20" y="322" class="body-text" style="fill:#FCA5A5">x 编译冷启动延迟</text>
+    <text x="20" y="340" class="body-text" style="fill:#FCA5A5">x 调试体验差</text>
+    <text x="20" y="358" class="body-text" style="fill:#FCA5A5">x 不能做算法分析</text>
+
+    <rect x="20" y="384" width="182" height="32" rx="6" fill="#064E3B" opacity="0.6"/>
+    <text x="111" y="400" class="pill-txt" fill="#6EE7B7" style="font-size:13px">性能 30~40x</text>
+
+    <rect x="20" y="430" width="182" height="50" rx="6" fill="#0B1320"/>
+    <text x="111" y="447" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#6EE7B7; font-weight:600">高并发签名服务</text>
+    <text x="111" y="465" class="footer-text" text-anchor="middle" style="font-size:11px">单线程 ~330 QPS</text>
+  </g>
+
+  <!-- ============ Card 4: HypervisorBackend (amber) ============ -->
+  <g transform="translate(736, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="222" height="500" rx="12"
+          fill="#2A1F08" stroke="#FBBF24" stroke-width="1.6"/>
+    <rect x="0" y="0" width="222" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="222" height="4" fill="#FBBF24"/>
+
+    <text x="20" y="36" class="card-title">Hypervisor</text>
+    <rect x="20" y="54" width="120" height="22" rx="11" fill="#422006" stroke="#FBBF24" stroke-width="0.9"/>
+    <text x="80" y="65" class="pill-txt" fill="#FBBF24">★ macOS 加速</text>
+
+    <text x="20" y="100" class="section-label">底层引擎</text>
+    <text x="20" y="120" class="body-text">Hypervisor.framework</text>
+
+    <text x="20" y="148" class="section-label">执行方式</text>
+    <text x="20" y="168" class="body-text">Apple Silicon 上</text>
+    <text x="20" y="186" class="body-text">ARM 指令直接走 CPU,</text>
+    <text x="20" y="204" class="body-text">特权指令 VM Exit</text>
+
+    <text x="20" y="234" class="section-label">自省能力</text>
+    <text x="20" y="254" class="body-text" style="fill:#FCA5A5">- 无指令级 Hook</text>
+    <text x="20" y="272" class="body-text" style="fill:#FCA5A5">- 调试能力极有限</text>
+
+    <text x="20" y="302" class="section-label">短板</text>
+    <text x="20" y="322" class="body-text" style="fill:#FCA5A5">x 仅限 macOS + M 系列</text>
+    <text x="20" y="340" class="body-text" style="fill:#FCA5A5">x 仅 ARM64 / 不支持 32</text>
+    <text x="20" y="358" class="body-text" style="fill:#FCA5A5">x Intel Mac 完全不可用</text>
+
+    <rect x="20" y="384" width="182" height="32" rx="6" fill="#422006" opacity="0.6"/>
+    <text x="111" y="400" class="pill-txt" fill="#FCD34D" style="font-size:13px">性能 50~200x</text>
+
+    <rect x="20" y="430" width="182" height="50" rx="6" fill="#0B1320"/>
+    <text x="111" y="447" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#FCD34D; font-weight:600">M 芯片开发机</text>
+    <text x="111" y="465" class="footer-text" text-anchor="middle" style="font-size:11px">本地快速验证</text>
+  </g>
+
+  <!-- ============ Card 5: KvmBackend (violet) ============ -->
+  <g transform="translate(968, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="192" height="500" rx="12"
+          fill="#1F1240" stroke="#A78BFA" stroke-width="1.6"/>
+    <rect x="0" y="0" width="192" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="192" height="4" fill="#A78BFA"/>
+
+    <text x="20" y="36" class="card-title">KVM</text>
+    <rect x="20" y="54" width="120" height="22" rx="11" fill="#2E1065" stroke="#A78BFA" stroke-width="0.9"/>
+    <text x="80" y="65" class="pill-txt" fill="#C4B5FD">◆ 服务器端</text>
+
+    <text x="20" y="100" class="section-label">底层引擎</text>
+    <text x="20" y="120" class="body-text">/dev/kvm</text>
+
+    <text x="20" y="148" class="section-label">执行方式</text>
+    <text x="20" y="168" class="body-text">ARM Linux 上利用</text>
+    <text x="20" y="186" class="body-text">内核虚拟化,</text>
+    <text x="20" y="204" class="body-text">代码原生执行</text>
+
+    <text x="20" y="234" class="section-label">自省能力</text>
+    <text x="20" y="254" class="body-text" style="fill:#FCA5A5">- 无指令级 Hook</text>
+    <text x="20" y="272" class="body-text" style="fill:#FCA5A5">- 调试能力极有限</text>
+
+    <text x="20" y="302" class="section-label">短板</text>
+    <text x="20" y="322" class="body-text" style="fill:#FCA5A5">x 需 ARM Linux 服务器</text>
+    <text x="20" y="340" class="body-text" style="fill:#FCA5A5">x x86 服务器不可用</text>
+    <text x="20" y="358" class="body-text" style="fill:#FCA5A5">x 部署门槛偏高</text>
+
+    <rect x="20" y="384" width="152" height="32" rx="6" fill="#2E1065" opacity="0.6"/>
+    <text x="96" y="400" class="pill-txt" fill="#C4B5FD" style="font-size:13px">性能 50~200x</text>
+
+    <rect x="20" y="430" width="152" height="50" rx="6" fill="#0B1320"/>
+    <text x="96" y="447" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#C4B5FD; font-weight:600">Graviton/鲲鹏</text>
+    <text x="96" y="465" class="footer-text" text-anchor="middle" style="font-size:11px">最高吞吐部署</text>
+  </g>
+
+  <!-- spectrum bar: introspection vs performance -->
+  <g transform="translate(40, 650)">
+    <text x="0" y="0" class="section-label" style="font-size:13px; fill:#F1F5F9">光谱: 左端最强自省, 右端最强性能</text>
+
+    <rect x="0" y="20" width="1120" height="22" rx="11" fill="url(#spectrum)" opacity="0.85"/>
+
+    <g>
+      <line x1="60" y1="14" x2="60" y2="48" stroke="#FB7185" stroke-width="1.2"/>
+      <text x="60" y="62" class="spec-label" fill="#FB7185">Unicorn</text>
+      <text x="60" y="78" class="spec-label" style="font-size:10px; fill:#94A3B8">基准</text>
+    </g>
+    <g>
+      <line x1="290" y1="14" x2="290" y2="48" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="290" y="62" class="spec-label" fill="#38BDF8">Unicorn2</text>
+      <text x="290" y="78" class="spec-label" style="font-size:10px; fill:#94A3B8">分析首选</text>
+    </g>
+    <g>
+      <line x1="620" y1="14" x2="620" y2="48" stroke="#34D399" stroke-width="1.2"/>
+      <text x="620" y="62" class="spec-label" fill="#6EE7B7">Dynarmic</text>
+      <text x="620" y="78" class="spec-label" style="font-size:10px; fill:#94A3B8">JIT 编译</text>
+    </g>
+    <g>
+      <line x1="900" y1="14" x2="900" y2="48" stroke="#FBBF24" stroke-width="1.2"/>
+      <text x="900" y="62" class="spec-label" fill="#FCD34D">Hypervisor</text>
+      <text x="900" y="78" class="spec-label" style="font-size:10px; fill:#94A3B8">硬件虚拟化</text>
+    </g>
+    <g>
+      <line x1="1080" y1="14" x2="1080" y2="48" stroke="#A78BFA" stroke-width="1.2"/>
+      <text x="1080" y="62" class="spec-label" fill="#C4B5FD">KVM</text>
+      <text x="1080" y="78" class="spec-label" style="font-size:10px; fill:#94A3B8">服务器端</text>
+    </g>
+
+    <text x="0" y="115" class="section-label" style="fill:#F87171">完整自省 / 慢</text>
+    <text x="1120" y="115" class="section-label" style="fill:#A78BFA; text-anchor:end">无自省 / 近原生</text>
+  </g>
+
+  <!-- bottom takeaway -->
+  <text x="600" y="800" class="footer-text" text-anchor="middle">
+    <tspan class="footer-em">心法: </tspan>不是选最快的, 而是选刚好够用的, 多余的能力都是负担
+  </text>
+</svg>

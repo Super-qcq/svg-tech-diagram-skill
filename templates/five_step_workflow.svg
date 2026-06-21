@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 1180" width="1600" height="1180"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 32px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 17px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .step-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 20px; font-weight: 700; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .step-title { font-size: 24px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .step-tagline { font-size: 14px; dominant-baseline: central; font-style: italic; }
+    .col-header { font-size: 13px; fill: #94A3B8; dominant-baseline: central; font-weight: 700; letter-spacing: 2px; }
+    .col-text { font-size: 16px; fill: #E2E8F0; dominant-baseline: central; }
+    .col-mono { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; fill: #A5F3FC; dominant-baseline: central; }
+    .footer-rule { font-size: 16px; fill: #CBD5E1; dominant-baseline: central; text-anchor: middle; }
+    .footer-em { fill: #38BDF8; font-weight: 700; }
+  </style>
+  <rect width="1600" height="1180" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="800" y="56" class="title-main">逆向工作流五步法 · <tspan class="title-accent">每一步都有明确的输入与产出</tspan></text>
+  <text x="800" y="94" class="subtitle">静态定位 → 动态验证 → 深入分析 → 交叉验证 → 独立复现 · 全系列实战章节复用的认知锚点</text>
+
+  <!-- Card layout: x=60, w=1480, h=160, gap 14. Cards start y=130 -->
+  <!-- Inner columns at offsets: title col 0-300; cols at 320, 720, 1120 with width 380 each -->
+
+  <!-- ===== Step 1: 静态定位 (Cyan) ===== -->
+  <g transform="translate(60, 130)">
+    <rect x="0" y="0" width="1480" height="160" rx="12" fill="#0F1E2E" stroke="#1E3A5F" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1480" height="6" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="1480" height="4" fill="#38BDF8"/>
+    <!-- left title block -->
+    <circle cx="50" cy="50" r="22" fill="#38BDF8"/>
+    <text x="50" y="50" class="step-num">1</text>
+    <text x="84" y="50" class="step-title">静态定位</text>
+    <text x="84" y="84" class="step-tagline" fill="#7DD3FC">"先看见，再动手"</text>
+    <text x="84" y="120" class="col-text" style="fill:#CBD5E1;font-size:14px">从 APK 中找到</text>
+    <text x="84" y="140" class="col-text" style="fill:#CBD5E1;font-size:14px">关键类与方法签名</text>
+    <!-- divider -->
+    <line x1="320" y1="24" x2="320" y2="136" stroke="#1E3A5F" stroke-width="1"/>
+    <!-- 输入 column -->
+    <text x="340" y="36" class="col-header">输入</text>
+    <text x="340" y="74" class="col-text">APK 文件 + 业务关键字</text>
+    <rect x="340" y="92" width="360" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="354" y="106" class="col-mono">encrypt · login · sign · cipher</text>
+    <text x="340" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">业务侧推断 + 资源串搜</text>
+    <line x1="720" y1="24" x2="720" y2="136" stroke="#1E3A5F" stroke-width="1"/>
+    <!-- 工具 column -->
+    <text x="740" y="36" class="col-header">工具</text>
+    <text x="740" y="74" class="col-text" style="font-weight:600">jadx (-gui)</text>
+    <text x="740" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">反编译 dex → Java；交叉引用</text>
+    <text x="740" y="122" class="col-text" style="fill:#CBD5E1;font-size:13px">全局搜索；反混淆映射</text>
+    <line x1="1120" y1="24" x2="1120" y2="136" stroke="#1E3A5F" stroke-width="1"/>
+    <!-- 输出 column -->
+    <text x="1140" y="36" class="col-header">输出</text>
+    <text x="1140" y="74" class="col-text">完整类名 + 方法签名</text>
+    <rect x="1140" y="92" width="320" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="1154" y="106" class="col-mono" style="font-size:12px">com.x.AesUtils.encrypt(String,String)</text>
+    <text x="1140" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">→ 喂给步骤 2</text>
+  </g>
+  <line x1="800" y1="290" x2="800" y2="312" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ===== Step 2: 动态验证 (Violet) ===== -->
+  <g transform="translate(60, 320)">
+    <rect x="0" y="0" width="1480" height="160" rx="12" fill="#1A1333" stroke="#3B1D7A" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1480" height="6" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="1480" height="4" fill="#A78BFA"/>
+    <circle cx="50" cy="50" r="22" fill="#A78BFA"/>
+    <text x="50" y="50" class="step-num">2</text>
+    <text x="84" y="50" class="step-title">动态验证</text>
+    <text x="84" y="84" class="step-tagline" fill="#C4B5FD">"看到运行时真值"</text>
+    <text x="84" y="120" class="col-text" style="fill:#CBD5E1;font-size:14px">让目标方法跑起来，</text>
+    <text x="84" y="140" class="col-text" style="fill:#CBD5E1;font-size:14px">打印参数与返回</text>
+    <line x1="320" y1="24" x2="320" y2="136" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="340" y="36" class="col-header">输入</text>
+    <text x="340" y="74" class="col-text">类名 + 方法签名（步骤 1）</text>
+    <text x="340" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">+ 触发该方法的业务路径</text>
+    <text x="340" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">（登录、刷新、点击 X）</text>
+    <line x1="720" y1="24" x2="720" y2="136" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="740" y="36" class="col-header">工具</text>
+    <text x="740" y="74" class="col-text" style="font-weight:600">Frida + Java Hook</text>
+    <rect x="740" y="92" width="360" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="754" y="106" class="col-mono" style="font-size:13px">Java.use(...).fn.implementation</text>
+    <text x="740" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">第 03/04 篇详细讲</text>
+    <line x1="1120" y1="24" x2="1120" y2="136" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="1140" y="36" class="col-header">输出</text>
+    <text x="1140" y="74" class="col-text">运行时参数 / 返回值快照</text>
+    <text x="1140" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">→ 看到明文/密钥/明文摘要</text>
+    <text x="1140" y="138" class="col-text" style="fill:#C4B5FD;font-size:13px;font-weight:600">90% 案例到此即可破解</text>
+  </g>
+  <line x1="800" y1="480" x2="800" y2="502" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ===== Step 3: 深入分析 (Amber) ===== -->
+  <g transform="translate(60, 510)">
+    <rect x="0" y="0" width="1480" height="160" rx="12" fill="#2A1F08" stroke="#78350F" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1480" height="6" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="1480" height="4" fill="#FBBF24"/>
+    <circle cx="50" cy="50" r="22" fill="#FBBF24"/>
+    <text x="50" y="50" class="step-num">3</text>
+    <text x="84" y="50" class="step-title">深入分析</text>
+    <text x="84" y="84" class="step-tagline" fill="#FCD34D">"Java 不够，下到 Native"</text>
+    <text x="84" y="120" class="col-text" style="fill:#CBD5E1;font-size:14px">关键逻辑在 SO 里时</text>
+    <text x="84" y="140" class="col-text" style="fill:#CBD5E1;font-size:14px">找函数偏移与参数布局</text>
+    <line x1="320" y1="24" x2="320" y2="136" stroke="#78350F" stroke-width="1"/>
+    <text x="340" y="36" class="col-header">输入</text>
+    <text x="340" y="74" class="col-text">从 APK / 设备拉出的 SO</text>
+    <rect x="340" y="92" width="360" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="354" y="106" class="col-mono" style="font-size:12px">adb pull /data/app/.../lib/arm64/libxxx.so</text>
+    <text x="340" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">+ 步骤 2 看到的 native 方法名</text>
+    <line x1="720" y1="24" x2="720" y2="136" stroke="#78350F" stroke-width="1"/>
+    <text x="740" y="36" class="col-header">工具</text>
+    <text x="740" y="74" class="col-text" style="font-weight:600">IDA Pro / Ghidra</text>
+    <text x="740" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">反汇编 + Hex-Rays 伪 C 代码</text>
+    <text x="740" y="122" class="col-text" style="fill:#CBD5E1;font-size:13px">交叉引用 / 字符串溯源</text>
+    <line x1="1120" y1="24" x2="1120" y2="136" stroke="#78350F" stroke-width="1"/>
+    <text x="1140" y="36" class="col-header">输出</text>
+    <text x="1140" y="74" class="col-text">函数偏移 + 参数结构</text>
+    <rect x="1140" y="92" width="320" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="1154" y="106" class="col-mono" style="font-size:12px">offset 0x12340 · (char*, int, char*)</text>
+    <text x="1140" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">→ 喂给步骤 4 Native Hook</text>
+  </g>
+  <line x1="800" y1="670" x2="800" y2="692" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ===== Step 4: 交叉验证 (Fuchsia) ===== -->
+  <g transform="translate(60, 700)">
+    <rect x="0" y="0" width="1480" height="160" rx="12" fill="#2D1B3D" stroke="#581C87" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1480" height="6" rx="12" fill="#D946EF"/>
+    <rect x="0" y="3" width="1480" height="4" fill="#D946EF"/>
+    <circle cx="50" cy="50" r="22" fill="#D946EF"/>
+    <text x="50" y="50" class="step-num">4</text>
+    <text x="84" y="50" class="step-title">交叉验证</text>
+    <text x="84" y="84" class="step-tagline" fill="#E879F9">"静态结论 ≡ 运行时行为？"</text>
+    <text x="84" y="120" class="col-text" style="fill:#CBD5E1;font-size:14px">用 Native Hook + 抓包</text>
+    <text x="84" y="140" class="col-text" style="fill:#CBD5E1;font-size:14px">同时验证两侧一致</text>
+    <line x1="320" y1="24" x2="320" y2="136" stroke="#581C87" stroke-width="1"/>
+    <text x="340" y="36" class="col-header">输入</text>
+    <text x="340" y="74" class="col-text">偏移地址（步骤 3）</text>
+    <text x="340" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">+ 网络流量 + Hook 输出</text>
+    <text x="340" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">需先用 Frida 绕 SSL Pinning</text>
+    <line x1="720" y1="24" x2="720" y2="136" stroke="#581C87" stroke-width="1"/>
+    <text x="740" y="36" class="col-header">工具</text>
+    <text x="740" y="74" class="col-text" style="font-weight:600">Frida Native + mitmproxy / Charles</text>
+    <rect x="740" y="92" width="360" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="754" y="106" class="col-mono" style="font-size:13px">Interceptor.attach(base.add(off), …)</text>
+    <text x="740" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">第 06 / 09 篇详细讲</text>
+    <line x1="1120" y1="24" x2="1120" y2="136" stroke="#581C87" stroke-width="1"/>
+    <text x="1140" y="36" class="col-header">输出</text>
+    <text x="1140" y="74" class="col-text">"算法理解 = 实测密文"</text>
+    <text x="1140" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">两侧对得上 → 进步骤 5</text>
+    <text x="1140" y="138" class="col-text" style="fill:#FB7185;font-size:13px;font-weight:600">对不上 → 退回步骤 3 检查</text>
+  </g>
+  <line x1="800" y1="860" x2="800" y2="882" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ===== Step 5: 独立复现 (Emerald) ===== -->
+  <g transform="translate(60, 890)">
+    <rect x="0" y="0" width="1480" height="160" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1480" height="6" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="1480" height="4" fill="#34D399"/>
+    <circle cx="50" cy="50" r="22" fill="#34D399"/>
+    <text x="50" y="50" class="step-num">5</text>
+    <text x="84" y="50" class="step-title">独立复现</text>
+    <text x="84" y="84" class="step-tagline" fill="#86EFAC">"脱离 App 也能算出同样结果"</text>
+    <text x="84" y="120" class="col-text" style="fill:#CBD5E1;font-size:14px">用纯代码重写算法</text>
+    <text x="84" y="140" class="col-text" style="fill:#CBD5E1;font-size:14px">完成"理解 → 拥有"</text>
+    <line x1="320" y1="24" x2="320" y2="136" stroke="#065F46" stroke-width="1"/>
+    <text x="340" y="36" class="col-header">输入</text>
+    <text x="340" y="74" class="col-text">已验证的算法理解</text>
+    <text x="340" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">+ 步骤 4 的样本（明文 / 密文 / 密钥）</text>
+    <text x="340" y="138" class="col-text" style="fill:#CBD5E1;font-size:13px">用做单元测试的 ground truth</text>
+    <line x1="720" y1="24" x2="720" y2="136" stroke="#065F46" stroke-width="1"/>
+    <text x="740" y="36" class="col-header">工具</text>
+    <text x="740" y="74" class="col-text" style="font-weight:600">Python / Node.js + Frida RPC</text>
+    <text x="740" y="100" class="col-text" style="fill:#CBD5E1;font-size:13px">纯代码：算法库（PyCryptodome 等）</text>
+    <text x="740" y="122" class="col-text" style="fill:#CBD5E1;font-size:13px">RPC 兜底：把 App 当算法服务（第 27 篇）</text>
+    <line x1="1120" y1="24" x2="1120" y2="136" stroke="#065F46" stroke-width="1"/>
+    <text x="1140" y="36" class="col-header">输出</text>
+    <text x="1140" y="74" class="col-text">独立可调用的加密函数</text>
+    <rect x="1140" y="92" width="320" height="28" rx="5" fill="#020617" stroke="#065F46" stroke-width="1"/>
+    <text x="1154" y="106" class="col-mono" style="fill:#86EFAC;font-size:13px">my_encrypt(text) ≡ App.encrypt(text)</text>
+    <text x="1140" y="138" class="col-text" style="fill:#34D399;font-size:13px;font-weight:600">✓ 任务完成</text>
+  </g>
+
+  <!-- Footer rule -->
+  <g transform="translate(60, 1080)">
+    <rect x="0" y="0" width="1480" height="68" rx="10" fill="#0F1E2E" stroke="#334155" stroke-width="1.2"/>
+    <text x="740" y="28" class="footer-rule">
+      <tspan class="footer-em">迭代规律 ▸</tspan>
+      <tspan>  90% 案例做到 ② 即破；纯 Java App 跳过 ③④；纯 Native 加密 ②③④ 反复迭代</tspan>
+    </text>
+    <text x="740" y="52" class="footer-rule" style="fill:#94A3B8;font-size:13px;font-style:italic">每次进入下一步前，确保上一步的输出是真实的（截图 / 日志 / 文件）— 这是不踩"自欺"陷阱的关键</text>
+  </g>
+
+</svg>

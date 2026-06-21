@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1400 1080" width="1400" height="1080"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main { font-size: 28px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 15px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .card-title { font-size: 18px; font-weight: 700; dominant-baseline: central; }
+    .card-sub { font-size: 13px; fill: #94A3B8; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; fill: #FCD34D; dominant-baseline: central; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #94A3B8; font-style: italic; dominant-baseline: central; }
+    .axis-label { font-size: 15px; font-weight: 700; letter-spacing: 0.4px; dominant-baseline: central; }
+    .axis-sub { font-size: 12px; fill: #94A3B8; dominant-baseline: central; }
+    .node-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 19px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+    .row-cell { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; text-anchor: middle; dominant-baseline: central; }
+    .row-head { font-size: 12px; fill: #94A3B8; text-anchor: middle; dominant-baseline: central; font-weight: 700; letter-spacing: 0.4px; }
+    .footer-text { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+  </style>
+  <rect width="1400" height="1080" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="700" y="46" class="title-main">ZigZag 编码<tspan class="title-accent"> · </tspan>把负数交织到自然数</text>
+  <text x="700" y="82" class="subtitle">让小负数也能享受 Varint 的紧凑编码 — 否则 int32 的 -1 = 0xFFFFFFFF 会占 10 字节</text>
+
+  <!-- ============ TOP LEFT: 公式卡 (统一 Cyan accent) ============ -->
+  <g transform="translate(60, 120)">
+    <rect x="0" y="0" width="620" height="180" rx="14" fill="#0F1E2E" stroke="#334155" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="620" height="5" rx="14" fill="#38BDF8"/>
+
+    <text x="20" y="36" class="card-title" fill="#7DD3FC">编码与解码公式</text>
+    <text x="20" y="60" class="card-sub">XOR 运算把负数的符号位反转, 自动产生 0/1/2/3/... 交替</text>
+
+    <rect x="20" y="80" width="580" height="24" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="32" y="92" class="code"><tspan fill="#A5F3FC">sint32</tspan>: ZigZag(n) = (n &lt;&lt; 1) ^ (n &gt;&gt; 31)</text>
+    <text x="450" y="92" class="code-comment">// 算术右移</text>
+
+    <rect x="20" y="108" width="580" height="24" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="32" y="120" class="code"><tspan fill="#A5F3FC">sint64</tspan>: ZigZag(n) = (n &lt;&lt; 1) ^ (n &gt;&gt; 63)</text>
+    <text x="450" y="120" class="code-comment">// 算术右移</text>
+
+    <rect x="20" y="136" width="580" height="24" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="32" y="148" class="code"><tspan fill="#7DD3FC">解码</tspan>: 原始值 = (encoded &gt;&gt;&gt; 1) ^ -(encoded &amp; 1)</text>
+  </g>
+
+  <!-- ============ TOP RIGHT: 对比卡 (中性外壳, 内部用 Rose/Emerald 语义化) ============ -->
+  <g transform="translate(720, 120)">
+    <rect x="0" y="0" width="620" height="180" rx="14" fill="#0F1E2E" stroke="#334155" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="620" height="5" rx="14" fill="#38BDF8"/>
+
+    <text x="20" y="36" class="card-title" fill="#7DD3FC">为什么不能直接用 int32 ?</text>
+    <text x="20" y="60" class="card-sub">直接 Varint 编码 -1 会占满全 32 位的 1, 浪费 9 字节</text>
+
+    <rect x="20" y="80" width="580" height="36" rx="6" fill="#2E1421" stroke="#FB7185" stroke-width="1"/>
+    <text x="32" y="98" class="code" fill="#FDA4AF">int32 -1</text>
+    <text x="150" y="98" class="code" fill="#FCD34D">= 0xFFFFFFFF</text>
+    <text x="320" y="98" class="code" fill="#FCD34D">→ Varint <tspan fill="#FDA4AF" font-weight="700">10 字节</tspan></text>
+
+    <rect x="20" y="124" width="580" height="36" rx="6" fill="#0F2A1F" stroke="#34D399" stroke-width="1"/>
+    <text x="32" y="142" class="code" fill="#6EE7B7">sint32 -1</text>
+    <text x="150" y="142" class="code" fill="#FCD34D">→ ZigZag = 1</text>
+    <text x="320" y="142" class="code" fill="#FCD34D">→ Varint <tspan fill="#6EE7B7" font-weight="700">1 字节</tspan></text>
+  </g>
+
+  <!-- ============ MIDDLE: TWO-AXIS visualization (NO badges, curves only) ============ -->
+  <text x="60" y="362" class="axis-label" fill="#E2E8F0">原始整数</text>
+  <text x="60" y="384" class="axis-sub">.proto 中声明 sint32</text>
+
+  <!-- Top axis line -->
+  <line x1="160" y1="430" x2="1340" y2="430" stroke="#475569" stroke-width="2"/>
+
+  <!-- 7 top nodes : -3 -2 -1 0 +1 +2 +3 -->
+  <g>
+    <circle cx="200" cy="430" r="34" fill="#2E1421" stroke="#FB7185" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="200" y="430" class="node-num" fill="#FDA4AF">-3</text>
+  </g>
+  <g>
+    <circle cx="380" cy="430" r="34" fill="#2E1421" stroke="#FB7185" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="380" y="430" class="node-num" fill="#FDA4AF">-2</text>
+  </g>
+  <g>
+    <circle cx="560" cy="430" r="34" fill="#2E1421" stroke="#FB7185" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="560" y="430" class="node-num" fill="#FDA4AF">-1</text>
+  </g>
+  <g>
+    <circle cx="740" cy="430" r="36" fill="#2A1F08" stroke="#FBBF24" stroke-width="2.8" filter="url(#glow)"/>
+    <text x="740" y="430" class="node-num" fill="#FCD34D">0</text>
+  </g>
+  <g>
+    <circle cx="920" cy="430" r="34" fill="#0F2A1F" stroke="#34D399" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="920" y="430" class="node-num" fill="#6EE7B7">+1</text>
+  </g>
+  <g>
+    <circle cx="1100" cy="430" r="34" fill="#0F2A1F" stroke="#34D399" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="1100" y="430" class="node-num" fill="#6EE7B7">+2</text>
+  </g>
+  <g>
+    <circle cx="1280" cy="430" r="34" fill="#0F2A1F" stroke="#34D399" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="1280" y="430" class="node-num" fill="#6EE7B7">+3</text>
+  </g>
+
+  <!-- ============ Zigzag bezier curves — staggered depths, curves are the primary mapping indicator ============ -->
+  <!-- Curves go from top node bottom edge (y=464) to bottom node top edge (y=646) -->
+  <!-- Staggered control point depths to avoid bunching -->
+
+  <!-- 0 → 0 : Amber anchor curve (most prominent, deepest dip) -->
+  <path d="M 740 464 C 740 620, 200 620, 200 646"
+        stroke="#FBBF24" stroke-width="3" fill="none" opacity="0.95"/>
+
+  <!-- -3 → 5 (shallowest depth 504) -->
+  <path d="M 200 464 C 200 504, 1100 504, 1100 646"
+        stroke="#FB7185" stroke-width="2.4" fill="none" opacity="0.85"/>
+  <!-- -2 → 3 (depth 528) -->
+  <path d="M 380 464 C 380 528, 740 528, 740 646"
+        stroke="#FB7185" stroke-width="2.4" fill="none" opacity="0.85"/>
+  <!-- -1 → 1 (depth 552) -->
+  <path d="M 560 464 C 560 552, 380 552, 380 646"
+        stroke="#FB7185" stroke-width="2.4" fill="none" opacity="0.85"/>
+
+  <!-- +1 → 2 (depth 576) -->
+  <path d="M 920 464 C 920 576, 560 576, 560 646"
+        stroke="#34D399" stroke-width="2.4" fill="none" opacity="0.85"/>
+  <!-- +2 → 4 (depth 548) -->
+  <path d="M 1100 464 C 1100 548, 920 548, 920 646"
+        stroke="#34D399" stroke-width="2.4" fill="none" opacity="0.85"/>
+  <!-- +3 → 6 (nearly straight, depth 510) -->
+  <path d="M 1280 464 C 1280 510, 1280 600, 1280 646"
+        stroke="#34D399" stroke-width="2.4" fill="none" opacity="0.85"/>
+
+  <!-- Bottom axis label -->
+  <text x="60" y="690" class="axis-label" fill="#E2E8F0">ZigZag 编码</text>
+  <text x="60" y="712" class="axis-sub">实际写入 Varint 的无符号值</text>
+
+  <!-- Bottom axis line -->
+  <line x1="160" y1="680" x2="1340" y2="680" stroke="#475569" stroke-width="2"/>
+
+  <!-- 7 bottom nodes : 0 1 2 3 4 5 6 -->
+  <g>
+    <circle cx="200" cy="680" r="36" fill="#2A1F08" stroke="#FBBF24" stroke-width="2.8" filter="url(#glow)"/>
+    <text x="200" y="680" class="node-num" fill="#FCD34D">0</text>
+  </g>
+  <g>
+    <circle cx="380" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="380" y="680" class="node-num" fill="#7DD3FC">1</text>
+  </g>
+  <g>
+    <circle cx="560" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="560" y="680" class="node-num" fill="#7DD3FC">2</text>
+  </g>
+  <g>
+    <circle cx="740" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="740" y="680" class="node-num" fill="#7DD3FC">3</text>
+  </g>
+  <g>
+    <circle cx="920" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="920" y="680" class="node-num" fill="#7DD3FC">4</text>
+  </g>
+  <g>
+    <circle cx="1100" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="1100" y="680" class="node-num" fill="#7DD3FC">5</text>
+  </g>
+  <g>
+    <circle cx="1280" cy="680" r="34" fill="#0F1E2E" stroke="#38BDF8" stroke-width="2.6" filter="url(#softShadow)"/>
+    <text x="1280" y="680" class="node-num" fill="#7DD3FC">6</text>
+  </g>
+
+  <!-- ============ EXTREME values extension card (统一 Cyan accent) ============ -->
+  <g transform="translate(60, 800)">
+    <rect x="0" y="0" width="1280" height="120" rx="14" fill="#0F1E2E" stroke="#334155" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1280" height="5" rx="14" fill="#38BDF8"/>
+
+    <text x="20" y="30" class="card-title" fill="#7DD3FC" style="font-size:16px">规则在大值上继续 — 边界 ±64 处刚好换字节</text>
+    <text x="20" y="50" class="card-sub">所有 |n| ≤ 63 的 sint32 都只占 1 字节; 越过 ±64 后开始变 2 字节 (因为 ZigZag 进入 ≥ 128 的范围)</text>
+
+    <!-- two pair groups side by side, well-separated -->
+    <!-- Pair 1: -64 → 127 (still 1 byte) -->
+    <g transform="translate(80, 72)">
+      <rect x="0" y="0" width="100" height="36" rx="8" fill="#2E1421" stroke="#FB7185" stroke-width="1.4"/>
+      <text x="50" y="18" class="row-cell" fill="#FDA4AF" font-size="15" font-weight="700">-64</text>
+      <text x="120" y="18" class="row-cell" fill="#94A3B8" font-size="18">→</text>
+      <rect x="146" y="0" width="100" height="36" rx="8" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.4"/>
+      <text x="196" y="18" class="row-cell" fill="#7DD3FC" font-size="15" font-weight="700">127</text>
+      <rect x="260" y="6" width="120" height="24" rx="12" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+      <text x="320" y="18" class="row-cell" fill="#6EE7B7" font-size="12" font-weight="700">Varint 1 字节</text>
+    </g>
+
+    <!-- Pair 2: +64 → 128 (now 2 bytes — boundary) -->
+    <g transform="translate(720, 72)">
+      <rect x="0" y="0" width="100" height="36" rx="8" fill="#0F2A1F" stroke="#34D399" stroke-width="1.4"/>
+      <text x="50" y="18" class="row-cell" fill="#6EE7B7" font-size="15" font-weight="700">+64</text>
+      <text x="120" y="18" class="row-cell" fill="#94A3B8" font-size="18">→</text>
+      <rect x="146" y="0" width="100" height="36" rx="8" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.4"/>
+      <text x="196" y="18" class="row-cell" fill="#7DD3FC" font-size="15" font-weight="700">128</text>
+      <rect x="260" y="6" width="120" height="24" rx="12" fill="#2A1F08" stroke="#FBBF24" stroke-width="1"/>
+      <text x="320" y="18" class="row-cell" fill="#FCD34D" font-size="12" font-weight="700">Varint 2 字节</text>
+    </g>
+  </g>
+
+  <!-- ============ FOOTER: mapping table ============ -->
+  <g transform="translate(60, 950)">
+    <rect x="0" y="0" width="1280" height="110" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1280" height="5" rx="12" fill="#38BDF8"/>
+
+    <text x="160" y="26" class="row-head">原始值</text>
+    <text x="380" y="26" class="row-head">ZigZag</text>
+    <text x="640" y="26" class="row-head">Varint</text>
+    <text x="940" y="26" class="row-head">原始值</text>
+    <text x="1140" y="26" class="row-head">ZigZag</text>
+    <text x="1240" y="26" class="row-head">Varint</text>
+
+    <text x="160" y="52" class="row-cell" fill="#FCD34D">0</text>
+    <text x="380" y="52" class="row-cell" fill="#7DD3FC">0</text>
+    <text x="640" y="52" class="row-cell" fill="#6EE7B7">1 字节</text>
+    <text x="940" y="52" class="row-cell" fill="#6EE7B7">+64</text>
+    <text x="1140" y="52" class="row-cell" fill="#7DD3FC">128</text>
+    <text x="1240" y="52" class="row-cell" fill="#FCD34D">2 字节</text>
+
+    <text x="160" y="74" class="row-cell" fill="#FDA4AF">-1</text>
+    <text x="380" y="74" class="row-cell" fill="#7DD3FC">1</text>
+    <text x="640" y="74" class="row-cell" fill="#6EE7B7">1 字节</text>
+    <text x="940" y="74" class="row-cell" fill="#6EE7B7">2,147,483,647</text>
+    <text x="1140" y="74" class="row-cell" fill="#7DD3FC">4,294,967,294</text>
+    <text x="1240" y="74" class="row-cell" fill="#FCD34D">5 字节</text>
+
+    <text x="160" y="96" class="row-cell" fill="#FDA4AF">-64</text>
+    <text x="380" y="96" class="row-cell" fill="#7DD3FC">127</text>
+    <text x="640" y="96" class="row-cell" fill="#6EE7B7">1 字节</text>
+    <text x="940" y="96" class="row-cell" fill="#FDA4AF">-2,147,483,648</text>
+    <text x="1140" y="96" class="row-cell" fill="#7DD3FC">4,294,967,295</text>
+    <text x="1240" y="96" class="row-cell" fill="#FCD34D">5 字节</text>
+  </g>
+</svg>

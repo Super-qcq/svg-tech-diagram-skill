@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 1760" width="1600" height="1760"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 32px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 17px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .track-title { font-size: 24px; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .track-sub { font-size: 15px; fill: #CBD5E1; dominant-baseline: central; text-anchor: middle; }
+    .step-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 18px; font-weight: 700; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .step-title { font-size: 20px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .step-desc { font-size: 15px; fill: #CBD5E1; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 15px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-keyword { fill: #F472B6; }
+    .code-string { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .code-num { fill: #FDBA74; }
+    .merge-title { font-size: 24px; fill: #FBBF24; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .merge-sub { font-size: 15px; fill: #FCD34D; dominant-baseline: central; text-anchor: middle; }
+    .verify-title { font-size: 22px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .verify-desc { font-size: 15px; fill: #CBD5E1; dominant-baseline: central; }
+    .terminal-title { font-size: 28px; fill: #34D399; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .terminal-sub { font-size: 16px; fill: #86EFAC; dominant-baseline: central; text-anchor: middle; }
+  </style>
+  <rect width="1600" height="1760" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="800" y="56" class="title-main">Frida 环境搭建 · 双轨汇合一条龙</text>
+  <text x="800" y="94" class="subtitle">PC 端工具链 + 设备端 server 双线并行 → 版本一致性把关 → 三步验证 → 环境就绪</text>
+
+  <!-- Track headers -->
+  <g transform="translate(80, 138)">
+    <rect x="0" y="0" width="700" height="76" rx="12" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.5" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="700" height="6" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="700" height="4" fill="#38BDF8"/>
+    <text x="350" y="32" class="track-title" fill="#7DD3FC">PC 端 · frida-tools</text>
+    <text x="350" y="56" class="track-sub">Python 包管理器安装 · 命令行工具 + Python 绑定</text>
+  </g>
+  <g transform="translate(820, 138)">
+    <rect x="0" y="0" width="700" height="76" rx="12" fill="#1A1333" stroke="#A78BFA" stroke-width="1.5" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="700" height="6" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="700" height="4" fill="#A78BFA"/>
+    <text x="350" y="32" class="track-title" fill="#C4B5FD">设备端 · frida-server</text>
+    <text x="350" y="56" class="track-sub">预编译可执行文件 · 架构 + 版本双匹配</text>
+  </g>
+
+  <!-- ========== PC TRACK (Cyan) — cards h=120, gap 24 ========== -->
+
+  <!-- PC Step 1: y=234 -->
+  <g transform="translate(80, 234)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#0F1E2E" stroke="#1E3A5F" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#38BDF8"/>
+    <circle cx="44" cy="40" r="20" fill="#38BDF8"/>
+    <text x="44" y="40" class="step-num">1</text>
+    <text x="78" y="40" class="step-title">检查 Python 版本</text>
+    <text x="78" y="68" class="step-desc">推荐 Python 3.10+ · 最低 3.7（低于 3.7 缺依赖标准库）</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">python3</tspan> --version  <tspan style="fill:#64748B;font-style:italic">// Python 3.10.13</tspan></text>
+  </g>
+  <line x1="430" y1="354" x2="430" y2="384" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <!-- PC Step 2: y=392 -->
+  <g transform="translate(80, 392)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#0F1E2E" stroke="#1E3A5F" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#38BDF8"/>
+    <circle cx="44" cy="40" r="20" fill="#38BDF8"/>
+    <text x="44" y="40" class="step-num">2</text>
+    <text x="78" y="40" class="step-title">pip 安装 frida-tools + frida</text>
+    <text x="78" y="68" class="step-desc">命令行工具 + Python 绑定库一次装齐（建议虚拟环境隔离）</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">pip install</tspan> frida-tools frida</text>
+  </g>
+  <line x1="430" y1="512" x2="430" y2="542" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <!-- PC Step 3: y=550 -->
+  <g transform="translate(80, 550)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#0F1E2E" stroke="#1E3A5F" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#38BDF8"/>
+    <circle cx="44" cy="40" r="20" fill="#38BDF8"/>
+    <text x="44" y="40" class="step-num">3</text>
+    <text x="78" y="40" class="step-title">查看 PC 端版本号</text>
+    <text x="78" y="68" class="step-desc">这是后续版本一致性检查的左侧基准值</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">frida</tspan> --version  <tspan style="fill:#64748B;font-style:italic">// 16.5.2</tspan></text>
+  </g>
+
+  <!-- ========== DEVICE TRACK (Violet) ========== -->
+
+  <!-- Device Step 1: y=234 -->
+  <g transform="translate(820, 234)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#1A1333" stroke="#3B1D7A" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#A78BFA"/>
+    <circle cx="44" cy="40" r="20" fill="#A78BFA"/>
+    <text x="44" y="40" class="step-num">1</text>
+    <text x="78" y="40" class="step-title">查询设备 CPU 架构</text>
+    <text x="78" y="68" class="step-desc">arm64-v8a / armeabi-v7a / x86_64 决定下载哪个 server 包</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">adb shell</tspan> getprop ro.product.cpu.abi</text>
+  </g>
+  <line x1="1170" y1="354" x2="1170" y2="384" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+
+  <!-- Device Step 2: y=392 -->
+  <g transform="translate(820, 392)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#1A1333" stroke="#3B1D7A" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#A78BFA"/>
+    <circle cx="44" cy="40" r="20" fill="#A78BFA"/>
+    <text x="44" y="40" class="step-num">2</text>
+    <text x="78" y="40" class="step-title">下载匹配版本 frida-server</text>
+    <text x="78" y="68" class="step-desc">GitHub Release · 架构 + 版本双匹配 · 解压 .xz</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code">frida-server-<tspan class="code-num">16.5.2</tspan>-android-<tspan class="code-type">arm64</tspan>.xz</text>
+  </g>
+  <line x1="1170" y1="512" x2="1170" y2="542" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+
+  <!-- Device Step 3: y=550 -->
+  <g transform="translate(820, 550)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#1A1333" stroke="#3B1D7A" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#A78BFA"/>
+    <circle cx="44" cy="40" r="20" fill="#A78BFA"/>
+    <text x="44" y="40" class="step-num">3</text>
+    <text x="78" y="40" class="step-title">推送到设备并赋权</text>
+    <text x="78" y="68" class="step-desc">/data/local/tmp 是 ADB 默认可写路径 · chmod 755 给执行权</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">adb push</tspan> frida-server /data/local/tmp/  <tspan style="fill:#64748B;font-style:italic">&amp;&amp; chmod 755</tspan></text>
+  </g>
+  <line x1="1170" y1="670" x2="1170" y2="700" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+
+  <!-- Device Step 4: y=708 -->
+  <g transform="translate(820, 708)">
+    <rect x="0" y="0" width="700" height="120" rx="10" fill="#1A1333" stroke="#3B1D7A" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#A78BFA"/>
+    <circle cx="44" cy="40" r="20" fill="#A78BFA"/>
+    <text x="44" y="40" class="step-num">4</text>
+    <text x="78" y="40" class="step-title">root 启动 frida-server</text>
+    <text x="78" y="68" class="step-desc">必须 su 提权 · 后台守护进程 · 监听 27042 端口</text>
+    <rect x="78" y="84" width="600" height="26" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="92" y="97" class="code"><tspan class="code-keyword">adb shell</tspan> "su -c '/data/local/tmp/frida-server &amp;'"</text>
+  </g>
+
+  <!-- PC track end converge curve. PC ends at (430, 670). Arrow lands above merge top (y=946) -->
+  <path d="M 430 670 C 430 830, 600 920, 720 938"
+        stroke="#38BDF8" stroke-width="2.2" fill="none"
+        marker-end="url(#arrow-cyan)" opacity="0.9"/>
+
+  <!-- Device track end converge curve. Device ends at (1170, 828). Arrow lands above merge top (y=946) -->
+  <path d="M 1170 828 C 1170 900, 990 928, 880 938"
+        stroke="#A78BFA" stroke-width="2.2" fill="none"
+        marker-end="url(#arrow-violet)" opacity="0.9"/>
+
+  <!-- ========== MERGE NODE: 版本一致性检查 (Amber) ========== -->
+  <g transform="translate(460, 950)">
+    <rect x="0" y="0" width="680" height="100" rx="14" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.8" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="100" rx="3" fill="#FBBF24"/>
+    <text x="340" y="36" class="merge-title">⚖  版本一致性检查</text>
+    <rect x="40" y="58" width="600" height="28" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="340" y="72" class="code" style="text-anchor:middle;font-size:15px">
+      <tspan fill="#7DD3FC">PC frida --version</tspan>
+      <tspan fill="#FBBF24"> ≡ </tspan>
+      <tspan fill="#C4B5FD">/data/local/tmp/frida-server --version</tspan>
+    </text>
+  </g>
+
+  <!-- Down arrow from merge -->
+  <line x1="800" y1="1050" x2="800" y2="1088" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Section divider: 三步验证 -->
+  <text x="800" y="1108" class="subtitle" style="fill:#FBBF24;font-weight:700;font-size:17px;letter-spacing:3px">— 三步验证 —</text>
+
+  <!-- ========== VERIFICATION (3 horizontal cards, Emerald) ========== -->
+
+  <!-- Verify 1 -->
+  <g transform="translate(80, 1142)">
+    <rect x="0" y="0" width="460" height="260" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="460" height="6" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="460" height="4" fill="#34D399"/>
+    <circle cx="40" cy="48" r="20" fill="#34D399"/>
+    <text x="40" y="48" class="step-num">1</text>
+    <text x="74" y="48" class="verify-title">通信链路</text>
+    <text x="24" y="100" class="verify-desc">列出设备进程 · 验证 PC 与 server 是否成功握手</text>
+    <rect x="24" y="120" width="412" height="86" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="36" y="148" class="code" style="font-size:16px"><tspan class="code-keyword">frida-ps</tspan> -U</text>
+    <text x="36" y="180" class="code" style="font-size:13px"><tspan style="fill:#64748B;font-style:italic">// PID  Name</tspan></text>
+    <rect x="24" y="222" width="110" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="79" y="235" class="step-num" style="fill:#34D399;font-size:13px">✓ 列出进程</text>
+  </g>
+
+  <line x1="550" y1="1272" x2="588" y2="1272" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Verify 2 -->
+  <g transform="translate(590, 1142)">
+    <rect x="0" y="0" width="460" height="260" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="460" height="6" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="460" height="4" fill="#34D399"/>
+    <circle cx="40" cy="48" r="20" fill="#34D399"/>
+    <text x="40" y="48" class="step-num">2</text>
+    <text x="74" y="48" class="verify-title">注入能力</text>
+    <text x="24" y="100" class="verify-desc">附加到系统 UI · 验证进程注入与 JS 引擎</text>
+    <rect x="24" y="120" width="412" height="86" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="36" y="148" class="code" style="font-size:16px"><tspan class="code-keyword">frida</tspan> -U -n com.android.systemui</text>
+    <text x="36" y="180" class="code" style="font-size:13px"><tspan style="fill:#64748B;font-style:italic">// &gt; Process.id</tspan></text>
+    <rect x="24" y="222" width="130" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="89" y="235" class="step-num" style="fill:#34D399;font-size:13px">✓ Attach 成功</text>
+  </g>
+
+  <line x1="1060" y1="1272" x2="1098" y2="1272" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Verify 3 -->
+  <g transform="translate(1100, 1142)">
+    <rect x="0" y="0" width="460" height="260" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="460" height="6" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="460" height="4" fill="#34D399"/>
+    <circle cx="40" cy="48" r="20" fill="#34D399"/>
+    <text x="40" y="48" class="step-num">3</text>
+    <text x="74" y="48" class="verify-title">Java Hook 能力</text>
+    <text x="24" y="100" class="verify-desc">spawn 模式拉起 App · 在 ART 中执行 Java.perform</text>
+    <rect x="24" y="120" width="412" height="86" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="36" y="148" class="code" style="font-size:16px"><tspan class="code-keyword">frida</tspan> -U -f &lt;pkg&gt; --no-pause</text>
+    <text x="36" y="180" class="code" style="font-size:14px"><tspan class="code-type">Java</tspan>.perform(<tspan class="code-keyword">function</tspan>(){…});</text>
+    <rect x="24" y="222" width="150" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="99" y="235" class="step-num" style="fill:#34D399;font-size:13px">✓ Java VM 附加</text>
+  </g>
+
+  <!-- Arrow down to terminal -->
+  <line x1="800" y1="1402" x2="800" y2="1460" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Terminal node: 环境就绪 -->
+  <g transform="translate(420, 1478)">
+    <rect x="0" y="0" width="760" height="106" rx="14" fill="#0F2A1F" stroke="#34D399" stroke-width="2.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="760" height="6" rx="14" fill="#34D399"/>
+    <rect x="0" y="3" width="760" height="5" fill="#34D399"/>
+    <text x="380" y="44" class="terminal-title">✓  Frida 环境就绪</text>
+    <text x="380" y="78" class="terminal-sub">通信 · 注入 · Java Hook 三大核心能力均已验证 · 可进入第 03 篇</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="800" y="1652" class="subtitle" style="fill:#94A3B8;font-size:14px">
+    任一环节失败 → 跳转「常见问题排查指南」按错误特征匹配诊断分支
+  </text>
+
+</svg>

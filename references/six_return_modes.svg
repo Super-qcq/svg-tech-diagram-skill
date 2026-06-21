@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 920" width="1200" height="920"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .card-title { font-size: 18px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .sig-badge-txt { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #64748B; dominant-baseline: central; font-style: italic; }
+    .code-keyword { fill: #F472B6; }
+    .code-string { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .footer-note { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+    .table-h { font-size: 13px; fill: #F1F5F9; font-weight: 700; dominant-baseline: central; }
+    .table-c { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .table-code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #A5F3FC; dominant-baseline: central; }
+    .table-title { font-size: 15px; fill: #38BDF8; font-weight: 700; dominant-baseline: central; text-anchor: middle; letter-spacing: 1px; }
+  </style>
+  <rect width="1200" height="920" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="42" class="title-main">六种返回模式 <tspan class="title-accent">·</tspan> JNI 返回值构造模板</text>
+  <text x="600" y="72" class="subtitle">认清这六个，覆盖 95% 的 override 场景</text>
+
+  <!-- =================== Row 1 =================== -->
+
+  <!-- Card 1: 基本类型 - cyan -->
+  <g transform="translate(36, 110)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="368" height="4" fill="#38BDF8"/>
+    <!-- title + badge -->
+    <text x="20" y="36" class="card-title">模板 1 · 基本类型</text>
+    <rect x="20" y="54" width="144" height="24" rx="12" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="92" y="67" class="sig-badge-txt" fill="#7DD3FC">I  /  J  /  Z  /  B</text>
+    <text x="180" y="67" class="footer-note" style="fill:#94A3B8">int / long / boolean / byte</text>
+    <!-- code block -->
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// 签名结尾: I / J / Z / B</text>
+    <text x="32" y="134" class="code"><tspan class="code-keyword">case</tspan> <tspan class="code-string">"…-&gt;SDK_INT:I"</tspan>:</text>
+    <text x="32" y="154" class="code">  <tspan class="code-keyword">return</tspan> <tspan fill="#FDBA74">29</tspan>;</text>
+    <text x="32" y="180" class="code-comment">// 直接 return 数值，无需包装</text>
+    <!-- footer hint -->
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>签名末位是单个大写字母（非 L、非 [）</text>
+  </g>
+
+  <!-- Card 2: 字符串 - purple -->
+  <g transform="translate(416, 110)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#1A1333" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="368" height="4" fill="#A78BFA"/>
+    <text x="20" y="36" class="card-title">模板 2 · 字符串</text>
+    <rect x="20" y="54" width="184" height="24" rx="12" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1"/>
+    <text x="112" y="67" class="sig-badge-txt" fill="#C4B5FD">Ljava/lang/String;</text>
+    <text x="220" y="67" class="footer-note" style="fill:#94A3B8">文本类字段/返回值</text>
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// 签名结尾: Ljava/lang/String;</text>
+    <text x="32" y="134" class="code"><tspan class="code-keyword">case</tspan> <tspan class="code-string">"…-&gt;getModel()…"</tspan>:</text>
+    <text x="32" y="154" class="code">  <tspan class="code-keyword">return new</tspan> <tspan class="code-type">StringObject</tspan>(</text>
+    <text x="32" y="174" class="code">    vm, <tspan class="code-string">"MI 10"</tspan>);</text>
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>签名是 <tspan style="font-family:monospace;fill:#A5F3FC">Ljava/lang/String;</tspan></text>
+  </g>
+
+  <!-- Card 3: 字节数组 - rose -->
+  <g transform="translate(796, 110)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#2E1421" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#FB7185"/>
+    <rect x="0" y="3" width="368" height="4" fill="#FB7185"/>
+    <text x="20" y="36" class="card-title">模板 3 · 字节数组</text>
+    <rect x="20" y="54" width="56" height="24" rx="12" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+    <text x="48" y="67" class="sig-badge-txt" fill="#FECDD3">[B</text>
+    <text x="92" y="67" class="footer-note" style="fill:#94A3B8">签名、证书、原始字节缓冲</text>
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// 签名结尾: [B</text>
+    <text x="32" y="134" class="code"><tspan class="code-type">byte[]</tspan> sig = <tspan class="code-keyword">new</tspan> <tspan class="code-type">byte[]</tspan>{ … };</text>
+    <text x="32" y="154" class="code"><tspan class="code-keyword">return new</tspan> <tspan class="code-type">ByteArray</tspan>(</text>
+    <text x="32" y="174" class="code">    vm, sig);</text>
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>签名以 <tspan style="font-family:monospace;fill:#A5F3FC">[B</tspan> 开头（byte 数组）</text>
+  </g>
+
+  <!-- =================== Row 2 =================== -->
+
+  <!-- Card 4: ProxyDvmObject - violet -->
+  <g transform="translate(36, 390)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#D946EF"/>
+    <rect x="0" y="3" width="368" height="4" fill="#D946EF"/>
+    <text x="20" y="36" class="card-title">模板 4 · ProxyDvmObject</text>
+    <rect x="20" y="54" width="148" height="24" rx="12" fill="#581C87" stroke="#D946EF" stroke-width="1"/>
+    <text x="94" y="67" class="sig-badge-txt" fill="#F0ABFC">难构造的自定义对象</text>
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// 伪造 PackageInfo 等复杂对象</text>
+    <text x="32" y="134" class="code"><tspan class="code-type">Object</tspan> pi = <tspan class="code-keyword">new</tspan> <tspan class="code-type">Object</tspan>() {</text>
+    <text x="32" y="154" class="code">  <tspan class="code-keyword">public int</tspan> versionCode = <tspan fill="#FDBA74">1</tspan>;</text>
+    <text x="32" y="174" class="code">};</text>
+    <text x="32" y="194" class="code"><tspan class="code-keyword">return</tspan> <tspan class="code-type">ProxyDvmObject</tspan>.createObject(vm, pi);</text>
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>返回值是 App 自定义类或 Android 复杂对象</text>
+  </g>
+
+  <!-- Card 5: resolveClass + newObject - emerald -->
+  <g transform="translate(416, 390)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="368" height="4" fill="#34D399"/>
+    <text x="20" y="36" class="card-title">模板 5 · JDK 真实类</text>
+    <rect x="20" y="54" width="196" height="24" rx="12" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+    <text x="118" y="67" class="sig-badge-txt" fill="#6EE7B7">resolveClass + newObject</text>
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// HashMap / ArrayList / SimpleDateFormat</text>
+    <text x="32" y="134" class="code"><tspan class="code-keyword">return</tspan> vm</text>
+    <text x="32" y="154" class="code">  .resolveClass(<tspan class="code-string">"java/util/HashMap"</tspan>)</text>
+    <text x="32" y="174" class="code">  .newObject(<tspan class="code-keyword">new</tspan> <tspan class="code-type">HashMap</tspan>&lt;&gt;());</text>
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>返回值是 <tspan style="font-family:monospace;fill:#A5F3FC">java.util.*</tspan> / <tspan style="font-family:monospace;fill:#A5F3FC">java.text.*</tspan> 等 JDK 类</text>
+  </g>
+
+  <!-- Card 6: DvmInteger 装箱 - amber -->
+  <g transform="translate(796, 390)">
+    <rect x="0" y="0" width="368" height="260" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="368" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="368" height="4" fill="#FBBF24"/>
+    <text x="20" y="36" class="card-title">模板 6 · 装箱类型</text>
+    <rect x="20" y="54" width="176" height="24" rx="12" fill="#713F12" stroke="#FBBF24" stroke-width="1"/>
+    <text x="108" y="67" class="sig-badge-txt" fill="#FDE68A">Ljava/lang/Integer;</text>
+    <text x="212" y="67" class="footer-note" style="fill:#94A3B8">Boolean / Long / …</text>
+    <rect x="20" y="92" width="328" height="118" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="112" class="code-comment">// 注意: 不是 int, 是装箱的 Integer</text>
+    <text x="32" y="134" class="code"><tspan class="code-keyword">return</tspan> <tspan class="code-type">DvmInteger</tspan></text>
+    <text x="32" y="154" class="code">  .valueOf(vm, <tspan fill="#FDBA74">42</tspan>);</text>
+    <text x="32" y="180" class="code-comment">// 还有 DvmBoolean / DvmLong …</text>
+    <text x="20" y="234" class="footer-note"><tspan class="footer-em">何时用：</tspan>签名是 <tspan style="font-family:monospace;fill:#A5F3FC">Ljava/lang/Integer;</tspan> 等装箱类</text>
+  </g>
+
+  <!-- =================== Bottom Lookup Table =================== -->
+  <g transform="translate(36, 700)">
+    <rect x="0" y="0" width="1128" height="196" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="1128" height="40" rx="12" fill="#1E293B"/>
+    <text x="564" y="22" class="table-title">速查表 · 看签名选模板</text>
+
+    <!-- column headers -->
+    <text x="50" y="58" class="table-h">签名后缀 / 类型</text>
+    <text x="380" y="58" class="table-h">用哪个模板</text>
+    <text x="720" y="58" class="table-h">代码示例</text>
+
+    <line x1="20" y1="72" x2="1108" y2="72" stroke="#334155" stroke-width="1"/>
+
+    <!-- rows -->
+    <g transform="translate(0, 92)">
+      <circle cx="36" cy="0" r="4" fill="#38BDF8"/>
+      <text x="50" y="0" class="table-c"><tspan style="font-family:monospace;fill:#A5F3FC">I</tspan>  /  <tspan style="font-family:monospace;fill:#A5F3FC">J</tspan>  /  <tspan style="font-family:monospace;fill:#A5F3FC">Z</tspan>  /  <tspan style="font-family:monospace;fill:#A5F3FC">B</tspan></text>
+      <text x="380" y="0" class="table-c">模板 1 · 基本类型</text>
+      <text x="720" y="0" class="table-code">return 29;</text>
+    </g>
+    <g transform="translate(0, 114)">
+      <circle cx="36" cy="0" r="4" fill="#A78BFA"/>
+      <text x="50" y="0" class="table-c"><tspan style="font-family:monospace;fill:#A5F3FC">Ljava/lang/String;</tspan></text>
+      <text x="380" y="0" class="table-c">模板 2 · StringObject</text>
+      <text x="720" y="0" class="table-code">new StringObject(vm, "…")</text>
+    </g>
+    <g transform="translate(0, 136)">
+      <circle cx="36" cy="0" r="4" fill="#FB7185"/>
+      <text x="50" y="0" class="table-c"><tspan style="font-family:monospace;fill:#A5F3FC">[B</tspan></text>
+      <text x="380" y="0" class="table-c">模板 3 · ByteArray</text>
+      <text x="720" y="0" class="table-code">new ByteArray(vm, bytes)</text>
+    </g>
+    <g transform="translate(0, 158)">
+      <circle cx="36" cy="0" r="4" fill="#D946EF"/>
+      <text x="50" y="0" class="table-c">自定义类（难构造）</text>
+      <text x="380" y="0" class="table-c">模板 4 · ProxyDvmObject</text>
+      <text x="720" y="0" class="table-code">ProxyDvmObject.createObject(vm, obj)</text>
+    </g>
+    <g transform="translate(0, 180)">
+      <circle cx="36" cy="0" r="4" fill="#34D399"/>
+      <text x="50" y="0" class="table-c">JDK 真实类 / 装箱类</text>
+      <text x="380" y="0" class="table-c">模板 5 / 6</text>
+      <text x="720" y="0" class="table-code">resolveClass().newObject(…) / DvmInteger.valueOf(…)</text>
+    </g>
+  </g>
+</svg>

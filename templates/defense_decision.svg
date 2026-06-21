@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 720" width="1200" height="720"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main { font-size: 25px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .lv { font-family: 'SF Mono','Menlo',monospace; font-size: 20px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .plan { font-size: 17px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .scene { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .colh { font-size: 12px; fill: #94A3B8; font-weight: 600; dominant-baseline: central; text-anchor: middle; }
+    .cost { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .pct { font-family: 'SF Mono','Menlo',monospace; font-size: 16px; font-weight: 800; dominant-baseline: central; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="720" fill="url(#canvasBg)"/>
+
+  <text x="600" y="40" class="title-main">分层防御<tspan class="title-accent"> · </tspan>拿到任意 App 按这五级往上试</text>
+  <text x="600" y="70" class="subtitle">成本从上往下递增，覆盖率随之爬升 —— 先用 quick_probe.js 判级，再对号入座</text>
+
+  <!-- column headers -->
+  <text x="430" y="100" class="colh">方案 / 适用场景</text>
+  <text x="700" y="100" class="colh">成本</text>
+  <text x="940" y="100" class="colh">覆盖率</text>
+
+  <!-- L1 emerald 60% -->
+  <g transform="translate(40,116)">
+    <rect width="1120" height="92" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect width="5" height="92" rx="2" fill="#34D399"/>
+    <circle cx="46" cy="46" r="22" fill="#34D399"/><text x="46" y="46" class="lv">1</text>
+    <text x="86" y="36" class="plan">改名 + 改端口 + spawn 模式</text>
+    <text x="86" y="64" class="scene">国内中小 App、未集成主流加固</text>
+    <rect x="600" y="30" width="92" height="32" rx="16" fill="#052E1A" stroke="#34D399" stroke-width="1.2"/>
+    <text x="646" y="46" class="cost" fill="#6EE7B7">1 分钟</text>
+    <rect x="740" y="36" width="300" height="20" rx="10" fill="#020617"/>
+    <rect x="740" y="36" width="180" height="20" rx="10" fill="#34D399"/>
+    <text x="1086" y="46" class="pct" fill="#6EE7B7" text-anchor="end">60%</text>
+  </g>
+
+  <!-- L2 cyan 75% -->
+  <g transform="translate(40,218)">
+    <rect width="1120" height="92" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect width="5" height="92" rx="2" fill="#38BDF8"/>
+    <circle cx="46" cy="46" r="22" fill="#38BDF8"/><text x="46" y="46" class="lv">2</text>
+    <text x="86" y="36" class="plan">改名 frida-server + signalProbe 过自检</text>
+    <text x="86" y="64" class="scene">libnesec 信号 / 线程名自检（上篇第 3 节）</text>
+    <rect x="600" y="30" width="92" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="646" y="46" class="cost" fill="#7DD3FC">即时</text>
+    <rect x="740" y="36" width="300" height="20" rx="10" fill="#020617"/>
+    <rect x="740" y="36" width="225" height="20" rx="10" fill="#38BDF8"/>
+    <text x="1086" y="46" class="pct" fill="#7DD3FC" text-anchor="end">75%</text>
+  </g>
+
+  <!-- L3 violet 85% -->
+  <g transform="translate(40,320)">
+    <rect width="1120" height="92" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect width="5" height="92" rx="2" fill="#A78BFA"/>
+    <circle cx="46" cy="46" r="22" fill="#A78BFA"/><text x="46" y="46" class="lv">3</text>
+    <text x="86" y="36" class="plan">抢「干净窗口」attach + 晚挂分离检测面</text>
+    <text x="86" y="64" class="scene">受同意门控、检测「同意后」才全量（上篇第 5、8 节）</text>
+    <rect x="600" y="30" width="92" height="32" rx="16" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="646" y="46" class="cost" fill="#C4B5FD">30 分钟</text>
+    <rect x="740" y="36" width="300" height="20" rx="10" fill="#020617"/>
+    <rect x="740" y="36" width="255" height="20" rx="10" fill="#A78BFA"/>
+    <text x="1086" y="46" class="pct" fill="#C4B5FD" text-anchor="end">85%</text>
+  </g>
+
+  <!-- L4 amber 92% -->
+  <g transform="translate(40,422)">
+    <rect width="1120" height="92" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect width="5" height="92" rx="2" fill="#FBBF24"/>
+    <circle cx="46" cy="46" r="22" fill="#FBBF24"/><text x="46" y="46" class="lv">4</text>
+    <text x="86" y="36" class="plan">r2 反查 exit + 12-NOP + 静态补丁返 0</text>
+    <text x="86" y="64" class="scene">网易易盾、inline svc + 两层击杀（上篇全篇）</text>
+    <rect x="600" y="30" width="92" height="32" rx="16" fill="#713F12" stroke="#FBBF24" stroke-width="1.2"/>
+    <text x="646" y="46" class="cost" fill="#FDE68A">1 小时</text>
+    <rect x="740" y="36" width="300" height="20" rx="10" fill="#020617"/>
+    <rect x="740" y="36" width="276" height="20" rx="10" fill="#FBBF24"/>
+    <text x="1086" y="46" class="pct" fill="#FDE68A" text-anchor="end">92%</text>
+  </g>
+
+  <!-- L5 rose 98% -->
+  <g transform="translate(40,524)">
+    <rect width="1120" height="92" rx="12" fill="#2E1421" stroke="#FB7185" stroke-width="1.3" filter="url(#softShadow)"/>
+    <rect width="5" height="92" rx="2" fill="#FB7185"/>
+    <circle cx="46" cy="46" r="22" fill="#FB7185"/><text x="46" y="46" class="lv">5</text>
+    <text x="86" y="36" class="plan">静态 patch 调度器 + 环境伪装 + Stalker/指令级 trace + strongR</text>
+    <text x="86" y="64" class="scene">招行三套 SDK、主动反击型加固（本篇）</text>
+    <rect x="600" y="30" width="92" height="32" rx="16" fill="#450A0A" stroke="#FB7185" stroke-width="1.2"/>
+    <text x="646" y="46" class="cost" fill="#FDA4AF">半天-1 天</text>
+    <rect x="740" y="36" width="300" height="20" rx="10" fill="#020617"/>
+    <rect x="740" y="36" width="294" height="20" rx="10" fill="#FB7185"/>
+    <text x="1086" y="46" class="pct" fill="#FDA4AF" text-anchor="end">98%</text>
+  </g>
+
+  <text x="600" y="668" class="footer-text"><tspan class="footer-em">两条铁律：</tspan>介入时机选对（早检测 spawn 抢先 / 同意门控 -N attach）；从外到内 —— 主动反击 &gt; 完整性校验 &gt; 检测线程</text>
+</svg>

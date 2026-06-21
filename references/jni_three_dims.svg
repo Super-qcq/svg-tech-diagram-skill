@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 820" width="1200" height="820"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .root-title { font-size: 18px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .root-desc { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .dim-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; font-weight: 700; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .dim-title { font-size: 20px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .dim-q { font-size: 14px; dominant-baseline: central; font-style: italic; }
+    .section-label { font-size: 12px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.5px; }
+    .source-text { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .item-text { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .badge-txt { font-size: 12px; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="820" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="42" class="title-main">JNI 补环境的三维拆解</text>
+  <text x="600" y="72" class="subtitle">把一个模糊的 override 任务拆成三个可以独立回答的问题</text>
+
+  <!-- Root node -->
+  <g transform="translate(400, 108)">
+    <rect x="0" y="0" width="400" height="66" rx="10" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.5" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="4" height="66" rx="2" fill="#38BDF8"/>
+    <text x="200" y="25" class="root-title">一次 JNI override 请求</text>
+    <text x="200" y="48" class="root-desc">SO 问 Java 要一个答案，你来决定怎么回答</text>
+  </g>
+
+  <!-- connecting lines from root to 3 cards -->
+  <g stroke="#64748B" stroke-width="1.5" fill="none">
+    <!-- central vertical stem -->
+    <line x1="600" y1="174" x2="600" y2="200"/>
+    <!-- horizontal crossbar -->
+    <line x1="210" y1="200" x2="990" y2="200"/>
+    <!-- drops to each card -->
+    <line x1="210" y1="200" x2="210" y2="232" marker-end="url(#arrow-down)"/>
+    <line x1="600" y1="200" x2="600" y2="232" marker-end="url(#arrow-down)"/>
+    <line x1="990" y1="200" x2="990" y2="232" marker-end="url(#arrow-down)"/>
+  </g>
+  <circle cx="600" cy="174" r="3" fill="#64748B"/>
+
+  <!-- ============ Dimension 1: 类型 (cyan) ============ -->
+  <g transform="translate(36, 240)">
+    <rect x="0" y="0" width="348" height="480" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="348" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="348" height="4" fill="#38BDF8"/>
+
+    <!-- dim number + title -->
+    <circle cx="40" cy="44" r="18" fill="#38BDF8"/>
+    <text x="40" y="44" class="dim-num">01</text>
+    <text x="72" y="44" class="dim-title">维度一 · 类型</text>
+
+    <!-- question -->
+    <text x="20" y="88" class="dim-q" fill="#7DD3FC">"我该用哪种返回形式?"</text>
+
+    <!-- divider -->
+    <line x1="20" y1="110" x2="328" y2="110" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- source -->
+    <text x="20" y="132" class="section-label">答案来自</text>
+    <text x="20" y="154" class="source-text">Unidbg 报错栈顶方法名</text>
+
+    <!-- examples list -->
+    <text x="20" y="188" class="section-label">典型栈顶方法</text>
+    <g>
+      <rect x="20" y="202" width="308" height="32" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="34" y="218" class="item-text" fill="#A5F3FC">callObjectMethodV</text>
+    </g>
+    <g>
+      <rect x="20" y="242" width="308" height="32" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="34" y="258" class="item-text" fill="#A5F3FC">getStaticObjectField</text>
+    </g>
+    <g>
+      <rect x="20" y="282" width="308" height="32" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="34" y="298" class="item-text" fill="#A5F3FC">callStaticIntMethodV</text>
+    </g>
+
+    <!-- difficulty badge -->
+    <text x="20" y="344" class="section-label">难度</text>
+    <rect x="20" y="358" width="110" height="28" rx="14" fill="#052E1A" stroke="#34D399" stroke-width="1.2"/>
+    <text x="75" y="372" class="badge-txt" fill="#34D399">✓ 最简单</text>
+    <text x="20" y="406" class="source-text" style="font-size:12px;fill:#CBD5E1">看一眼报错就秒懂，</text>
+    <text x="20" y="424" class="source-text" style="font-size:12px;fill:#CBD5E1">完全机械化，无判断</text>
+
+    <!-- tip -->
+    <rect x="20" y="448" width="308" height="20" rx="4" fill="#0C4A6E" opacity="0.35"/>
+    <text x="174" y="458" class="footer-text" style="font-size:12px"><tspan class="footer-em">要点：</tspan>栈顶方法名 = 返回类型</text>
+  </g>
+
+  <!-- ============ Dimension 2: 取值 (amber) ============ -->
+  <g transform="translate(420, 240)">
+    <rect x="0" y="0" width="348" height="480" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="348" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="348" height="4" fill="#FBBF24"/>
+
+    <circle cx="40" cy="44" r="18" fill="#FBBF24"/>
+    <text x="40" y="44" class="dim-num">02</text>
+    <text x="72" y="44" class="dim-title">维度二 · 取值</text>
+
+    <text x="20" y="88" class="dim-q" fill="#FDE68A">"返回什么具体的值?"</text>
+
+    <line x1="20" y1="110" x2="328" y2="110" stroke="#3D2E0A" stroke-width="1"/>
+
+    <text x="20" y="132" class="section-label">答案来自</text>
+    <text x="20" y="154" class="source-text">真机 + 工具链</text>
+
+    <text x="20" y="188" class="section-label">工具箱（从轻到重）</text>
+    <g>
+      <rect x="20" y="202" width="308" height="32" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+      <circle cx="36" cy="218" r="3" fill="#FBBF24"/>
+      <text x="48" y="218" class="item-text">adb shell getprop</text>
+      <text x="200" y="218" class="source-text" style="font-size:11px;fill:#94A3B8">系统属性</text>
+    </g>
+    <g>
+      <rect x="20" y="242" width="308" height="32" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+      <circle cx="36" cy="258" r="3" fill="#FBBF24"/>
+      <text x="48" y="258" class="item-text">Frida hook / Call</text>
+      <text x="200" y="258" class="source-text" style="font-size:11px;fill:#94A3B8">单方法返回值</text>
+    </g>
+    <g>
+      <rect x="20" y="282" width="308" height="32" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+      <circle cx="36" cy="298" r="3" fill="#FBBF24"/>
+      <text x="48" y="298" class="item-text">r0tracer 批量 trace</text>
+      <text x="200" y="298" class="source-text" style="font-size:11px;fill:#94A3B8">整个类扫描</text>
+    </g>
+
+    <text x="20" y="344" class="section-label">难度</text>
+    <rect x="20" y="358" width="110" height="28" rx="14" fill="#450A0A" stroke="#F87171" stroke-width="1.2"/>
+    <text x="75" y="372" class="badge-txt" fill="#F87171">⚠ 最关键</text>
+    <text x="20" y="406" class="source-text" style="font-size:12px;fill:#CBD5E1">值错了看不到报错，</text>
+    <text x="20" y="424" class="source-text" style="font-size:12px;fill:#CBD5E1">必须和真机对照</text>
+
+    <rect x="20" y="448" width="308" height="20" rx="4" fill="#713F12" opacity="0.45"/>
+    <text x="174" y="458" class="footer-text" style="font-size:12px"><tspan style="fill:#FBBF24;font-weight:600">要点：</tspan>不拍脑袋，真机取真实值</text>
+  </g>
+
+  <!-- ============ Dimension 3: 逻辑 (violet) ============ -->
+  <g transform="translate(804, 240)">
+    <rect x="0" y="0" width="348" height="480" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="348" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="348" height="4" fill="#A78BFA"/>
+
+    <circle cx="40" cy="44" r="18" fill="#A78BFA"/>
+    <text x="40" y="44" class="dim-num">03</text>
+    <text x="72" y="44" class="dim-title">维度三 · 逻辑</text>
+
+    <text x="20" y="88" class="dim-q" fill="#C4B5FD">"不是返值, 是执行一段动作"</text>
+
+    <line x1="20" y1="110" x2="328" y2="110" stroke="#3B1D7A" stroke-width="1"/>
+
+    <text x="20" y="132" class="section-label">答案来自</text>
+    <text x="20" y="154" class="source-text">源码 / JDK / 降级策略</text>
+
+    <text x="20" y="188" class="section-label">四种策略（成本低→高）</text>
+    <g>
+      <rect x="20" y="202" width="308" height="32" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <text x="34" y="218" class="item-text" fill="#DDD6FE">① JDK 类</text>
+      <text x="130" y="218" class="source-text" style="font-size:11px;fill:#94A3B8">→ 直接绑定真实类</text>
+    </g>
+    <g>
+      <rect x="20" y="242" width="308" height="32" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <text x="34" y="258" class="item-text" fill="#DDD6FE">② App 自定义</text>
+      <text x="130" y="258" class="source-text" style="font-size:11px;fill:#94A3B8">→ JADX 复刻逻辑</text>
+    </g>
+    <g>
+      <rect x="20" y="282" width="308" height="32" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <text x="34" y="298" class="item-text" fill="#DDD6FE">③ Framework</text>
+      <text x="130" y="298" class="source-text" style="font-size:11px;fill:#94A3B8">→ 手动简化实现</text>
+    </g>
+    <g>
+      <rect x="20" y="322" width="308" height="16" rx="6" fill="none"/>
+      <text x="34" y="330" class="item-text" fill="#DDD6FE" style="font-size:11px">④ 复杂 → 返 null 降级试跑</text>
+    </g>
+
+    <text x="20" y="354" class="section-label">难度</text>
+    <rect x="20" y="368" width="110" height="28" rx="14" fill="#3B0764" stroke="#D946EF" stroke-width="1.2"/>
+    <text x="75" y="382" class="badge-txt" fill="#D946EF">◆ 最高阶</text>
+    <text x="20" y="414" class="source-text" style="font-size:12px;fill:#CBD5E1">少数方法才会遇到，</text>
+    <text x="20" y="432" class="source-text" style="font-size:12px;fill:#CBD5E1">先尝试降级能省就省</text>
+
+    <rect x="20" y="448" width="308" height="20" rx="4" fill="#581C87" opacity="0.45"/>
+    <text x="174" y="458" class="footer-text" style="font-size:12px"><tspan style="fill:#A78BFA;font-weight:600">要点：</tspan>不要过度补，null 先行</text>
+  </g>
+
+  <!-- Bottom takeaway -->
+  <g transform="translate(300, 748)">
+    <rect x="0" y="0" width="600" height="44" rx="10" fill="#0F1E2E" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="300" y="22" class="footer-text"><tspan style="fill:#38BDF8;font-weight:700">三维互相独立</tspan>　·　类型对 → 值对 → 逻辑对，逐个击破不迷路</text>
+  </g>
+</svg>

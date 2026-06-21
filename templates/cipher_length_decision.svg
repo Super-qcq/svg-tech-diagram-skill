@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1400 980" width="1400" height="980"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrow-fuchsia" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D946EF"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .root-title { font-size: 18px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .root-sub { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .section-header { font-size: 15px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; letter-spacing: 0.5px; }
+    .section-sub { font-size: 12px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; font-style: italic; }
+    .card-num { font-family: 'SF Mono','Menlo',monospace; font-size: 14px; font-weight: 800; text-anchor: middle; dominant-baseline: central; fill: #0F172A; }
+    .card-title { font-size: 14px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .section-label { font-size: 11px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.5px; }
+    .signature { font-family: 'SF Mono','Menlo',monospace; font-size: 13px; fill: #E2E8F0; text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+    .signature-sub { font-size: 12px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; font-style: italic; }
+    .algo-name { font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .algo-sub { font-size: 12px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .pill-text { font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; letter-spacing: 0.3px; }
+    .combo-sig { font-family: 'SF Mono','Menlo',monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .combo-sub { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .arrow-glyph { font-size: 20px; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+
+  <rect width="1400" height="980" fill="url(#canvasBg)"/>
+
+  <!-- ============================ 标题 ============================ -->
+  <text x="700" y="42" class="title-main">拿到密文先看 <tspan class="title-accent">长度</tspan>  <tspan class="title-accent">·</tspan>  算法指纹速查</text>
+  <text x="700" y="74" class="subtitle">5 种长度特征定位主流加密算法,3 类组合特征识别混合方案与摘要签名</text>
+
+  <!-- ============================ 根节点 ============================ -->
+  <g transform="translate(400, 100)">
+    <rect x="0" y="0" width="600" height="74" rx="14" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.8" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="600" height="4" rx="14" fill="#38BDF8"/>
+    <text x="300" y="30" class="root-title">这段密文是哪种加密?</text>
+    <text x="300" y="55" class="root-sub">先量长度 → 90% 算法靠 ciphertext.length 与 plaintext.length 的关系秒判</text>
+  </g>
+
+  <!-- ============================ Section A · 按长度判定 ============================ -->
+  <!-- T-fork from root to 5 cards -->
+  <line x1="700" y1="174" x2="700" y2="198" stroke="#64748B" stroke-width="1.4"/>
+  <text x="700" y="212" class="section-sub">主路径 · 看长度,5 种典型形态</text>
+  <line x1="700" y1="226" x2="700" y2="248" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="180" y1="248" x2="1220" y2="248" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="180" y1="248" x2="180" y2="272" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="440" y1="248" x2="440" y2="272" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="700" y1="248" x2="700" y2="272" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="960" y1="248" x2="960" y2="272" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="1220" y1="248" x2="1220" y2="272" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- ============ Card 1 · RSA (Fuchsia) ============ -->
+  <g transform="translate(60, 280)">
+    <rect x="0" y="0" width="240" height="300" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="240" height="5" rx="12" fill="#D946EF"/>
+    <rect x="0" y="3" width="240" height="4" fill="#D946EF"/>
+    <!-- header -->
+    <circle cx="26" cy="30" r="14" fill="#D946EF"/>
+    <text x="26" y="30" class="card-num">1</text>
+    <text x="50" y="30" class="card-title">非对称 · 公钥加密</text>
+    <line x1="14" y1="54" x2="226" y2="54" stroke="#1E293B" stroke-width="1"/>
+    <!-- signature -->
+    <text x="14" y="74" class="section-label">长度特征</text>
+    <rect x="14" y="86" width="212" height="58" rx="6" fill="#020617" stroke="#3B1F4E" stroke-width="1"/>
+    <text x="120" y="106" class="signature" fill="#F0ABFC">固定 256 / 512 B</text>
+    <text x="120" y="128" class="signature-sub">不随明文长度变化</text>
+    <!-- arrow -->
+    <text x="120" y="162" class="arrow-glyph" fill="#D946EF">↓</text>
+    <!-- algo -->
+    <text x="14" y="188" class="section-label">命中算法</text>
+    <text x="120" y="212" class="algo-name" fill="#F0ABFC">RSA-2048 / 4096</text>
+    <text x="120" y="234" class="algo-sub">PKCS#1 v1.5 / OAEP</text>
+    <!-- ref pill -->
+    <rect x="64" y="260" width="112" height="24" rx="12" fill="#3B1F4E" stroke="#D946EF" stroke-width="1"/>
+    <text x="120" y="272" class="pill-text" fill="#F0ABFC">§ 3.3  RSA</text>
+  </g>
+
+  <!-- ============ Card 2 · AES-GCM (Emerald) ============ -->
+  <g transform="translate(320, 280)">
+    <rect x="0" y="0" width="240" height="300" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="240" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="240" height="4" fill="#34D399"/>
+    <circle cx="26" cy="30" r="14" fill="#34D399"/>
+    <text x="26" y="30" class="card-num">2</text>
+    <text x="50" y="30" class="card-title">带认证的对称加密</text>
+    <line x1="14" y1="54" x2="226" y2="54" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="74" class="section-label">长度特征</text>
+    <rect x="14" y="86" width="212" height="58" rx="6" fill="#020617" stroke="#0E3D2A" stroke-width="1"/>
+    <text x="120" y="106" class="signature" fill="#6EE7B7">明文 + 16 B</text>
+    <text x="120" y="128" class="signature-sub">输出 = ciphertext + tag</text>
+    <text x="120" y="162" class="arrow-glyph" fill="#34D399">↓</text>
+    <text x="14" y="188" class="section-label">命中算法</text>
+    <text x="120" y="212" class="algo-name" fill="#6EE7B7">AES-GCM</text>
+    <text x="120" y="234" class="algo-sub">最后 16 B 是 GMAC tag</text>
+    <rect x="64" y="260" width="112" height="24" rx="12" fill="#0E3D2A" stroke="#34D399" stroke-width="1"/>
+    <text x="120" y="272" class="pill-text" fill="#6EE7B7">✓ 现代推荐</text>
+  </g>
+
+  <!-- ============ Card 3 · AES-CBC/ECB (Cyan) ============ -->
+  <g transform="translate(580, 280)">
+    <rect x="0" y="0" width="240" height="300" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="240" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="240" height="4" fill="#38BDF8"/>
+    <circle cx="26" cy="30" r="14" fill="#38BDF8"/>
+    <text x="26" y="30" class="card-num">3</text>
+    <text x="50" y="30" class="card-title">分组对称加密 · 主流</text>
+    <line x1="14" y1="54" x2="226" y2="54" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="74" class="section-label">长度特征</text>
+    <rect x="14" y="86" width="212" height="58" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="120" y="106" class="signature" fill="#7DD3FC">16 字节倍数</text>
+    <text x="120" y="128" class="signature-sub">PKCS7 补齐到 block</text>
+    <text x="120" y="162" class="arrow-glyph" fill="#38BDF8">↓</text>
+    <text x="14" y="188" class="section-label">命中算法</text>
+    <text x="120" y="212" class="algo-name" fill="#7DD3FC">AES-CBC / ECB</text>
+    <text x="120" y="234" class="algo-sub">看是否带 16 B IV 区分</text>
+    <rect x="64" y="260" width="112" height="24" rx="12" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="120" y="272" class="pill-text" fill="#7DD3FC">§ 2.1 – 2.4</text>
+  </g>
+
+  <!-- ============ Card 4 · DES / 3DES (Amber) ============ -->
+  <g transform="translate(840, 280)">
+    <rect x="0" y="0" width="240" height="300" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="240" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="240" height="4" fill="#FBBF24"/>
+    <circle cx="26" cy="30" r="14" fill="#FBBF24"/>
+    <text x="26" y="30" class="card-num">4</text>
+    <text x="50" y="30" class="card-title">分组对称加密 · 老旧</text>
+    <line x1="14" y1="54" x2="226" y2="54" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="74" class="section-label">长度特征</text>
+    <rect x="14" y="86" width="212" height="58" rx="6" fill="#020617" stroke="#3D2E08" stroke-width="1"/>
+    <text x="120" y="106" class="signature" fill="#FCD34D">8 字节倍数</text>
+    <text x="120" y="128" class="signature-sub">block = 8 B (非 16)</text>
+    <text x="120" y="162" class="arrow-glyph" fill="#FBBF24">↓</text>
+    <text x="14" y="188" class="section-label">命中算法</text>
+    <text x="120" y="212" class="algo-name" fill="#FCD34D">DES / 3DES</text>
+    <text x="120" y="234" class="algo-sub">老系统兼容,新项目慎用</text>
+    <rect x="64" y="260" width="112" height="24" rx="12" fill="#3D2E08" stroke="#FBBF24" stroke-width="1"/>
+    <text x="120" y="272" class="pill-text" fill="#FCD34D">⚠ § 2.4 DES</text>
+  </g>
+
+  <!-- ============ Card 5 · 流密码 / CTR (Violet) ============ -->
+  <g transform="translate(1100, 280)">
+    <rect x="0" y="0" width="240" height="300" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="240" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="240" height="4" fill="#A78BFA"/>
+    <circle cx="26" cy="30" r="14" fill="#A78BFA"/>
+    <text x="26" y="30" class="card-num">5</text>
+    <text x="50" y="30" class="card-title">流式 / 计数器模式</text>
+    <line x1="14" y1="54" x2="226" y2="54" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="74" class="section-label">长度特征</text>
+    <rect x="14" y="86" width="212" height="58" rx="6" fill="#020617" stroke="#3B1F4E" stroke-width="1"/>
+    <text x="120" y="106" class="signature" fill="#C4B5FD">与明文等长</text>
+    <text x="120" y="128" class="signature-sub">不补齐,逐字节异或</text>
+    <text x="120" y="162" class="arrow-glyph" fill="#A78BFA">↓</text>
+    <text x="14" y="188" class="section-label">命中算法</text>
+    <text x="120" y="212" class="algo-name" fill="#C4B5FD">流密码 / CTR / GCM</text>
+    <text x="120" y="234" class="algo-sub">RC4 · ChaCha20 · AES-CTR</text>
+    <rect x="64" y="260" width="112" height="24" rx="12" fill="#3B1F4E" stroke="#A78BFA" stroke-width="1"/>
+    <text x="120" y="272" class="pill-text" fill="#C4B5FD">无 padding</text>
+  </g>
+
+  <!-- ============================ Section B · 组合特征 ============================ -->
+  <!-- divider -->
+  <line x1="100" y1="620" x2="1300" y2="620" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" opacity="0.6"/>
+  <text x="700" y="648" class="section-header">单看长度不够时  <tspan fill="#38BDF8">·</tspan>  3 类组合特征识别</text>
+  <text x="700" y="672" class="section-sub">混合加密 / 摘要 / 签名 — 需要结合上下文、API 名、key 来辨别</text>
+
+  <!-- T-fork to 3 combo cards -->
+  <line x1="700" y1="688" x2="700" y2="708" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="260" y1="708" x2="1140" y2="708" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="260" y1="708" x2="260" y2="730" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="700" y1="708" x2="700" y2="730" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <line x1="1140" y1="708" x2="1140" y2="730" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- ============ Combo Card A · RSA + AES 混合 (Cyan) ============ -->
+  <g transform="translate(60, 738)">
+    <rect x="0" y="0" width="400" height="200" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="400" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="400" height="4" fill="#38BDF8"/>
+    <circle cx="30" cy="32" r="14" fill="#38BDF8"/>
+    <text x="30" y="32" class="card-num">A</text>
+    <text x="56" y="32" class="card-title" style="font-size:15px">混合加密</text>
+    <line x1="14" y1="56" x2="386" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <!-- signal -->
+    <text x="14" y="76" class="section-label">信号组合</text>
+    <text x="14" y="98" class="combo-sig" fill="#7DD3FC">短密文 (~256 B)  +  紧跟一段长密文</text>
+    <text x="14" y="118" class="combo-sub">两次 Cipher.doFinal,调用栈相同 / 同一线程</text>
+    <!-- arrow -->
+    <text x="200" y="142" class="arrow-glyph" fill="#38BDF8">↓</text>
+    <!-- algo -->
+    <text x="14" y="168" class="algo-name" fill="#7DD3FC" style="text-anchor:start">RSA + AES 混合加密</text>
+    <!-- ref pill -->
+    <rect x="286" y="158" width="100" height="22" rx="11" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="336" y="169" class="pill-text" fill="#7DD3FC">§ 5.1</text>
+    <text x="14" y="188" class="combo-sub" style="font-style:italic">RSA 包 AES key  ·  AES 加密 body</text>
+  </g>
+
+  <!-- ============ Combo Card B · MD5 (Rose) ============ -->
+  <g transform="translate(500, 738)">
+    <rect x="0" y="0" width="400" height="200" rx="12" fill="#2E1421" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="400" height="5" rx="12" fill="#FB7185"/>
+    <rect x="0" y="3" width="400" height="4" fill="#FB7185"/>
+    <circle cx="30" cy="32" r="14" fill="#FB7185"/>
+    <text x="30" y="32" class="card-num">B</text>
+    <text x="56" y="32" class="card-title" style="font-size:15px">摘要</text>
+    <line x1="14" y1="56" x2="386" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="76" class="section-label">信号组合</text>
+    <text x="14" y="98" class="combo-sig" fill="#FDA4AF">32 hex 字符  ≈  16 字节</text>
+    <text x="14" y="118" class="combo-sub">无 key,可能多次 Update 拼接后 digest()</text>
+    <text x="200" y="142" class="arrow-glyph" fill="#FB7185">↓</text>
+    <text x="14" y="168" class="algo-name" fill="#FDA4AF" style="text-anchor:start">MD5 (摘要,非加密)</text>
+    <rect x="286" y="158" width="100" height="22" rx="11" fill="#4A1224" stroke="#FB7185" stroke-width="1"/>
+    <text x="336" y="169" class="pill-text" fill="#FDA4AF">§ 5.2</text>
+    <text x="14" y="188" class="combo-sub" style="font-style:italic">长度固定  ·  不可逆  ·  无 key 输入</text>
+  </g>
+
+  <!-- ============ Combo Card C · HMAC (Emerald) ============ -->
+  <g transform="translate(940, 738)">
+    <rect x="0" y="0" width="400" height="200" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="400" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="400" height="4" fill="#34D399"/>
+    <circle cx="30" cy="32" r="14" fill="#34D399"/>
+    <text x="30" y="32" class="card-num">C</text>
+    <text x="56" y="32" class="card-title" style="font-size:15px">签名</text>
+    <line x1="14" y1="56" x2="386" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="76" class="section-label">信号组合</text>
+    <text x="14" y="98" class="combo-sig" fill="#6EE7B7">32 / 20 字节  +  显式 key 参数</text>
+    <text x="14" y="118" class="combo-sub">SHA256 / SHA1 长度,Mac.doFinal 或 HMAC API</text>
+    <text x="200" y="142" class="arrow-glyph" fill="#34D399">↓</text>
+    <text x="14" y="168" class="algo-name" fill="#6EE7B7" style="text-anchor:start">HMAC API 签名</text>
+    <rect x="286" y="158" width="100" height="22" rx="11" fill="#0E3D2A" stroke="#34D399" stroke-width="1"/>
+    <text x="336" y="169" class="pill-text" fill="#6EE7B7">第 13 篇</text>
+    <text x="14" y="188" class="combo-sub" style="font-style:italic">摘要长度  +  必须有 key  ⇒  HMAC</text>
+  </g>
+
+  <!-- ============================ Footer ============================ -->
+  <text x="700" y="962" class="footer-text">
+    <tspan class="footer-em">速记口诀:</tspan>  固定长 → RSA  ·  +16 → GCM  ·  16 倍 → AES  ·  8 倍 → DES  ·  等长 → 流  ·  短+长 → 混合  ·  32 hex → MD5  ·  带 key → HMAC
+  </text>
+</svg>

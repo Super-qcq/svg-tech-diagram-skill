@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1240 830" width="1240" height="830"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .layer-label { font-size: 13px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 1.2px; }
+    .layer-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 16px; font-weight: 800; fill: #F8FAFC; dominant-baseline: central; }
+    .card-title { font-size: 17px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .card-tag { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .api-name { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .api-desc { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .col-label { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #34D399; font-weight: 700; dominant-baseline: central; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 700; }
+    .footer-em-violet { fill: #A78BFA; font-weight: 700; }
+    .footer-em-emerald { fill: #34D399; font-weight: 700; }
+    .footer-em-amber { fill: #FBBF24; font-weight: 700; }
+  </style>
+  <rect width="1240" height="830" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="620" y="42" class="title-main">Frida Native 层 API <tspan class="title-accent">·</tspan> 依赖架构</text>
+  <text x="620" y="72" class="subtitle">底层 NativePointer 是基础载体，上层 API 围绕它展开；环境查询层旁路提供「目标地址」</text>
+
+  <!-- ============ Layer ③ Interceptor (top) y=130-260 ============ -->
+  <text x="36" y="116" class="layer-label">③  拦截层 · INTERCEPTOR  ── 把上面两层组合起来用</text>
+
+  <!-- Card: Interceptor.attach -->
+  <g transform="translate(36, 130)">
+    <rect x="0" y="0" width="416" height="130" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="416" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="416" height="4" fill="#38BDF8"/>
+    <text x="20" y="30" class="card-title">Interceptor.attach</text>
+    <text x="20" y="52" class="card-tag">在函数入口 / 出口安装监听器（旁观，不改行为）</text>
+    <text x="20" y="78" class="api-name">onEnter(args) { ... }</text>
+    <text x="20" y="98" class="api-name">onLeave(retval) { ... }</text>
+    <text x="20" y="118" class="api-desc"><tspan class="api-name" style="fill:#7DD3FC">args[i]</tspan> · <tspan class="api-name" style="fill:#7DD3FC">retval</tspan> · <tspan class="api-name" style="fill:#7DD3FC">this.context.xN</tspan> 都是 NativePointer</text>
+  </g>
+
+  <!-- Card: Interceptor.replace -->
+  <g transform="translate(480, 130)">
+    <rect x="0" y="0" width="416" height="130" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="416" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="416" height="4" fill="#38BDF8"/>
+    <text x="20" y="30" class="card-title">Interceptor.replace</text>
+    <text x="20" y="52" class="card-tag">用 NativeCallback 完全替换原函数实现</text>
+    <text x="20" y="78" class="api-name">replace(addr, callback)</text>
+    <text x="20" y="98" class="api-name">revert / detachAll / flush</text>
+    <text x="20" y="118" class="api-desc">callback 必须是 <tspan class="api-name" style="fill:#C4B5FD">NativeCallback</tspan>（中层提供）</text>
+  </g>
+
+  <!-- ============ Layer ② Tools (middle) y=312-472 ============ -->
+  <text x="36" y="298" class="layer-label">②  工具层 · MEMORY / NATIVEFUNCTION / NATIVECALLBACK / HEXDUMP  ── 直接操作 NativePointer</text>
+
+  <!-- Card: Memory.* -->
+  <g transform="translate(36, 312)">
+    <rect x="0" y="0" width="206" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="206" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="206" height="4" fill="#A78BFA"/>
+    <text x="14" y="28" class="card-title">Memory.*</text>
+    <text x="14" y="48" class="card-tag">读 · 写 · 分配 · 搜索</text>
+    <text x="14" y="74" class="api-name">read* / write*</text>
+    <text x="14" y="92" class="api-name">alloc / allocUtf8</text>
+    <text x="14" y="110" class="api-name">scan / scanSync</text>
+    <text x="14" y="128" class="api-name">protect / copy</text>
+    <text x="14" y="148" class="api-desc">入参全是 NativePointer</text>
+  </g>
+
+  <!-- Card: hexdump -->
+  <g transform="translate(254, 312)">
+    <rect x="0" y="0" width="206" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="206" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="206" height="4" fill="#A78BFA"/>
+    <text x="14" y="28" class="card-title">hexdump</text>
+    <text x="14" y="48" class="card-tag">内存可视化（全局函数）</text>
+    <text x="14" y="74" class="api-name">hexdump(addr, opts)</text>
+    <text x="14" y="96" class="api-desc">十六进制 + ASCII 视图</text>
+    <text x="14" y="116" class="api-desc">分析加密函数的</text>
+    <text x="14" y="134" class="api-desc">输入 / 输出必备</text>
+    <text x="14" y="152" class="api-desc">target = NativePointer</text>
+  </g>
+
+  <!-- Card: NativeFunction -->
+  <g transform="translate(472, 312)">
+    <rect x="0" y="0" width="206" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="206" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="206" height="4" fill="#A78BFA"/>
+    <text x="14" y="28" class="card-title">NativeFunction</text>
+    <text x="14" y="48" class="card-tag">JS → Native（主动调）</text>
+    <text x="14" y="74" class="api-name">new NativeFunction(</text>
+    <text x="14" y="92" class="api-name">  addr, ret, [args])</text>
+    <text x="14" y="116" class="api-desc">从 JS 直接调 libc /</text>
+    <text x="14" y="134" class="api-desc">SO 内部函数</text>
+    <text x="14" y="152" class="api-desc">addr 来自 ④ 旁路层</text>
+  </g>
+
+  <!-- Card: NativeCallback -->
+  <g transform="translate(690, 312)">
+    <rect x="0" y="0" width="206" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="206" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="206" height="4" fill="#A78BFA"/>
+    <text x="14" y="28" class="card-title">NativeCallback</text>
+    <text x="14" y="48" class="card-tag">Native → JS（提供回调）</text>
+    <text x="14" y="74" class="api-name">new NativeCallback(</text>
+    <text x="14" y="92" class="api-name">  fn, ret, [args])</text>
+    <text x="14" y="116" class="api-desc">产生函数指针交给</text>
+    <text x="14" y="134" class="api-desc">Native 长期持有</text>
+    <text x="14" y="152" class="api-desc">⚠ 受 JS GC 影响</text>
+  </g>
+
+  <!-- ============ Layer ① NativePointer (bottom) y=522-680 ============ -->
+  <text x="36" y="510" class="layer-label">①  基础载体 · NATIVEPOINTER  ── 一切数据的通用货币（64 位地址值的封装）</text>
+
+  <g transform="translate(36, 522)">
+    <rect x="0" y="0" width="860" height="158" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="860" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="860" height="4" fill="#34D399"/>
+
+    <text x="20" y="28" class="card-title">NativePointer · 64 位地址值的封装</text>
+    <text x="20" y="48" class="card-tag">所有上层 API 的入参 / 出参 / 返回值都建立在它之上 — 算术、读写、转换都有 64 位精度保证</text>
+
+    <line x1="20" y1="68" x2="840" y2="68" stroke="#1E3A2A" stroke-width="1"/>
+
+    <!-- Column 1 算术运算 -->
+    <text x="20" y="86" class="col-label">算术运算</text>
+    <text x="20" y="106" class="api-name">add / sub / and / or</text>
+    <text x="20" y="124" class="api-name">shr / shl / not / xor</text>
+    <text x="20" y="144" class="api-desc">·  64 位安全 · 不掉精度</text>
+
+    <!-- Column 2 内存读写 -->
+    <text x="230" y="86" class="col-label">内存读写</text>
+    <text x="230" y="106" class="api-name">readS32 / readPointer</text>
+    <text x="230" y="124" class="api-name">writeU8 / writeByteArr</text>
+    <text x="230" y="144" class="api-desc">·  Frida 14+ 推荐链式</text>
+
+    <!-- Column 3 类型转换 -->
+    <text x="440" y="86" class="col-label">类型转换</text>
+    <text x="440" y="106" class="api-name">toInt32 / toUInt32</text>
+    <text x="440" y="124" class="api-name">toString(16)</text>
+    <text x="440" y="144" class="api-desc">·  显式转才掉精度</text>
+
+    <!-- Column 4 比较与判定 -->
+    <text x="650" y="86" class="col-label">比较 / 判定</text>
+    <text x="650" y="106" class="api-name">equals / compare</text>
+    <text x="650" y="124" class="api-name">isNull</text>
+    <text x="650" y="144" class="api-desc">·  跨 2^53 也安全</text>
+  </g>
+
+  <!-- ============ ④ 旁路 · 环境查询层 (right column) y=130-680 ============ -->
+  <text x="916" y="116" class="layer-label">④  旁路 · 环境查询</text>
+
+  <g transform="translate(916, 130)">
+    <rect x="0" y="0" width="288" height="550" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="288" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="288" height="4" fill="#FBBF24"/>
+
+    <text x="14" y="28" class="card-title">提供「目标地址」</text>
+    <text x="14" y="48" class="card-tag">向 ① ② ③ 三层注入 NativePointer</text>
+
+    <!-- Process -->
+    <line x1="14" y1="70" x2="274" y2="70" stroke="#3F2F0E" stroke-width="1"/>
+    <text x="14" y="86" class="card-title" style="font-size: 15px; fill: #FBBF24">Process</text>
+    <text x="14" y="106" class="api-name">id / arch / platform</text>
+    <text x="14" y="124" class="api-name">pageSize / pointerSize</text>
+    <text x="14" y="142" class="api-name">enumerateModules()</text>
+    <text x="14" y="160" class="api-name">enumerateRanges(prot)</text>
+    <text x="14" y="178" class="api-name">enumerateThreads()</text>
+
+    <!-- Module -->
+    <line x1="14" y1="198" x2="274" y2="198" stroke="#3F2F0E" stroke-width="1"/>
+    <text x="14" y="214" class="card-title" style="font-size: 15px; fill: #FBBF24">Module</text>
+    <text x="14" y="234" class="api-name">findExportByName(...)</text>
+    <text x="14" y="252" class="api-name">getExportByName(...)</text>
+    <text x="14" y="270" class="api-name">findGlobalExportByName</text>
+    <text x="14" y="288" class="api-name">enumerateExports()</text>
+    <text x="14" y="306" class="api-name">enumerateImports()</text>
+    <text x="14" y="324" class="api-desc">·  module.base / .size</text>
+
+    <!-- Thread -->
+    <line x1="14" y1="346" x2="274" y2="346" stroke="#3F2F0E" stroke-width="1"/>
+    <text x="14" y="362" class="card-title" style="font-size: 15px; fill: #FBBF24">Thread</text>
+    <text x="14" y="382" class="api-name">backtrace(ctx, mode)</text>
+    <text x="14" y="402" class="api-desc">·  抓 Native 调用栈</text>
+
+    <!-- DebugSymbol -->
+    <line x1="14" y1="422" x2="274" y2="422" stroke="#3F2F0E" stroke-width="1"/>
+    <text x="14" y="438" class="card-title" style="font-size: 15px; fill: #FBBF24">DebugSymbol</text>
+    <text x="14" y="458" class="api-name">fromAddress(addr)</text>
+    <text x="14" y="478" class="api-desc">·  地址 → 函数名 + 偏移</text>
+
+    <!-- footer -->
+    <line x1="14" y1="498" x2="274" y2="498" stroke="#3F2F0E" stroke-width="1"/>
+    <text x="14" y="516" class="api-desc" style="fill:#FBBF24; font-weight:700">所有返回值都是</text>
+    <text x="14" y="534" class="api-name" style="fill:#FBBF24; font-weight:700">NativePointer</text>
+  </g>
+
+  <!-- ============ FOOTER ============ -->
+  <line x1="36" y1="710" x2="1204" y2="710" stroke="#1E293B" stroke-width="1"/>
+  <text x="620" y="734" class="footer-text">读图顺序：先看 <tspan class="footer-em-emerald">①  NativePointer</tspan> 是什么 → 再看 <tspan class="footer-em-violet">②  工具层</tspan> 用它做什么 → 最后 <tspan class="footer-em">③  拦截层</tspan> 怎么把它们组合起来</text>
+  <text x="620" y="758" class="footer-text"><tspan class="footer-em-amber">④  旁路</tspan> 独立于主链路，向上面三层注入「目标地址」── 没它，上面三层连入口都找不到</text>
+  <text x="620" y="784" class="footer-text" style="fill:#94A3B8">本图与正文 §1 表格互补：表给"清单"，图给"位置感"——后续翻看时按层定位 API 更快</text>
+</svg>

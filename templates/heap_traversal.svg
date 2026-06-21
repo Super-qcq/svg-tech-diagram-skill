@@ -1,0 +1,414 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 700" width="1200" height="700"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .panel-title { font-size: 17px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .body { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .label { font-size: 11px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.3px; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 11px; fill: #64748B; dominant-baseline: central; font-style: italic; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+    .obj-label { font-size: 9px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; font-family: 'SF Mono', 'Menlo', monospace; }
+  </style>
+  <rect width="1200" height="700" fill="url(#canvasBg)"/>
+
+  <text x="600" y="42" class="title-main">Java.choose 堆遍历原理<tspan class="title-accent"> · </tspan>性能与堆大小成正比</text>
+  <text x="600" y="72" class="subtitle">命中 1 个和命中 1000 个耗时几乎相同 — 决定性能的是「总对象数」,不是「目标数」</text>
+
+  <!-- ============ 左侧:堆布局 ============ -->
+  <g transform="translate(36, 100)">
+    <rect x="0" y="0" width="780" height="380" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="780" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="780" height="4" fill="#38BDF8"/>
+
+    <text x="20" y="28" class="panel-title">ART Managed Heap (例:~1,000,000 对象)</text>
+    <text x="380" y="30" class="body" style="fill:#94A3B8;font-size:12px">每个小方块 = 一个 Java 对象,颜色 = 类型</text>
+
+    <!-- 图例 -->
+    <g transform="translate(20, 52)">
+      <rect x="0" y="0" width="14" height="14" rx="2" fill="#475569"/>
+      <text x="20" y="7" class="label" style="font-size:10px">String</text>
+      <rect x="70" y="0" width="14" height="14" rx="2" fill="#0C4A6E"/>
+      <text x="90" y="7" class="label" style="font-size:10px">Activity</text>
+      <rect x="148" y="0" width="14" height="14" rx="2" fill="#3D2E0A"/>
+      <text x="168" y="7" class="label" style="font-size:10px">byte[]</text>
+      <rect x="220" y="0" width="14" height="14" rx="2" fill="#1E1B33"/>
+      <text x="240" y="7" class="label" style="font-size:10px">Map</text>
+      <rect x="280" y="0" width="14" height="14" rx="2" fill="#2E1421"/>
+      <text x="300" y="7" class="label" style="font-size:10px">Bitmap</text>
+      <rect x="346" y="0" width="14" height="14" rx="2" fill="#34D399" stroke="#86EFAC" stroke-width="1.5"/>
+      <text x="366" y="7" class="label" style="font-size:10px;fill:#86EFAC;font-weight:700">TokenManager (目标)</text>
+    </g>
+
+    <!-- 堆网格 - 30 列 x 12 行 -->
+    <g transform="translate(20, 80)">
+      <!-- 由于无法循环,手工铺一片对象网格 (每个 cell 22x16, 间隔 2px) -->
+      <!-- 第 1 行 -->
+      <g transform="translate(0,0)">
+        <rect x="0" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+      </g>
+      <!-- 余下 11 行用更紧凑方式生成 -->
+      <g transform="translate(0,18)">
+        <rect x="0" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#34D399" rx="2" stroke="#86EFAC" stroke-width="1.5"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#475569" rx="2"/>
+      </g>
+      <g transform="translate(0,36)">
+        <rect x="0" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#475569" rx="2"/>
+      </g>
+      <g transform="translate(0,54)">
+        <rect x="0" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#475569" rx="2"/>
+      </g>
+      <g transform="translate(0,72)">
+        <rect x="0" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#34D399" rx="2" stroke="#86EFAC" stroke-width="1.5"/>
+        <rect x="360" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+      </g>
+      <g transform="translate(0,90)">
+        <rect x="0" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#475569" rx="2"/>
+      </g>
+      <g transform="translate(0,108)">
+        <rect x="0" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+      </g>
+      <g transform="translate(0,126)">
+        <rect x="0" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#34D399" rx="2" stroke="#86EFAC" stroke-width="1.5"/>
+        <rect x="432" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+      </g>
+      <g transform="translate(0,144)">
+        <rect x="0" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="24" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="48" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="72" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="96" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="120" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="144" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="168" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="192" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="216" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="240" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="264" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="288" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="312" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="336" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="360" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="384" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="408" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="432" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="456" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="480" y="0" width="22" height="16" fill="#0C4A6E" rx="2"/>
+        <rect x="504" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="528" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="552" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="576" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="600" y="0" width="22" height="16" fill="#1E1B33" rx="2"/>
+        <rect x="624" y="0" width="22" height="16" fill="#475569" rx="2"/>
+        <rect x="648" y="0" width="22" height="16" fill="#3D2E0A" rx="2"/>
+        <rect x="672" y="0" width="22" height="16" fill="#2E1421" rx="2"/>
+        <rect x="696" y="0" width="22" height="16" fill="#475569" rx="2"/>
+      </g>
+    </g>
+
+    <!-- 扫描线 (从左到右扫描整个堆) -->
+    <line x1="20" y1="240" x2="740" y2="240" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6,3" opacity="0.7"/>
+    <text x="380" y="252" class="label" style="text-anchor:middle;fill:#FDE68A;font-size:11px">↑ 每个对象都要 instanceof 检查 (无论命中多少个)</text>
+
+    <!-- 性能箭头标记 "扫一圈" -->
+    <g transform="translate(20, 290)">
+      <rect x="0" y="0" width="740" height="60" rx="6" fill="#020617" stroke="#FBBF24" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="370" y="20" class="body" style="font-size:13px;text-anchor:middle;fill:#FDE68A;font-weight:600">遍历范围:堆上全部对象</text>
+      <text x="370" y="42" class="body" style="font-size:12px;text-anchor:middle;fill:#E2E8F0">只能扫一遍堆,无法用类型索引提速 (ART 不为 Java.choose 维护类型索引)</text>
+    </g>
+  </g>
+
+  <!-- ============ 右侧:性能对比 + 反模式 ============ -->
+  <g transform="translate(836, 100)">
+    <!-- 性能数据卡片 -->
+    <rect x="0" y="0" width="328" height="180" rx="10" fill="#0F2A1F" stroke="#34D399" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="328" height="5" rx="10" fill="#34D399"/>
+    <text x="20" y="26" class="panel-title" style="font-size:15px">性能特征</text>
+
+    <text x="20" y="52" class="body" style="fill:#6EE7B7;font-size:12px">堆 1M 对象,目标 1 个</text>
+    <rect x="20" y="62" width="288" height="22" rx="4" fill="#020617"/>
+    <text x="28" y="73" class="code">遍历 1,000,000  耗时 ~2-3s</text>
+
+    <text x="20" y="100" class="body" style="fill:#6EE7B7;font-size:12px">堆 1M 对象,目标 1000 个</text>
+    <rect x="20" y="110" width="288" height="22" rx="4" fill="#020617"/>
+    <text x="28" y="121" class="code">遍历 1,000,000  耗时 ~2-3s</text>
+
+    <text x="20" y="148" class="body" style="font-size:11.5px;fill:#FDE68A;font-weight:600">→ 命中数量 N 不影响耗时</text>
+    <text x="20" y="166" class="code"><tspan style="fill:#FCD34D">O(总堆大小)</tspan>,与 N 无关</text>
+  </g>
+
+  <!-- 反模式警告 -->
+  <g transform="translate(836, 296)">
+    <rect x="0" y="0" width="328" height="184" rx="10" fill="#2E1421" stroke="#FB7185" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="328" height="5" rx="10" fill="#FB7185"/>
+    <text x="20" y="26" class="panel-title" style="font-size:15px;fill:#FDA4AF">反模式</text>
+
+    <text x="20" y="50" class="body" style="font-size:12px;fill:#FCA5A5">❌ 在 Hook 回调里循环 choose</text>
+    <rect x="20" y="60" width="288" height="80" rx="4" fill="#020617"/>
+    <text x="28" y="74" class="code">SomeClass.method.<tspan style="fill:#F472B6">implementation</tspan></text>
+    <text x="28" y="90" class="code">  = <tspan style="fill:#F472B6">function</tspan>() {</text>
+    <text x="28" y="106" class="code">    <tspan style="fill:#A5F3FC">Java.choose</tspan>(...);  <tspan class="code-comment">// 每次</tspan></text>
+    <text x="28" y="122" class="code">    <tspan class="code-comment">// 调用都遍历全堆 → ANR</tspan></text>
+    <text x="28" y="138" class="code">  };</text>
+
+    <text x="20" y="160" class="body" style="font-size:11.5px;fill:#86EFAC;font-weight:600">✓ 初始化时 choose 一次,</text>
+    <text x="20" y="174" class="body" style="font-size:11.5px;fill:#86EFAC;font-weight:600">  retain 引用,后续直接用</text>
+  </g>
+
+  <text x="600" y="510" class="footer-text" style="display:none"></text>
+  <text x="600" y="540" class="footer-text"><tspan class="footer-em">速记：</tspan>Java.choose 是「全堆扫描 + 类型筛选」 — 用一次,缓存结果;不要在高频回调里反复触发</text>
+  <text x="600" y="566" class="footer-text" style="fill:#94A3B8;font-size:12px">底层:ART 提供堆遍历 (类似 GC mark 阶段),Frida 在每个对象上做 instanceof,匹配则 onMatch</text>
+</svg>

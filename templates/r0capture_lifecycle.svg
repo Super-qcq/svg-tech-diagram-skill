@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 1620" width="1200" height="1620"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main { font-size: 28px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 15px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .phase-label { font-size: 22px; font-weight: 700; letter-spacing: 1px; dominant-baseline: central; }
+    .phase-sub { font-size: 14px; fill: #94A3B8; font-style: italic; dominant-baseline: central; }
+    .step-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 24px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .step-title { font-size: 20px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .step-desc { font-size: 14px; fill: #CBD5E1; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-key { fill: #F472B6; }
+    .code-str { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .code-out { fill: #86EFAC; }
+    .code-comment { fill: #64748B; font-style: italic; }
+    .sub-bullet { font-size: 14px; fill: #E2E8F0; dominant-baseline: central; }
+    .actor-pill { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  </style>
+  <rect width="1200" height="1620" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="46" class="title-main">一条命令的生命周期 <tspan class="title-accent">·</tspan> 从按下回车到第一个包落盘</text>
+  <text x="600" y="80" class="subtitle">python3 r0capture.py -U -f com.example.app -v -p out.pcap</text>
+
+  <!-- ============ PHASE A 准备启动 (Cyan) ============ -->
+  <g transform="translate(36, 130)">
+    <rect x="0" y="-4" width="8" height="32" rx="4" fill="#38BDF8"/>
+    <text x="24" y="12" class="phase-label" fill="#38BDF8">阶段 A · 准备启动</text>
+    <text x="290" y="14" class="phase-sub">主机 PC 侧 · spawn 目标进程</text>
+  </g>
+
+  <!-- Step 1: CLI 解析 -->
+  <g transform="translate(36, 174)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#38BDF8"/>
+    <circle cx="54" cy="50" r="24" fill="#38BDF8"/>
+    <text x="54" y="50" class="step-num">1</text>
+    <text x="100" y="34" class="step-title">CLI 解析</text>
+    <text x="220" y="36" class="step-desc">argparse 拆出 4 个 flag</text>
+    <rect x="1000" y="22" width="108" height="26" rx="13" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="1054" y="35" class="actor-pill" fill="#7DD3FC">PC</text>
+    <text x="100" y="70" class="code"><tspan class="code-comment">-U</tspan> → isUsb &#160;&#160;&#160; <tspan class="code-comment">-f</tspan> → isSpawn &#160;&#160;&#160; <tspan class="code-comment">-v</tspan> → verbose &#160;&#160;&#160; <tspan class="code-comment">-p</tspan> → pcap=<tspan class="code-str">"out.pcap"</tspan></text>
+  </g>
+
+  <!-- Step 2: USB 连接 -->
+  <g transform="translate(36, 290)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#38BDF8"/>
+    <circle cx="54" cy="50" r="24" fill="#38BDF8"/>
+    <text x="54" y="50" class="step-num">2</text>
+    <text x="100" y="34" class="step-title">连接 USB 设备</text>
+    <text x="250" y="36" class="step-desc">找到接在 USB 上的第一个 frida-server</text>
+    <rect x="1000" y="22" width="108" height="26" rx="13" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="1054" y="35" class="actor-pill" fill="#7DD3FC">PC</text>
+    <text x="100" y="70" class="code">device = <tspan class="code-type">frida</tspan>.<tspan class="code-key">get_usb_device</tspan>(timeout=<tspan class="code-out">10</tspan>)</text>
+  </g>
+
+  <!-- Step 3: Spawn -->
+  <g transform="translate(36, 406)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#38BDF8"/>
+    <circle cx="54" cy="50" r="24" fill="#38BDF8"/>
+    <text x="54" y="50" class="step-num">3</text>
+    <text x="100" y="34" class="step-title">Spawn 目标进程</text>
+    <text x="262" y="36" class="step-desc">拉起 App 但暂停在入口，等待 Hook 部署</text>
+    <rect x="1000" y="22" width="108" height="26" rx="13" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="1054" y="35" class="actor-pill" fill="#7DD3FC">PC</text>
+    <text x="100" y="70" class="code">pid = device.<tspan class="code-key">spawn</tspan>([<tspan class="code-str">"com.example.app"</tspan>])  &#160;&#160;&#160;  session = device.<tspan class="code-key">attach</tspan>(pid)</text>
+  </g>
+
+  <!-- ============ PHASE B 注入运行时 (Violet) ============ -->
+  <g transform="translate(36, 550)">
+    <rect x="0" y="-4" width="8" height="32" rx="4" fill="#A78BFA"/>
+    <text x="24" y="12" class="phase-label" fill="#A78BFA">阶段 B · 注入运行时</text>
+    <text x="316" y="14" class="phase-sub">PC ↔ Device 双向准备 · 文件头落盘 · Hook 上桩</text>
+  </g>
+
+  <!-- Step 4: pcap 全局头 -->
+  <g transform="translate(36, 594)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#A78BFA"/>
+    <circle cx="54" cy="50" r="24" fill="#A78BFA"/>
+    <text x="54" y="50" class="step-num">4</text>
+    <text x="100" y="34" class="step-title">写 pcap 全局头</text>
+    <text x="262" y="36" class="step-desc">24 字节文件头先落盘，后续每个包追加</text>
+    <rect x="1000" y="22" width="108" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="1054" y="35" class="actor-pill" fill="#6EE7B7">文件</text>
+    <text x="100" y="70" class="code">Magic <tspan class="code-out">0xa1b2c3d4</tspan>  +  version <tspan class="code-out">2.4</tspan>  +  …  +  LINKTYPE_IPV4 (<tspan class="code-out">228</tspan>)</text>
+  </g>
+
+  <!-- Step 5: 注入 script.js (LONG) -->
+  <g transform="translate(36, 710)">
+    <rect x="0" y="0" width="1128" height="200" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="200" rx="2" fill="#A78BFA"/>
+    <circle cx="54" cy="46" r="24" fill="#A78BFA"/>
+    <text x="54" y="46" class="step-num">5</text>
+    <text x="100" y="30" class="step-title">注入 script.js</text>
+    <text x="236" y="32" class="step-desc">14 KB JavaScript 跨进程注入到 App 内部</text>
+    <rect x="978" y="18" width="130" height="26" rx="13" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1"/>
+    <text x="1043" y="31" class="actor-pill" fill="#C4B5FD">PC → Device</text>
+
+    <rect x="100" y="56" width="1010" height="32" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="114" y="72" class="code">session.<tspan class="code-key">create_script</tspan>(<tspan class="code-type">open</tspan>(<tspan class="code-str">'script.js'</tspan>).read())  →  script.<tspan class="code-key">load</tspan>()</text>
+
+    <g transform="translate(100, 100)">
+      <circle cx="6" cy="14" r="3.5" fill="#A78BFA"/>
+      <text x="22" y="14" class="sub-bullet"><tspan class="code-type">initializeGlobals()</tspan> 解析 SSL_read / SSL_write / SSL_get_fd / SSL_get_session 地址</text>
+
+      <circle cx="6" cy="42" r="3.5" fill="#A78BFA"/>
+      <text x="22" y="42" class="sub-bullet"><tspan class="code-type">Interceptor.attach</tspan>(SSL_read, …)  +  <tspan class="code-type">Interceptor.attach</tspan>(SSL_write, …)</text>
+
+      <circle cx="6" cy="70" r="3.5" fill="#A78BFA"/>
+      <text x="22" y="70" class="sub-bullet"><tspan class="code-type">Java.perform(…)</tspan> 部署所有 Java Hook（SSLSocket 栈 / 证书 dump / Pinning 定位）</text>
+    </g>
+  </g>
+
+  <!-- Step 6: resume -->
+  <g transform="translate(36, 926)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#A78BFA"/>
+    <circle cx="54" cy="50" r="24" fill="#A78BFA"/>
+    <text x="54" y="50" class="step-num">6</text>
+    <text x="100" y="34" class="step-title">resume</text>
+    <text x="186" y="36" class="step-desc">解除 spawn 时的挂起，App 从入口开始正常执行</text>
+    <rect x="978" y="22" width="130" height="26" rx="13" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1"/>
+    <text x="1043" y="35" class="actor-pill" fill="#C4B5FD">PC → Device</text>
+    <text x="100" y="70" class="code">device.<tspan class="code-key">resume</tspan>(pid)  &#160;&#160;&#160;  <tspan class="code-comment"># Hook 已就位 · 先 hook 后 run · 零遗漏</tspan></text>
+  </g>
+
+  <!-- ============ PHASE C 实时抓包 (Emerald) ============ -->
+  <g transform="translate(36, 1070)">
+    <rect x="0" y="-4" width="8" height="32" rx="4" fill="#34D399"/>
+    <text x="24" y="12" class="phase-label" fill="#34D399">阶段 C · 实时抓包</text>
+    <text x="290" y="14" class="phase-sub">App 跑起来后，每次 HTTPS 都会闯进 Hook</text>
+  </g>
+
+  <!-- Step 7: App 发起 HTTPS (LONG) -->
+  <g transform="translate(36, 1114)">
+    <rect x="0" y="0" width="1128" height="200" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="200" rx="2" fill="#34D399"/>
+    <circle cx="54" cy="46" r="24" fill="#34D399"/>
+    <text x="54" y="46" class="step-num">7</text>
+    <text x="100" y="30" class="step-title">App 发起 HTTPS 请求 · Hook 触发</text>
+    <text x="470" y="32" class="step-desc">所有的"魔法"都发生在这一步</text>
+    <rect x="1000" y="18" width="108" height="26" rx="13" fill="#713F12" stroke="#FBBF24" stroke-width="1"/>
+    <text x="1054" y="31" class="actor-pill" fill="#FDE68A">App 进程</text>
+
+    <g transform="translate(100, 60)">
+      <circle cx="6" cy="14" r="3.5" fill="#34D399"/>
+      <text x="22" y="14" class="sub-bullet">OkHttp / HttpURLConnection 进入 SSL 加密流程</text>
+
+      <circle cx="6" cy="42" r="3.5" fill="#34D399"/>
+      <text x="22" y="42" class="sub-bullet">Conscrypt → <tspan class="code-type">BoringSSL.SSL_write</tspan>(ssl, buf, num) <tspan style="fill:#FBBF24">被 Frida 拦截</tspan></text>
+
+      <circle cx="6" cy="70" r="3.5" fill="#34D399"/>
+      <text x="22" y="70" class="sub-bullet"><tspan class="code-type">getPortsAndAddresses</tspan>(fd, false) 取出五元组</text>
+
+      <circle cx="6" cy="98" r="3.5" fill="#34D399"/>
+      <text x="22" y="98" class="sub-bullet"><tspan class="code-type">getSslSessionId</tspan>(ssl) 取出会话 ID</text>
+
+      <text x="0" y="126" class="sub-bullet" style="font-weight:700;fill:#86EFAC">→ <tspan class="code-key">send</tspan>(message, buf[0:num]) 跨进程上报给 Python</text>
+    </g>
+  </g>
+
+  <!-- Step 8: on_message (MEDIUM) -->
+  <g transform="translate(36, 1330)">
+    <rect x="0" y="0" width="1128" height="140" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="140" rx="2" fill="#34D399"/>
+    <circle cx="54" cy="50" r="24" fill="#34D399"/>
+    <text x="54" y="50" class="step-num">8</text>
+    <text x="100" y="34" class="step-title">Python on_message 回调</text>
+    <text x="378" y="36" class="step-desc">把字节流伪造成 TCP 包写入文件</text>
+    <rect x="978" y="22" width="130" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="1043" y="35" class="actor-pill" fill="#6EE7B7">Device → PC</text>
+
+    <g transform="translate(100, 64)">
+      <circle cx="6" cy="14" r="3.5" fill="#34D399"/>
+      <text x="22" y="14" class="sub-bullet">解码 src_addr / dst_addr 为字符串（verbose 时控制台打印）</text>
+
+      <circle cx="6" cy="42" r="3.5" fill="#34D399"/>
+      <text x="22" y="42" class="sub-bullet"><tspan class="code-type">log_pcap</tspan>(…) 伪造 <tspan style="fill:#FBBF24">IPv4 + TCP 头</tspan>，追加到 out.pcap（LINKTYPE=228 / Flags=PSH+ACK / Chksum=0）</text>
+    </g>
+  </g>
+
+  <!-- Step 9: Wireshark -->
+  <g transform="translate(36, 1486)">
+    <rect x="0" y="0" width="1128" height="100" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1.8" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="5" height="100" rx="2" fill="#34D399"/>
+    <circle cx="54" cy="50" r="24" fill="#34D399"/>
+    <text x="54" y="50" class="step-num">9</text>
+    <text x="100" y="34" class="step-title" style="fill:#6EE7B7">用 Wireshark 打开 out.pcap</text>
+    <text x="408" y="36" class="step-desc">HTTP 头 / JSON / Protobuf 全部明文展开</text>
+    <rect x="1000" y="22" width="108" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1.5"/>
+    <text x="1054" y="35" class="actor-pill" fill="#6EE7B7">★ 完成</text>
+    <text x="100" y="70" class="code"><tspan class="code-comment"># pcap 也能用 tshark / scapy 程序化分析，不一定要 GUI</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 1020" width="1200" height="1020"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #FB7185; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .lane-title { font-size: 16px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .lane-sub { font-size: 12px; fill: #94A3B8; dominant-baseline: central; text-anchor: middle; }
+    .time-label { font-size: 12px; fill: #CBD5E1; font-weight: 700; dominant-baseline: central; text-anchor: middle; font-family: 'SF Mono','Menlo',monospace; }
+    .step-num { font-family: 'SF Mono','Menlo',monospace; font-size: 18px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .step-title { font-size: 13px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; text-anchor: start; }
+    .step-body { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; text-anchor: start; }
+    .code-snippet { font-family: 'SF Mono','Menlo',monospace; font-size: 11px; fill: #A5F3FC; dominant-baseline: central; text-anchor: start; }
+    .pill-txt { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="1020" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="42" class="title-main">libttboringssl 延迟加载 + dlopen 监听 <tspan class="title-accent">·</tspan> 时序图</text>
+  <text x="600" y="72" class="subtitle">字节系产品的 SO 不在 App 启动时加载 - 必须等 dlopen 触发后再安装 Hook</text>
+
+  <!-- 4 道泳道顶部标题 -->
+  <g transform="translate(0, 108)">
+    <rect x="100" y="0" width="240" height="50" rx="10" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="220" y="18" class="lane-title">Frida 脚本</text>
+    <text x="220" y="36" class="lane-sub">PC 注入的 JS</text>
+
+    <rect x="380" y="0" width="240" height="50" rx="10" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="500" y="18" class="lane-title">android_dlopen_ext</text>
+    <text x="500" y="36" class="lane-sub">libc.so 内核加载器</text>
+
+    <rect x="660" y="0" width="240" height="50" rx="10" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.4"/>
+    <text x="780" y="18" class="lane-title">App 代码</text>
+    <text x="780" y="36" class="lane-sub">应用 Java/Native 业务</text>
+
+    <rect x="940" y="0" width="240" height="50" rx="10" fill="#2E1421" stroke="#FB7185" stroke-width="1.4"/>
+    <text x="1060" y="18" class="lane-title">libttboringssl.so</text>
+    <text x="1060" y="36" class="lane-sub">字节定制 BoringSSL</text>
+  </g>
+
+  <!-- 4 道泳道竖向虚线 -->
+  <g stroke="#64748B" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.85">
+    <line x1="220" y1="172" x2="220" y2="900"/>
+    <line x1="500" y1="172" x2="500" y2="900"/>
+    <line x1="780" y1="172" x2="780" y2="900"/>
+    <line x1="1060" y1="172" x2="1060" y2="900"/>
+  </g>
+
+  <!-- ============ Step 1: 查询 SO 是否加载 ============ -->
+  <text x="56" y="244" class="time-label">T = 0s</text>
+  <g transform="translate(56, 212)">
+    <circle cx="0" cy="0" r="18" fill="#38BDF8" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">①</text>
+  </g>
+  <g transform="translate(110, 188)">
+    <rect x="0" y="0" width="220" height="56" rx="8" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="12" y="18" class="step-title">查询 SO 是否已加载</text>
+    <text x="12" y="36" class="code-snippet">Process.findModuleByName(</text>
+    <text x="12" y="50" class="code-snippet">  "libttboringssl.so")</text>
+  </g>
+  <!-- 跨道：脚本 -> 库列指示 "尚未加载" -->
+  <line x1="332" y1="216" x2="1005" y2="216" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.65"/>
+  <text x="650" y="206" style="font-size:11px;fill:#94A3B8;text-anchor:middle;dominant-baseline:central">返回 null - 库未加载</text>
+  <g transform="translate(1060, 216)">
+    <rect x="-55" y="-13" width="110" height="26" rx="13" fill="#2E1421" stroke="#FB7185" stroke-width="1.2"/>
+    <text x="0" y="0" class="pill-txt" fill="#FB7185">尚未加载</text>
+  </g>
+
+  <!-- ============ Step 2: Hook dlopen ============ -->
+  <text x="56" y="352" class="time-label">T + 5ms</text>
+  <g transform="translate(56, 320)">
+    <circle cx="0" cy="0" r="18" fill="#38BDF8" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">②</text>
+  </g>
+  <g transform="translate(110, 296)">
+    <rect x="0" y="0" width="220" height="68" rx="8" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="12" y="18" class="step-title">监听 dlopen 加载事件</text>
+    <text x="12" y="36" class="code-snippet">Interceptor.attach(</text>
+    <text x="12" y="50" class="code-snippet">  android_dlopen_ext,</text>
+    <text x="12" y="62" class="code-snippet">  { onEnter, onLeave })</text>
+  </g>
+  <!-- 安装到 dlopen handler -->
+  <line x1="332" y1="330" x2="378" y2="330" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <g transform="translate(380, 312)">
+    <rect x="0" y="0" width="120" height="36" rx="8" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="60" y="18" class="step-title" style="text-anchor:middle;font-size:12px;fill:#C4B5FD">Hook 已就位</text>
+  </g>
+
+  <!-- ============ Step 3: 用户触发 App 调用 dlopen ============ -->
+  <text x="56" y="480" class="time-label">T + 8s</text>
+  <g transform="translate(56, 448)">
+    <circle cx="0" cy="0" r="18" fill="#FBBF24" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">③</text>
+  </g>
+  <g transform="translate(670, 422)">
+    <rect x="0" y="0" width="220" height="58" rx="8" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.2"/>
+    <text x="12" y="18" class="step-title">用户首次触发网络功能</text>
+    <text x="12" y="36" class="step-body">App 业务逻辑首次需要</text>
+    <text x="12" y="50" class="step-body">发起 HTTPS 请求</text>
+  </g>
+  <!-- App -> dlopen 调用 -->
+  <line x1="668" y1="450" x2="502" y2="450" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="572" y="438" width="80" height="22" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="1"/>
+  <text x="612" y="449" class="step-title" style="text-anchor:middle;font-size:11px;fill:#FCD34D">dlopen()</text>
+
+  <!-- ============ Step 4: SO 加载 + onEnter 捕获 ============ -->
+  <text x="56" y="602" class="time-label">T + 8.1s</text>
+  <g transform="translate(56, 570)">
+    <circle cx="0" cy="0" r="18" fill="#A78BFA" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">④</text>
+  </g>
+  <!-- onEnter capture in dlopen lane -->
+  <g transform="translate(380, 544)">
+    <rect x="0" y="0" width="240" height="58" rx="8" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="12" y="18" class="step-title">onEnter 捕获 libPath</text>
+    <text x="12" y="36" class="code-snippet">this.libPath =</text>
+    <text x="12" y="50" class="code-snippet">  args[0].readCString()</text>
+  </g>
+  <!-- dlopen -> SO 加载 -->
+  <line x1="622" y1="572" x2="1005" y2="572" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5,3" opacity="0.85" marker-end="url(#arrow-violet)"/>
+  <rect x="730" y="560" width="100" height="22" rx="11" fill="#0F172A" stroke="#A78BFA" stroke-width="1"/>
+  <text x="780" y="571" class="step-title" style="text-anchor:middle;font-size:11px;fill:#C4B5FD">加载 ELF 到内存</text>
+  <!-- SO loaded badge -->
+  <g transform="translate(1060, 572)">
+    <rect x="-55" y="-13" width="110" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1.2"/>
+    <text x="0" y="0" class="pill-txt" fill="#34D399">加载完成</text>
+  </g>
+
+  <!-- ============ Step 5: onLeave 回调，安装 Hook ============ -->
+  <text x="56" y="730" class="time-label">T + 8.2s</text>
+  <g transform="translate(56, 698)">
+    <circle cx="0" cy="0" r="18" fill="#34D399" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">⑤</text>
+  </g>
+  <!-- 脚本盒（中心对齐 step 5 圆心 y=698，rect y=658-738）-->
+  <g transform="translate(110, 658)">
+    <rect x="0" y="0" width="220" height="80" rx="8" fill="#0F2A1F" stroke="#34D399" stroke-width="1.5"/>
+    <text x="12" y="18" class="step-title" style="fill:#86EFAC">立即调用 hookTTBoringSSL()</text>
+    <text x="12" y="36" class="code-snippet">if (libPath.indexOf(</text>
+    <text x="12" y="50" class="code-snippet">  "ttboringssl") !== -1)</text>
+    <text x="12" y="64" class="code-snippet">  hookTTBoringSSL()</text>
+  </g>
+  <!-- onLeave 箭头：指向脚本盒右边缘上半部 y=678 -->
+  <line x1="420" y1="678" x2="334" y2="678" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <rect x="420" y="667" width="80" height="22" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="1"/>
+  <text x="460" y="678" class="step-title" style="text-anchor:middle;font-size:11px;fill:#86EFAC">onLeave</text>
+  <!-- 脚本 -> SO 安装 Hook（从脚本盒右边缘下半部 y=720 直线右行）-->
+  <line x1="330" y1="720" x2="993" y2="720" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)" opacity="0.9"/>
+  <rect x="500" y="709" width="200" height="22" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="1"/>
+  <text x="600" y="720" style="font-size:11px;fill:#86EFAC;text-anchor:middle;dominant-baseline:central;font-weight:600">在 libttboringssl 内安装 Hook</text>
+  <!-- Hook installed badge (与直线 y=720 对齐) -->
+  <g transform="translate(1060, 720)">
+    <rect x="-65" y="-13" width="130" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1.5"/>
+    <text x="0" y="0" class="pill-txt" fill="#34D399">Hook 已就位</text>
+  </g>
+
+  <!-- ============ Step 6: 后续 TLS 命中 ============ -->
+  <text x="56" y="892" class="time-label">T + 8.5s</text>
+  <g transform="translate(56, 860)">
+    <circle cx="0" cy="0" r="18" fill="#FB7185" filter="url(#softShadow)"/>
+    <text x="0" y="0" class="step-num" style="fill:#0F172A">⑥</text>
+  </g>
+  <!-- App 触发 TLS -->
+  <g transform="translate(670, 846)">
+    <rect x="0" y="0" width="220" height="28" rx="8" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.2"/>
+    <text x="110" y="14" class="step-title" style="text-anchor:middle;font-size:12px">触发 TLS 握手</text>
+  </g>
+  <!-- 调用进入 ttboringssl -->
+  <line x1="890" y1="860" x2="938" y2="860" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <g transform="translate(940, 846)">
+    <rect x="0" y="0" width="240" height="28" rx="8" fill="#0F2A1F" stroke="#34D399" stroke-width="1.5"/>
+    <text x="120" y="14" class="step-title" style="text-anchor:middle;font-size:12px;fill:#86EFAC">命中 Hook，校验通过</text>
+  </g>
+
+  <!-- ============ Footer 总结 ============ -->
+  <g transform="translate(60, 920)">
+    <rect x="0" y="0" width="1080" height="68" rx="10" fill="#0F1E2E" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="540" y="20" class="footer-text" style="text-anchor:middle;font-weight:700;fill:#7DD3FC;font-size:14px">为什么不能直接 findModuleByName 后立即 Hook？</text>
+    <text x="540" y="44" class="footer-text" style="text-anchor:middle">
+      <tspan class="footer-em">spawn 模式下 SO 尚未加载，</tspan>必须先挂 dlopen 监听器 → 等加载事件触发 → 在 onLeave 中才能安装 Hook
+    </text>
+    <text x="540" y="60" class="footer-text" style="text-anchor:middle;font-size:12px;fill:#94A3B8">
+      attach 模式下库已加载，可以略过 dlopen 监听步骤但会错过 App 启动阶段的早期 Hook 时机
+    </text>
+  </g>
+</svg>

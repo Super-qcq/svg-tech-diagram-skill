@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 760" width="1200" height="760"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .panel-title { font-size: 18px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .label { font-size: 12px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.3px; }
+    .body { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-keyword { fill: #F472B6; }
+    .code-string { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .code-out { fill: #86EFAC; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 11px; fill: #64748B; dominant-baseline: central; font-style: italic; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="760" fill="url(#canvasBg)"/>
+
+  <text x="600" y="42" class="title-main">Frida 工程化项目结构<tspan class="title-accent"> · </tspan>关注点分离</text>
+  <text x="600" y="72" class="subtitle">utils 复用 · modules 单职责 · config 集中管理 — 一个 ts 项目就能管多个 App</text>
+
+  <!-- LEFT: directory tree -->
+  <g transform="translate(36, 110)">
+    <rect x="0" y="0" width="488" height="600" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="488" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="488" height="4" fill="#38BDF8"/>
+    <text x="20" y="32" class="panel-title">目录结构</text>
+    <text x="20" y="56" class="body" style="fill:#94A3B8;font-size:12px">每条命名都有意图,看名字就知道做什么</text>
+
+    <rect x="20" y="76" width="448" height="510" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="34" y="96" class="code" style="font-size:13px"><tspan style="fill:#7DD3FC">my-frida-project/</tspan></text>
+    <text x="34" y="116" class="code">├── <tspan style="fill:#A5F3FC">package.json</tspan>          <tspan class="code-comment">// npm 配置 + 脚本</tspan></text>
+    <text x="34" y="134" class="code">├── <tspan style="fill:#A5F3FC">tsconfig.json</tspan>         <tspan class="code-comment">// TypeScript 编译选项</tspan></text>
+    <text x="34" y="156" class="code">├── <tspan style="fill:#FBBF24">agent/</tspan>                <tspan class="code-comment">// Frida 脚本源码</tspan></text>
+    <text x="34" y="174" class="code">│   ├── <tspan style="fill:#FCD34D">index.ts</tspan>          <tspan class="code-comment">// frida-compile 起点</tspan></text>
+    <text x="34" y="192" class="code">│   ├── <tspan style="fill:#FCD34D">config.ts</tspan>         <tspan class="code-comment">// 包名 / 功能开关</tspan></text>
+    <text x="34" y="216" class="code">│   ├── <tspan style="fill:#A78BFA">utils/</tspan>            <tspan class="code-comment">// 跨项目复用</tspan></text>
+    <text x="34" y="234" class="code">│   │   ├── bytes.ts       <tspan class="code-comment">// hex / base64 转换</tspan></text>
+    <text x="34" y="252" class="code">│   │   ├── stack.ts       <tspan class="code-comment">// 调用栈过滤</tspan></text>
+    <text x="34" y="270" class="code">│   │   ├── logger.ts      <tspan class="code-comment">// 分级日志</tspan></text>
+    <text x="34" y="288" class="code">│   │   └── hook-helper.ts <tspan class="code-comment">// 安全 Hook 包装</tspan></text>
+    <text x="34" y="312" class="code">│   └── <tspan style="fill:#34D399">modules/</tspan>          <tspan class="code-comment">// 一文件一职责</tspan></text>
+    <text x="34" y="330" class="code">│       ├── ssl-bypass.ts</text>
+    <text x="34" y="348" class="code">│       ├── root-bypass.ts</text>
+    <text x="34" y="366" class="code">│       ├── crypto-monitor.ts</text>
+    <text x="34" y="384" class="code">│       ├── anti-debug.ts</text>
+    <text x="34" y="402" class="code">│       └── anti-frida.ts</text>
+    <text x="34" y="426" class="code">├── <tspan style="fill:#A5F3FC">loader.py</tspan>             <tspan class="code-comment">// 自动化加载器</tspan></text>
+    <text x="34" y="444" class="code">└── <tspan style="fill:#94A3B8">_agent.js</tspan>             <tspan class="code-comment">// 编译产物(自动生成)</tspan></text>
+
+    <line x1="34" y1="464" x2="454" y2="464" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="34" y="486" class="label" style="fill:#7DD3FC">布局原则</text>
+    <text x="34" y="506" class="body" style="font-size:12px">·  utils/ 下的代码与具体 App 无关</text>
+    <text x="34" y="524" class="body" style="font-size:12px">·  modules/ 下每文件只解决一个问题</text>
+    <text x="34" y="542" class="body" style="font-size:12px">·  config.ts 控制启用/禁用 — 无需改模块代码</text>
+    <text x="34" y="560" class="body" style="font-size:12px">·  index.ts 只做"把模块 require 进来"</text>
+  </g>
+
+  <!-- RIGHT: 4 tier explanations -->
+  <g transform="translate(548, 110)">
+    <rect x="0" y="0" width="616" height="600" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="616" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="616" height="4" fill="#A78BFA"/>
+    <text x="20" y="32" class="panel-title">每层做什么</text>
+
+    <!-- Tier 1: config -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="576" height="120" rx="8" fill="#3D2E0A" stroke="#FBBF24" stroke-width="1.4"/>
+      <text x="14" y="22" class="body" style="font-weight:700;fill:#FDE68A">① config.ts · 集中开关</text>
+      <text x="14" y="42" class="body" style="font-size:12px;fill:#94A3B8">所有可变项放这一个文件 — 改包名 / 切 App 只动这里</text>
+      <rect x="14" y="54" width="548" height="56" rx="4" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+      <text x="28" y="74" class="code" style="font-size:11px"><tspan class="code-keyword">export const</tspan> CONFIG = {</text>
+      <text x="28" y="90" class="code" style="font-size:11px">  packageName: <tspan class="code-string">"com.target"</tspan>, modules: { ssl: <tspan class="code-keyword">true</tspan>, root: <tspan class="code-keyword">true</tspan>, crypto: <tspan class="code-keyword">false</tspan> }</text>
+      <text x="28" y="106" class="code" style="font-size:11px">};</text>
+    </g>
+
+    <!-- Tier 2: utils -->
+    <g transform="translate(20, 192)">
+      <rect x="0" y="0" width="576" height="120" rx="8" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.4"/>
+      <text x="14" y="22" class="body" style="font-weight:700;fill:#C4B5FD">② utils/ · 通用工具(可跨项目复用)</text>
+      <text x="14" y="42" class="body" style="font-size:12px;fill:#94A3B8">每函数纯净 + 强类型 + 单元测试友好</text>
+      <rect x="14" y="54" width="548" height="56" rx="4" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <text x="28" y="74" class="code" style="font-size:11px"><tspan class="code-keyword">export function</tspan> bytesToHex(bytes: <tspan class="code-type">any</tspan>, maxLen?: <tspan class="code-type">number</tspan>): <tspan class="code-type">string</tspan> { ... }</text>
+      <text x="28" y="90" class="code" style="font-size:11px"><tspan class="code-keyword">export function</tspan> getStack(maxLines?: <tspan class="code-type">number</tspan>): <tspan class="code-type">string</tspan> { ... }</text>
+      <text x="28" y="106" class="code-comment" style="font-size:11px">// 这些工具拉到任何 Frida 项目都能用</text>
+    </g>
+
+    <!-- Tier 3: modules -->
+    <g transform="translate(20, 324)">
+      <rect x="0" y="0" width="576" height="120" rx="8" fill="#0F2A1F" stroke="#34D399" stroke-width="1.4"/>
+      <text x="14" y="22" class="body" style="font-weight:700;fill:#6EE7B7">③ modules/ · 功能模块(单职责)</text>
+      <text x="14" y="42" class="body" style="font-size:12px;fill:#94A3B8">每模块导出一个 install() 函数 — index.ts 按 config 启用</text>
+      <rect x="14" y="54" width="548" height="56" rx="4" fill="#020617" stroke="#052E1A" stroke-width="1"/>
+      <text x="28" y="74" class="code" style="font-size:11px"><tspan class="code-keyword">export function</tspan> install() {</text>
+      <text x="28" y="90" class="code" style="font-size:11px">  Java.perform(() =&gt; { TrustManager.checkServerTrusted = ...; });</text>
+      <text x="28" y="106" class="code" style="font-size:11px">}</text>
+    </g>
+
+    <!-- Tier 4: index + loader -->
+    <g transform="translate(20, 456)">
+      <rect x="0" y="0" width="576" height="120" rx="8" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.4"/>
+      <text x="14" y="22" class="body" style="font-weight:700;fill:#7DD3FC">④ index.ts + loader.py · 入口 + 启动</text>
+      <text x="14" y="42" class="body" style="font-size:12px;fill:#94A3B8">index.ts 按 config.modules 开关 require;loader.py 一键 spawn</text>
+      <rect x="14" y="54" width="548" height="56" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="28" y="74" class="code" style="font-size:11px"><tspan class="code-keyword">if</tspan> (CONFIG.modules.ssl) <tspan class="code-keyword">require</tspan>(<tspan class="code-string">"./modules/ssl-bypass"</tspan>).install();</text>
+      <text x="28" y="90" class="code" style="font-size:11px"><tspan class="code-keyword">if</tspan> (CONFIG.modules.root) <tspan class="code-keyword">require</tspan>(<tspan class="code-string">"./modules/root-bypass"</tspan>).install();</text>
+      <text x="28" y="106" class="code-comment" style="font-size:11px">// 一份 index 跑所有 App;切 App 改 config,不改 index</text>
+    </g>
+  </g>
+</svg>

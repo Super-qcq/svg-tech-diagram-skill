@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 1320" width="1200" height="1320"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .root-title { font-size: 18px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .root-desc { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .step-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 28px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .step-title { font-size: 20px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .step-tag { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .step-desc { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .section-label { font-size: 12px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.5px; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #64748B; dominant-baseline: central; font-style: italic; }
+    .code-keyword { fill: #F472B6; }
+    .code-string { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .code-number { fill: #FDBA74; }
+    .code-out { fill: #86EFAC; }
+    .limit-text { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="1320" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="42" class="title-main">完整 gRPC App 协议逆向<tspan class="title-accent"> · </tspan>五步工作流</text>
+  <text x="600" y="72" class="subtitle">静态侦察 → 动态 Hook → 观察 RPC → 流量改造(可选) → 还原 API</text>
+
+  <!-- Root node -->
+  <g transform="translate(420, 108)">
+    <rect x="0" y="0" width="360" height="66" rx="10" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.5" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="4" height="66" rx="2" fill="#38BDF8"/>
+    <text x="180" y="25" class="root-title">把 gRPC App 拆开, 重写出请求</text>
+    <text x="180" y="48" class="root-desc">从识别它在跑 gRPC, 走到能用脚本独立调用</text>
+  </g>
+
+  <line x1="600" y1="174" x2="600" y2="206" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+
+  <!-- ============ Step 1: 静态侦察 (Cyan) ============ -->
+  <g transform="translate(36, 210)">
+    <rect x="0" y="0" width="1128" height="180" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1128" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="1128" height="4" fill="#38BDF8"/>
+
+    <circle cx="56" cy="68" r="30" fill="#38BDF8" filter="url(#softShadow)"/>
+    <text x="56" y="68" class="step-num">1</text>
+
+    <text x="102" y="48" class="step-title">静态侦察</text>
+    <text x="200" y="50" class="step-tag">· jadx 反编译 + grep 关键字</text>
+    <rect x="102" y="64" width="76" height="22" rx="11" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="140" y="76" class="step-tag" style="font-weight:700; text-anchor:middle; fill:#7DD3FC; font-size:11px">✓ 起点</text>
+    <text x="190" y="75" class="step-tag" style="fill:#94A3B8">找 io.grpc / ManagedChannelBuilder / Stub / Interceptor / content-type</text>
+
+    <rect x="102" y="96" width="1010" height="36" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="116" y="114" class="code"><tspan class="code-keyword">$</tspan> jadx <tspan class="code-keyword">-d</tspan> out/ target.apk     <tspan fill="#475569">│</tspan>    <tspan class="code-keyword">$</tspan> grep <tspan class="code-keyword">-rE</tspan> <tspan class="code-string">"io.grpc|AbstractStub|ClientInterceptor"</tspan> out/</text>
+
+    <text x="102" y="152" class="limit-text"><tspan fill="#38BDF8" font-weight="600">适用：</tspan>未深度加固 / 未自定义传输栈的 App  　　<tspan fill="#38BDF8" font-weight="600">局限：</tspan>360 / 爱加密等壳须先脱壳</text>
+  </g>
+
+  <line x1="600" y1="396" x2="600" y2="428" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+
+  <!-- ============ Step 2: Frida 动态 Hook (Violet) ============ -->
+  <g transform="translate(36, 432)">
+    <rect x="0" y="0" width="1128" height="180" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1128" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="1128" height="4" fill="#A78BFA"/>
+
+    <circle cx="56" cy="68" r="30" fill="#A78BFA" filter="url(#softShadow)"/>
+    <text x="56" y="68" class="step-num">2</text>
+
+    <text x="102" y="48" class="step-title">Frida 动态 Hook</text>
+    <text x="270" y="50" class="step-tag">· SSL 绕过 + ClientCalls + Metadata 三件套</text>
+    <rect x="102" y="64" width="98" height="22" rx="11" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1"/>
+    <text x="151" y="76" class="step-tag" style="font-weight:700; text-anchor:middle; fill:#C4B5FD; font-size:11px">注入运行时</text>
+    <text x="210" y="75" class="step-tag" style="fill:#94A3B8">一次性挂上覆盖所有调用模式 + 拦截器</text>
+
+    <rect x="102" y="96" width="1010" height="36" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="116" y="114" class="code"><tspan class="code-keyword">$</tspan> frida <tspan class="code-keyword">-U -f</tspan> <tspan class="code-string">com.example.app</tspan> <tspan class="code-keyword">-l</tspan> <tspan class="code-string">ssl_bypass.js</tspan> <tspan class="code-keyword">-l</tspan> <tspan class="code-string">grpc_capture.js</tspan> <tspan class="code-keyword">-l</tspan> <tspan class="code-string">grpc_metadata.js</tspan></text>
+
+    <text x="102" y="152" class="limit-text"><tspan fill="#A78BFA" font-weight="600">适用：</tspan>标准 io.grpc 框架  　　<tspan fill="#A78BFA" font-weight="600">局限：</tspan>自定义 HTTP + Protobuf 协议 → 转 §七 Hook 序列化层</text>
+  </g>
+
+  <line x1="600" y1="618" x2="600" y2="650" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+
+  <!-- ============ Step 3: 观察 RPC 调用 (Emerald) ============ -->
+  <g transform="translate(36, 654)">
+    <rect x="0" y="0" width="1128" height="180" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1128" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="1128" height="4" fill="#34D399"/>
+
+    <circle cx="56" cy="68" r="30" fill="#34D399" filter="url(#softShadow)"/>
+    <text x="56" y="68" class="step-num">3</text>
+
+    <text x="102" y="48" class="step-title">观察 RPC 调用</text>
+    <text x="252" y="50" class="step-tag">· 控制台直读: 方法名 + 请求/响应 + Metadata</text>
+    <rect x="102" y="64" width="98" height="22" rx="11" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="151" y="76" class="step-tag" style="font-weight:700; text-anchor:middle; fill:#6EE7B7; font-size:11px">✓ 核心产出</text>
+    <text x="210" y="75" class="step-tag" style="fill:#94A3B8">操作 App, 让真机生成可读样本</text>
+
+    <rect x="102" y="96" width="1010" height="36" rx="6" fill="#020617" stroke="#134E3B" stroke-width="1"/>
+    <text x="116" y="114" class="code">[gRPC Unary] <tspan class="code-type">UserService/Login</tspan>   <tspan class="code-out">→  请求: LoginRequest{username, password, device_info}  · 响应: LoginResponse{token, ...}</tspan></text>
+
+    <text x="102" y="152" class="limit-text"><tspan fill="#34D399" font-weight="600">适用：</tspan>90% 移动 gRPC 场景  　　<tspan fill="#34D399" font-weight="600">收获：</tspan>方法名 · 字段语义 · Token · 签名头 · 调用耗时</text>
+  </g>
+
+  <line x1="600" y1="840" x2="600" y2="872" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-flow)"/>
+
+  <!-- ============ Step 4: 流量改造 (Amber · 可选, 虚线边框) ============ -->
+  <g transform="translate(36, 876)">
+    <rect x="0" y="0" width="1128" height="180" rx="12" fill="#2A1F08" stroke="#FBBF24" stroke-width="1" stroke-dasharray="8,4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1128" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="1128" height="4" fill="#FBBF24"/>
+
+    <circle cx="56" cy="68" r="30" fill="#FBBF24" filter="url(#softShadow)"/>
+    <text x="56" y="68" class="step-num">4</text>
+
+    <text x="102" y="48" class="step-title">流量改造</text>
+    <text x="200" y="50" class="step-tag">· 修改请求字段 / 重放 / 注入受限时的备路</text>
+    <rect x="102" y="64" width="76" height="22" rx="11" fill="#713F12" stroke="#FBBF24" stroke-width="1"/>
+    <text x="140" y="76" class="step-tag" style="font-weight:700; text-anchor:middle; fill:#FDE68A; font-size:11px">→ 可选</text>
+    <text x="190" y="75" class="step-tag" style="fill:#94A3B8">mitmproxy 离线解码 + Hook Builder.build() 篡改字段</text>
+
+    <rect x="102" y="96" width="1010" height="36" rx="6" fill="#020617" stroke="#5C3B0E" stroke-width="1"/>
+    <text x="116" y="114" class="code">builder.<tspan class="code-keyword">setUsername</tspan>(<tspan class="code-string">"admin"</tspan>).<tspan class="code-keyword">build</tspan>()     <tspan fill="#475569">│</tspan>    <tspan class="code-keyword">$</tspan> mitmproxy <tspan class="code-keyword">-s</tspan> <tspan class="code-string">decode_grpc.py</tspan>  <tspan class="code-comment"># §8.6</tspan></text>
+
+    <text x="102" y="152" class="limit-text"><tspan fill="#FBBF24" font-weight="600">场景：</tspan>越权 / 重放 / 长期监控  　　<tspan fill="#FBBF24" font-weight="600">跳过条件：</tspan>只做协议理解时可直接 → Step 5</text>
+  </g>
+
+  <line x1="600" y1="1062" x2="600" y2="1094" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+
+  <!-- ============ Step 5: 还原 API 接口 (Fuchsia · 终极) ============ -->
+  <g transform="translate(36, 1098)">
+    <rect x="0" y="0" width="1128" height="180" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="1128" height="5" rx="12" fill="#D946EF"/>
+    <rect x="0" y="3" width="1128" height="4" fill="#D946EF"/>
+
+    <circle cx="56" cy="68" r="30" fill="#D946EF" filter="url(#softShadow)"/>
+    <text x="56" y="68" class="step-num">5</text>
+
+    <text x="102" y="48" class="step-title">还原 API 接口</text>
+    <text x="240" y="50" class="step-tag">· 用 Python / grpcurl 脱离 App 独立调用</text>
+    <rect x="102" y="64" width="76" height="22" rx="11" fill="#581C87" stroke="#D946EF" stroke-width="1"/>
+    <text x="140" y="76" class="step-tag" style="font-weight:700; text-anchor:middle; fill:#F0ABFC; font-size:11px">◆ 终极</text>
+    <text x="190" y="75" class="step-tag" style="fill:#94A3B8">还原 .proto → protoc 编译 _pb2.py → 写脚本</text>
+
+    <rect x="102" y="96" width="1010" height="36" rx="6" fill="#020617" stroke="#581C87" stroke-width="1"/>
+    <text x="116" y="114" class="code"><tspan class="code-keyword">from</tspan> user_pb2 <tspan class="code-keyword">import</tspan> <tspan class="code-type">LoginRequest</tspan>; stub.<tspan class="code-keyword">Login</tspan>(<tspan class="code-type">LoginRequest</tspan>(username=<tspan class="code-string">"u"</tspan>, password=<tspan class="code-string">"p"</tspan>))   <tspan class="code-out">→ 独立调通</tspan></text>
+
+    <text x="102" y="152" class="limit-text"><tspan fill="#D946EF" font-weight="600">适用：</tspan>自动化测试 / 安全研究 / 接口构造  　　<tspan fill="#D946EF" font-weight="600">前置：</tspan>§九 还原 .proto + §9.7-9.8 拿到 Service 定义</text>
+  </g>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="1302" class="footer-text"><tspan class="footer-em">黄金路径：</tspan>1 静态侦察 → 2 Hook → 3 观察 (核心产出) → 5 还原 ; <tspan fill="#FDE68A" font-weight="600">Step 4 仅在需重放 / 改包时插入</tspan></text>
+</svg>

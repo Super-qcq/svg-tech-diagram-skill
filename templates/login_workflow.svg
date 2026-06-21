@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 1180" width="1200" height="1180"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .section-label { font-size: 13px; dominant-baseline: central; font-weight: 700; letter-spacing: 0.5px; }
+    .lane-label { font-size: 14px; dominant-baseline: central; font-weight: 700; letter-spacing: 0.5px; }
+    .node-title { font-size: 16px; fill: #F8FAFC; dominant-baseline: central; font-weight: 700; }
+    .node-mono { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; dominant-baseline: central; }
+    .node-desc { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .hook-title { font-size: 14px; fill: #F8FAFC; dominant-baseline: central; font-weight: 700; }
+    .hook-body { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; dominant-baseline: central; }
+    .hook-line { font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .badge-text { font-size: 11px; dominant-baseline: central; text-anchor: middle; font-weight: 700; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 700; }
+  </style>
+  <rect width="1200" height="1180" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="46" class="title-main">实战 · <tspan class="title-accent">登录流程 Hook</tspan> 分析全景图</text>
+  <text x="600" y="78" class="subtitle">从一次点击到加密结果 —— 把每个观测点和它能告诉你的事画在一张图上</text>
+
+  <!-- ========== Lane labels ========== -->
+  <!-- Left label sits just above its first content (Stage 0 at y=152). -->
+  <text x="240" y="118" class="lane-label" style="text-anchor:middle; fill:#94A3B8">App 调用链</text>
+  <!-- Right label moved down to sit immediately above the first Hook callout (y=268). -->
+  <text x="850" y="252" class="lane-label" style="text-anchor:middle; fill:#94A3B8">Hook 观测点 · 你看到的</text>
+
+  <!-- divider -->
+  <line x1="490" y1="138" x2="490" y2="1010" stroke="#1E293B" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <!-- ============================================ -->
+  <!-- Stage 0: 用户点击 -->
+  <!-- ============================================ -->
+  <g transform="translate(60, 152)">
+    <rect x="0" y="0" width="380" height="78" rx="12" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="78" rx="3" fill="#38BDF8"/>
+    <circle cx="44" cy="39" r="22" fill="#0B1A2A" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="44" y="40" class="node-title" style="text-anchor:middle; fill:#7DD3FC; font-size:14px">①</text>
+    <text x="80" y="32" class="node-title" style="font-size:15px">用户点击「登录」</text>
+    <text x="80" y="56" class="node-mono" style="fill:#A5F3FC">LoginActivity.onLoginClick()</text>
+  </g>
+
+  <!-- arrow down -->
+  <line x1="250" y1="232" x2="250" y2="262" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="266" y="247" class="node-desc" style="text-anchor:start; fill:#7DD3FC">点击事件</text>
+
+  <!-- ============================================ -->
+  <!-- Stage 1: LoginManager.login (with Hook 1) -->
+  <!-- ============================================ -->
+  <g transform="translate(60, 268)">
+    <rect x="0" y="0" width="380" height="146" rx="12" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="146" rx="3" fill="#38BDF8"/>
+    <rect x="14" y="14" width="56" height="22" rx="11" fill="#3D1B26" stroke="#FB7185" stroke-width="1"/>
+    <text x="42" y="25" class="badge-text" style="fill:#FB7185">⚑ HOOK 1</text>
+    <text x="80" y="26" class="node-title" style="font-size:15px">LoginManager.login(...)</text>
+
+    <line x1="14" y1="48" x2="366" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="68" class="node-desc" style="text-anchor:start; fill:#94A3B8; font-weight:600">原始签名</text>
+    <rect x="20" y="78" width="340" height="24" rx="4" fill="#020617"/>
+    <text x="32" y="90" class="node-mono"><tspan fill="#F472B6">public boolean</tspan> login(<tspan fill="#A5F3FC">String</tspan> u, <tspan fill="#A5F3FC">String</tspan> p)</text>
+
+    <text x="20" y="118" class="node-desc" style="text-anchor:start">登录入口 · 拿到用户名 / 密码原文 / 总耗时</text>
+  </g>
+
+  <!-- Hook 1 callout (right side) -->
+  <line x1="446" y1="334" x2="556" y2="334" stroke="#FB7185" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-rose)"/>
+  <g transform="translate(560, 268)">
+    <rect x="0" y="0" width="580" height="146" rx="12" fill="#2E1421" stroke="#FB7185" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="580" height="5" rx="12" fill="#FB7185"/>
+    <rect x="0" y="3" width="580" height="4" fill="#FB7185"/>
+
+    <text x="20" y="30" class="hook-title">控制台输出 · 拦截到的明文</text>
+    <text x="20" y="50" class="node-desc" style="text-anchor:start; fill:#FDA4AF; font-size:11px; font-weight:600; letter-spacing:0.4px">CONSOLE OUTPUT</text>
+
+    <rect x="20" y="62" width="540" height="72" rx="6" fill="#020617" stroke="#3D1B26" stroke-width="1"/>
+    <text x="34" y="80" class="hook-body"><tspan fill="#7DD3FC">┌─── LoginManager.login ──</tspan></text>
+    <text x="34" y="98" class="hook-body"><tspan fill="#94A3B8">│ 用户名:</tspan> <tspan fill="#FCD34D">test_user</tspan></text>
+    <text x="34" y="116" class="hook-body"><tspan fill="#94A3B8">│ 密码:</tspan> <tspan fill="#FCD34D">my_password_123</tspan>   <tspan fill="#94A3B8">耗时:</tspan> <tspan fill="#86EFAC">1247 ms</tspan></text>
+  </g>
+
+  <!-- arrow down stage 1 → stage 2 -->
+  <line x1="250" y1="416" x2="250" y2="446" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="266" y="431" class="node-desc" style="text-anchor:start; fill:#7DD3FC">调用</text>
+
+  <!-- ============================================ -->
+  <!-- Stage 2: EncryptUtils.encrypt (with Hook 2) -->
+  <!-- ============================================ -->
+  <g transform="translate(60, 452)">
+    <rect x="0" y="0" width="380" height="206" rx="12" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="206" rx="3" fill="#38BDF8"/>
+    <rect x="14" y="14" width="56" height="22" rx="11" fill="#3D1B26" stroke="#FB7185" stroke-width="1"/>
+    <text x="42" y="25" class="badge-text" style="fill:#FB7185">⚑ HOOK 2</text>
+    <text x="80" y="26" class="node-title" style="font-size:15px">EncryptUtils.encrypt(...)</text>
+
+    <line x1="14" y1="48" x2="366" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="68" class="node-desc" style="text-anchor:start; fill:#94A3B8; font-weight:600">两个重载 · forEach 遍历 hook</text>
+    <rect x="20" y="80" width="340" height="22" rx="4" fill="#020617"/>
+    <text x="32" y="92" class="node-mono"><tspan fill="#A5F3FC">String</tspan> encrypt(<tspan fill="#A5F3FC">String</tspan>)             <tspan fill="#86EFAC">[0]</tspan></text>
+    <rect x="20" y="106" width="340" height="22" rx="4" fill="#020617"/>
+    <text x="32" y="118" class="node-mono"><tspan fill="#A5F3FC">String</tspan> encrypt(<tspan fill="#A5F3FC">String</tspan>, <tspan fill="#A5F3FC">String</tspan>)     <tspan fill="#86EFAC">[1]</tspan></text>
+
+    <text x="20" y="146" class="node-desc" style="text-anchor:start">用 <tspan fill="#A5F3FC" font-family="'SF Mono','Menlo',monospace">overload.apply(this, arguments)</tspan></text>
+    <text x="20" y="164" class="node-desc" style="text-anchor:start">原样转发参数 · 一套代码 hook 全部重载</text>
+
+    <rect x="20" y="178" width="340" height="20" rx="10" fill="#1A0F26" stroke="#A78BFA" stroke-width="0.8"/>
+    <text x="190" y="188" class="badge-text" style="fill:#C4B5FD">+ Java.use("Exception").$new() 拿堆栈</text>
+  </g>
+
+  <!-- Hook 2 callout (right side) -->
+  <line x1="446" y1="555" x2="556" y2="555" stroke="#FB7185" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-rose)"/>
+  <g transform="translate(560, 452)">
+    <rect x="0" y="0" width="580" height="206" rx="12" fill="#2E1421" stroke="#FB7185" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="580" height="5" rx="12" fill="#FB7185"/>
+    <rect x="0" y="3" width="580" height="4" fill="#FB7185"/>
+
+    <text x="20" y="30" class="hook-title">控制台输出 · 加密前后 + 调用链</text>
+    <text x="20" y="50" class="node-desc" style="text-anchor:start; fill:#FDA4AF; font-size:11px; font-weight:600; letter-spacing:0.4px">CONSOLE OUTPUT</text>
+
+    <rect x="20" y="62" width="540" height="130" rx="6" fill="#020617" stroke="#3D1B26" stroke-width="1"/>
+    <text x="34" y="80" class="hook-body"><tspan fill="#7DD3FC">┌─── EncryptUtils.encrypt(String) ──</tspan></text>
+    <text x="34" y="98" class="hook-body"><tspan fill="#94A3B8">│ 参数0 [String]:</tspan> <tspan fill="#FCD34D">my_password_123</tspan></text>
+    <text x="34" y="116" class="hook-body"><tspan fill="#94A3B8">│ 返回值:</tspan> <tspan fill="#86EFAC">a3f8b2c4d5e6f7...</tspan></text>
+    <text x="34" y="138" class="hook-body"><tspan fill="#94A3B8">│ 调用链:</tspan></text>
+    <text x="34" y="156" class="hook-body"><tspan fill="#A78BFA">│   at com.example.app.EncryptUtils.encrypt</tspan></text>
+    <text x="34" y="174" class="hook-body"><tspan fill="#A78BFA">│   at com.example.app.LoginManager.login</tspan></text>
+  </g>
+
+  <!-- arrow down stage 2 → stage 3 -->
+  <line x1="250" y1="660" x2="250" y2="690" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="266" y="675" class="node-desc" style="text-anchor:start; fill:#7DD3FC">return 密文</text>
+
+  <!-- ============================================ -->
+  <!-- Stage 3: ApiClient.post (no hook, but shown) -->
+  <!-- ============================================ -->
+  <g transform="translate(60, 696)">
+    <rect x="0" y="0" width="380" height="78" rx="12" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="78" rx="3" fill="#38BDF8"/>
+    <circle cx="44" cy="39" r="22" fill="#0B1A2A" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="44" y="40" class="node-title" style="text-anchor:middle; fill:#7DD3FC; font-size:14px">③</text>
+    <text x="80" y="32" class="node-title" style="font-size:15px">ApiClient.post(...)</text>
+    <text x="80" y="56" class="node-mono" style="fill:#A5F3FC">/api/login + username + 密文</text>
+  </g>
+
+  <!-- right side: next-step callout (Amber) -->
+  <line x1="446" y1="735" x2="556" y2="735" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+  <g transform="translate(560, 696)">
+    <rect x="0" y="0" width="580" height="78" rx="12" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="580" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="580" height="4" fill="#FBBF24"/>
+
+    <text x="20" y="30" class="hook-title" style="fill:#FCD34D">⌖ 待 Hook · 拿到完整请求体</text>
+    <text x="20" y="56" class="hook-line">Hook ApiClient.post 即可看到 URL · headers · body 三件套</text>
+  </g>
+
+  <!-- arrow down stage 3 → stage 4 -->
+  <line x1="250" y1="776" x2="250" y2="806" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Stage 4: 服务器响应 -->
+  <g transform="translate(60, 812)">
+    <rect x="0" y="0" width="380" height="68" rx="12" fill="#0F2A1F" stroke="#34D399" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="68" rx="3" fill="#34D399"/>
+    <circle cx="44" cy="34" r="22" fill="#0A1F15" stroke="#34D399" stroke-width="1.4"/>
+    <text x="44" y="35" class="node-title" style="text-anchor:middle; fill:#86EFAC; font-size:14px">✓</text>
+    <text x="80" y="28" class="node-title" style="font-size:15px">登录结果回到调用方</text>
+    <text x="80" y="50" class="node-mono" style="fill:#86EFAC">return true</text>
+  </g>
+
+  <!-- ============ 推导出的下一步分析方向 ============ -->
+  <text x="40" y="932" class="section-label" style="fill:#94A3B8; text-anchor:start">⏵ 从这次输出能推导出什么 · 下一步深入方向</text>
+
+  <g transform="translate(40, 952)">
+    <rect x="0" y="0" width="270" height="120" rx="12" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="270" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="270" height="4" fill="#A78BFA"/>
+    <text x="20" y="32" class="hook-title">① 算法定位</text>
+    <text x="20" y="56" class="hook-line">Hook <tspan font-family="'SF Mono','Menlo',monospace" fill="#A5F3FC">Cipher.getInstance</tspan></text>
+    <text x="20" y="76" class="hook-line">看 transformation 字符串</text>
+    <text x="20" y="100" class="hook-line" style="fill:#C4B5FD; font-size:11px">→ 知道是 AES/DES/RSA 哪一种</text>
+  </g>
+
+  <g transform="translate(326, 952)">
+    <rect x="0" y="0" width="270" height="120" rx="12" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="270" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="270" height="4" fill="#A78BFA"/>
+    <text x="20" y="32" class="hook-title">② 密钥追踪</text>
+    <text x="20" y="56" class="hook-line">Hook <tspan font-family="'SF Mono','Menlo',monospace" fill="#A5F3FC">SecretKeySpec.$init</tspan></text>
+    <text x="20" y="76" class="hook-line">拦截构造时传入的字节</text>
+    <text x="20" y="100" class="hook-line" style="fill:#C4B5FD; font-size:11px">→ 拿到 key 原料</text>
+  </g>
+
+  <g transform="translate(612, 952)">
+    <rect x="0" y="0" width="270" height="120" rx="12" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="270" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="270" height="4" fill="#A78BFA"/>
+    <text x="20" y="32" class="hook-title">③ 离线复现</text>
+    <text x="20" y="56" class="hook-line">用 Python <tspan font-family="'SF Mono','Menlo',monospace" fill="#A5F3FC">cryptography</tspan></text>
+    <text x="20" y="76" class="hook-line">复现加密流程</text>
+    <text x="20" y="100" class="hook-line" style="fill:#C4B5FD; font-size:11px">→ 验证算法理解正确</text>
+  </g>
+
+  <g transform="translate(898, 952)">
+    <rect x="0" y="0" width="262" height="120" rx="12" fill="#2D1B3D" stroke="#A78BFA" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="262" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="262" height="4" fill="#A78BFA"/>
+    <text x="20" y="32" class="hook-title">④ 横向扩展</text>
+    <text x="20" y="56" class="hook-line">EncryptUtils 还被</text>
+    <text x="20" y="76" class="hook-line">支付/签名等模块复用?</text>
+    <text x="20" y="100" class="hook-line" style="fill:#C4B5FD; font-size:11px">→ 一次 Hook · 多业务复用</text>
+  </g>
+
+  <!-- 底部分析心智模型 -->
+  <g transform="translate(40, 1098)">
+    <rect x="0" y="0" width="1120" height="50" rx="10" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="560" y="25" class="footer-text" style="font-size:14px"><tspan class="footer-em">分析三步走：</tspan>① 找入口 → ② 顺着调用链插 Hook → ③ 看输出推下一个 Hook 点</text>
+  </g>
+</svg>

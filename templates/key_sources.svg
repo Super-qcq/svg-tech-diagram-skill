@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 800" width="1200" height="800"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .root-title { font-size: 16px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .root-desc { font-size: 12px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .src-num { font-family: 'SF Mono', 'Menlo', monospace; font-size: 14px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .src-title { font-size: 17px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .label { font-size: 11px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.3px; }
+    .body { font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 11px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-type { fill: #A5F3FC; }
+    .code-string { fill: #FCD34D; }
+    .badge-txt { font-size: 11px; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="800" fill="url(#canvasBg)"/>
+
+  <text x="600" y="42" class="title-main">密钥来源分类与判断<tspan class="title-accent"> · </tspan>看堆栈定性</text>
+  <text x="600" y="72" class="subtitle">Hook SecretKeySpec.$init,看 stack trace 顶端 — 来源决定你能不能在 Python 中复现</text>
+
+  <!-- Root: 拿到密钥后 -->
+  <g transform="translate(360, 100)">
+    <rect x="0" y="0" width="480" height="60" rx="10" fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.5" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="4" height="60" rx="2" fill="#38BDF8"/>
+    <text x="240" y="22" class="root-title">SecretKeySpec(key, "AES") 触发 Hook</text>
+    <text x="240" y="42" class="root-desc">看堆栈顶端关键字 → 4 种来源对号入座</text>
+  </g>
+
+  <!-- 4 splits down -->
+  <line x1="600" y1="160" x2="600" y2="186" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="180" y1="186" x2="1020" y2="186" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="180" y1="186" x2="180" y2="218" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-down)"/>
+  <line x1="460" y1="186" x2="460" y2="218" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-down)"/>
+  <line x1="740" y1="186" x2="740" y2="218" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-down)"/>
+  <line x1="1020" y1="186" x2="1020" y2="218" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-down)"/>
+
+  <!-- ============ Source 1: 硬编码（emerald, easy） ============ -->
+  <g transform="translate(36, 222)">
+    <rect x="0" y="0" width="288" height="468" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="288" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="288" height="4" fill="#34D399"/>
+    <circle cx="32" cy="38" r="14" fill="#34D399"/>
+    <text x="32" y="38" class="src-num">①</text>
+    <text x="56" y="38" class="src-title">硬编码</text>
+
+    <text x="20" y="76" class="label">堆栈特征</text>
+    <rect x="20" y="90" width="248" height="40" rx="6" fill="#020617" stroke="#052E1A" stroke-width="1"/>
+    <text x="34" y="106" class="code">at <tspan class="code-type">EncryptUtils</tspan>.aesEncrypt</text>
+    <text x="34" y="122" class="code"> &lt;init&gt; (静态字段)</text>
+
+    <text x="20" y="156" class="label">密钥形态</text>
+    <text x="20" y="178" class="body">字面量字符串 / byte[]</text>
+    <rect x="20" y="190" width="248" height="40" rx="6" fill="#020617" stroke="#052E1A" stroke-width="1"/>
+    <text x="34" y="206" class="code"><tspan class="code-string">"abcdef1234567890"</tspan></text>
+    <text x="34" y="222" class="code">key.length = 16/24/32</text>
+
+    <text x="20" y="256" class="label">能在 Python 复现?</text>
+    <rect x="20" y="270" width="120" height="26" rx="13" fill="#052E1A" stroke="#34D399" stroke-width="1.4"/>
+    <text x="80" y="283" class="badge-txt" style="fill:#34D399">✓ 直接用</text>
+
+    <text x="20" y="316" class="label">特征</text>
+    <text x="20" y="338" class="body" style="font-size:11px"><tspan style="fill:#86EFAC">·</tspan> 每次启动 / 每个设备相同</text>
+    <text x="20" y="356" class="body" style="font-size:11px"><tspan style="fill:#86EFAC">·</tspan> 可在 jadx 直接搜到</text>
+    <text x="20" y="374" class="body" style="font-size:11px"><tspan style="fill:#86EFAC">·</tspan> 复制 hex 即可解密所有密文</text>
+
+    <rect x="20" y="396" width="248" height="56" rx="6" fill="#020617" stroke="#052E1A" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="34" y="416" class="label" style="fill:#6EE7B7">命中率</text>
+    <text x="34" y="436" class="body" style="font-weight:700;fill:#86EFAC">~50%</text>
+    <text x="80" y="436" class="body" style="font-size:11px;fill:#94A3B8">业务 App 最常见</text>
+  </g>
+
+  <!-- ============ Source 2: 服务器返回（cyan） ============ -->
+  <g transform="translate(316, 222)">
+    <rect x="0" y="0" width="288" height="468" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="288" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="288" height="4" fill="#38BDF8"/>
+    <circle cx="32" cy="38" r="14" fill="#38BDF8"/>
+    <text x="32" y="38" class="src-num">②</text>
+    <text x="56" y="38" class="src-title">服务器返回</text>
+
+    <text x="20" y="76" class="label">堆栈特征</text>
+    <rect x="20" y="90" width="248" height="40" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="34" y="106" class="code">at <tspan class="code-type">LoginResponse</tspan>.parseKey</text>
+    <text x="34" y="122" class="code"> at OkHttp.onResponse</text>
+
+    <text x="20" y="156" class="label">密钥形态</text>
+    <text x="20" y="178" class="body">每会话不同,base64 / hex</text>
+    <rect x="20" y="190" width="248" height="40" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="34" y="206" class="code">从 JSON 字段抽取</text>
+    <text x="34" y="222" class="code">"sessionKey":<tspan class="code-string">"x9f..."</tspan></text>
+
+    <text x="20" y="256" class="label">能在 Python 复现?</text>
+    <rect x="20" y="270" width="160" height="26" rx="13" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="100" y="283" class="badge-txt" style="fill:#7DD3FC">⚠ 需配合抓包</text>
+
+    <text x="20" y="316" class="label">特征</text>
+    <text x="20" y="338" class="body" style="font-size:11px"><tspan style="fill:#7DD3FC">·</tspan> 每次会话生成新密钥</text>
+    <text x="20" y="356" class="body" style="font-size:11px"><tspan style="fill:#7DD3FC">·</tspan> 配合抓包看分发渠道</text>
+    <text x="20" y="374" class="body" style="font-size:11px"><tspan style="fill:#7DD3FC">·</tspan> 关注密钥下发是否加密</text>
+
+    <rect x="20" y="396" width="248" height="56" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="34" y="416" class="label" style="fill:#7DD3FC">命中率</text>
+    <text x="34" y="436" class="body" style="font-weight:700;fill:#7DD3FC">~25%</text>
+    <text x="80" y="436" class="body" style="font-size:11px;fill:#94A3B8">支付 / 金融 App 多</text>
+  </g>
+
+  <!-- ============ Source 3: PBKDF 派生（violet） ============ -->
+  <g transform="translate(596, 222)">
+    <rect x="0" y="0" width="288" height="468" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="288" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="288" height="4" fill="#A78BFA"/>
+    <circle cx="32" cy="38" r="14" fill="#A78BFA"/>
+    <text x="32" y="38" class="src-num">③</text>
+    <text x="56" y="38" class="src-title">PBKDF / 密码派生</text>
+
+    <text x="20" y="76" class="label">堆栈特征</text>
+    <rect x="20" y="90" width="248" height="40" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="34" y="106" class="code"><tspan class="code-type">SecretKeyFactory</tspan></text>
+    <text x="34" y="122" class="code"> .generateSecret(spec)</text>
+
+    <text x="20" y="156" class="label">密钥形态</text>
+    <text x="20" y="178" class="body">从密码 + 盐 + 迭代次数</text>
+    <rect x="20" y="190" width="248" height="40" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="34" y="206" class="code"><tspan class="code-type">PBEKeySpec</tspan>(pwd, salt,</text>
+    <text x="34" y="222" class="code"> 10000, 256)</text>
+
+    <text x="20" y="256" class="label">能在 Python 复现?</text>
+    <rect x="20" y="270" width="160" height="26" rx="13" fill="#3B1D7A" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="100" y="283" class="badge-txt" style="fill:#C4B5FD">⚠ 需 3 个参数</text>
+
+    <text x="20" y="316" class="label">特征</text>
+    <text x="20" y="338" class="body" style="font-size:11px"><tspan style="fill:#C4B5FD">·</tspan> Hook 同时拿密码+盐+迭代</text>
+    <text x="20" y="356" class="body" style="font-size:11px"><tspan style="fill:#C4B5FD">·</tspan> 用 hashlib.pbkdf2_hmac 复现</text>
+    <text x="20" y="374" class="body" style="font-size:11px"><tspan style="fill:#C4B5FD">·</tspan> 算法可能是 PBKDF2 / scrypt</text>
+
+    <rect x="20" y="396" width="248" height="56" rx="6" fill="#020617" stroke="#3B1D7A" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="34" y="416" class="label" style="fill:#C4B5FD">命中率</text>
+    <text x="34" y="436" class="body" style="font-weight:700;fill:#C4B5FD">~15%</text>
+    <text x="80" y="436" class="body" style="font-size:11px;fill:#94A3B8">密码管理类 App</text>
+  </g>
+
+  <!-- ============ Source 4: 设备特征派生（amber） ============ -->
+  <g transform="translate(876, 222)">
+    <rect x="0" y="0" width="288" height="468" rx="12" fill="#2A1F08" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="288" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="288" height="4" fill="#FBBF24"/>
+    <circle cx="32" cy="38" r="14" fill="#FBBF24"/>
+    <text x="32" y="38" class="src-num">④</text>
+    <text x="56" y="38" class="src-title">设备特征派生</text>
+
+    <text x="20" y="76" class="label">堆栈特征</text>
+    <rect x="20" y="90" width="248" height="40" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+    <text x="34" y="106" class="code">at getAndroidId / IMEI</text>
+    <text x="34" y="122" class="code"> at deriveDeviceKey</text>
+
+    <text x="20" y="156" class="label">密钥形态</text>
+    <text x="20" y="178" class="body">设备唯一,跨设备会变</text>
+    <rect x="20" y="190" width="248" height="40" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1"/>
+    <text x="34" y="206" class="code">md5(androidId+IMEI)</text>
+    <text x="34" y="222" class="code"> 或更复杂的拼接</text>
+
+    <text x="20" y="256" class="label">能在 Python 复现?</text>
+    <rect x="20" y="270" width="190" height="26" rx="13" fill="#3D2E0A" stroke="#FBBF24" stroke-width="1.4"/>
+    <text x="115" y="283" class="badge-txt" style="fill:#FDE68A">◆ 需逆向算法</text>
+
+    <text x="20" y="316" class="label">特征</text>
+    <text x="20" y="338" class="body" style="font-size:11px"><tspan style="fill:#FDE68A">·</tspan> 同 App 在不同手机密钥不同</text>
+    <text x="20" y="356" class="body" style="font-size:11px"><tspan style="fill:#FDE68A">·</tspan> 跨设备无法直接复用</text>
+    <text x="20" y="374" class="body" style="font-size:11px"><tspan style="fill:#FDE68A">·</tspan> 需还原拼接 + 哈希算法</text>
+
+    <rect x="20" y="396" width="248" height="56" rx="6" fill="#020617" stroke="#3D2E0A" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="34" y="416" class="label" style="fill:#FDE68A">命中率</text>
+    <text x="34" y="436" class="body" style="font-weight:700;fill:#FDE68A">~10%</text>
+    <text x="80" y="436" class="body" style="font-size:11px;fill:#94A3B8">设备绑定类业务</text>
+  </g>
+
+  <!-- Bottom: 判定流程提示 -->
+  <g transform="translate(36, 712)">
+    <rect x="0" y="0" width="1128" height="76" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="20" y="26" style="font-size:14px;fill:#7DD3FC;font-weight:700">判定步骤</text>
+    <text x="20" y="48" class="body"><tspan style="fill:#34D399;font-weight:600">1.</tspan> 字面量来自常量池 → 硬编码   <tspan style="fill:#38BDF8;font-weight:600">2.</tspan> 堆栈含 OkHttp/HTTP → 服务器返回</text>
+    <text x="20" y="66" class="body"><tspan style="fill:#A78BFA;font-weight:600">3.</tspan> 堆栈含 SecretKeyFactory → 密码派生   <tspan style="fill:#FBBF24;font-weight:600">4.</tspan> 堆栈含 deviceId/IMEI → 设备特征派生</text>
+  </g>
+</svg>

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 720" width="1200" height="720"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .card-title { font-size: 20px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .step-title { font-size: 16px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .body { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .label { font-size: 12px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.3px; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-keyword { fill: #F472B6; }
+    .code-string { fill: #FCD34D; }
+    .code-type { fill: #A5F3FC; }
+    .code-out { fill: #86EFAC; }
+    .code-comment { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; fill: #64748B; dominant-baseline: central; font-style: italic; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="720" fill="url(#canvasBg)"/>
+
+  <!-- Title -->
+  <text x="600" y="42" class="title-main">构造函数 Hook<tspan class="title-accent"> · </tspan>$init 与内部类命名</text>
+  <text x="600" y="72" class="subtitle">观察对象的诞生 · 看懂 <tspan style="font-family:'SF Mono','Menlo',monospace; fill:#A5F3FC">Outer$Inner</tspan> 这样的怪名字</text>
+
+  <!-- ============ LEFT: $init Hook 工作流（cyan） ============ -->
+  <g transform="translate(36, 100)">
+    <rect x="0" y="0" width="552" height="580" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="552" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="552" height="4" fill="#38BDF8"/>
+
+    <!-- card title -->
+    <circle cx="30" cy="40" r="14" fill="#38BDF8"/>
+    <text x="30" y="40" style="font-family:'SF Mono','Menlo',monospace; font-size:14px; font-weight:800; fill:#0F172A; text-anchor:middle; dominant-baseline:central">A</text>
+    <text x="56" y="40" class="card-title">构造函数 Hook · $init</text>
+
+    <!-- subtitle -->
+    <text x="30" y="74" class="body" style="fill:#7DD3FC">Frida 用 <tspan style="font-family:'SF Mono','Menlo',monospace">$init</tspan> 替代字节码里的 &lt;init&gt; 写法</text>
+
+    <!-- step 1: new Foo() -->
+    <g transform="translate(30, 110)">
+      <rect x="0" y="0" width="492" height="58" rx="8" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="14" y="20" class="label">① 调用方</text>
+      <text x="14" y="42" class="code"><tspan class="code-keyword">new</tspan> <tspan class="code-type">Request</tspan>(url, method, body)  <tspan class="code-comment">// App 创建对象</tspan></text>
+    </g>
+
+    <!-- arrow 1 -->
+    <line x1="276" y1="172" x2="276" y2="200" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrow-cyan)"/>
+
+    <!-- step 2: Frida $init implementation -->
+    <g transform="translate(30, 204)">
+      <rect x="0" y="0" width="492" height="160" rx="8" fill="#0C2B44" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="14" y="22" class="label" style="fill:#7DD3FC">② Frida 拦截 · 替换 $init.implementation</text>
+      <rect x="14" y="38" width="464" height="108" rx="6" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="28" y="58" class="code"><tspan class="code-type">Java.use</tspan>(<tspan class="code-string">"okhttp3.Request"</tspan>).<tspan class="code-keyword">$init</tspan>.implementation =</text>
+      <text x="28" y="80" class="code">  <tspan class="code-keyword">function</tspan>(url, method, body) {</text>
+      <text x="28" y="100" class="code">    console.log(<tspan class="code-string">"Request: "</tspan> + url);</text>
+      <text x="28" y="120" class="code">    <tspan class="code-keyword">return</tspan> <tspan class="code-keyword">this</tspan>.$init(url, method, body);</text>
+      <text x="28" y="138" class="code">  };  <tspan class="code-comment">// 必须 return this.$init(原参) 调用原构造</tspan></text>
+    </g>
+
+    <!-- arrow 2 -->
+    <line x1="276" y1="368" x2="276" y2="396" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrow-cyan)"/>
+
+    <!-- step 3: object created -->
+    <g transform="translate(30, 400)">
+      <rect x="0" y="0" width="492" height="58" rx="8" fill="#0F2A1F" stroke="#34D399" stroke-width="1.2"/>
+      <text x="14" y="20" class="label" style="fill:#6EE7B7">③ 结果</text>
+      <text x="14" y="42" class="body" style="fill:#86EFAC">对象初始化完成 ✓  ·  已捕获参数  ·  App 行为不变</text>
+    </g>
+
+    <!-- key reminders -->
+    <g transform="translate(30, 478)">
+      <text x="0" y="0" class="label">关键要点</text>
+      <rect x="0" y="14" width="492" height="78" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="14" y="34" class="body"><tspan style="fill:#FBBF24; font-weight:600">·</tspan> $init 对应字节码里的 &lt;init&gt;（Frida 用 $ 替代尖括号）</text>
+      <text x="14" y="56" class="body"><tspan style="fill:#FBBF24; font-weight:600">·</tspan> 必须 return this.$init(...)，否则原构造不执行</text>
+      <text x="14" y="78" class="body"><tspan style="fill:#FBBF24; font-weight:600">·</tspan> 多个重载用 .overload("java.lang.String", ...) 区分</text>
+    </g>
+  </g>
+
+  <!-- ============ RIGHT: 内部类命名规则（violet） ============ -->
+  <g transform="translate(612, 100)">
+    <rect x="0" y="0" width="552" height="580" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="552" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="552" height="4" fill="#A78BFA"/>
+
+    <!-- card title -->
+    <circle cx="30" cy="40" r="14" fill="#A78BFA"/>
+    <text x="30" y="40" style="font-family:'SF Mono','Menlo',monospace; font-size:14px; font-weight:800; fill:#0F172A; text-anchor:middle; dominant-baseline:central">B</text>
+    <text x="56" y="40" class="card-title">内部类命名规则</text>
+
+    <text x="30" y="74" class="body" style="fill:#C4B5FD">字节码里用 <tspan style="font-family:'SF Mono','Menlo',monospace">$</tspan> 拼接，Frida 写法严格跟字节码一致</text>
+
+    <!-- Rule 1: 命名内部类 -->
+    <g transform="translate(30, 110)">
+      <rect x="0" y="0" width="492" height="100" rx="8" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="100" rx="2" fill="#A78BFA"/>
+      <text x="18" y="22" class="step-title">① 命名内部类 / 静态内部类</text>
+      <text x="18" y="48" class="code"><tspan class="code-comment">// Java 源码</tspan>   <tspan class="code-keyword">class</tspan> <tspan class="code-type">Outer</tspan> { <tspan class="code-keyword">class</tspan> <tspan class="code-type">Inner</tspan> { } }</text>
+      <text x="18" y="72" class="body" style="fill:#94A3B8">Frida 用：</text>
+      <text x="92" y="72" class="code"><tspan class="code-type">Java.use</tspan>(<tspan class="code-string">"com.x.Outer$Inner"</tspan>)</text>
+      <text x="18" y="90" class="body" style="fill:#FB7185">✗ 错误写法：</text>
+      <text x="118" y="90" class="code" style="fill:#FB7185">"com.x.Outer.Inner"</text>
+    </g>
+
+    <!-- Rule 2: 匿名类 -->
+    <g transform="translate(30, 224)">
+      <rect x="0" y="0" width="492" height="118" rx="8" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="118" rx="2" fill="#A78BFA"/>
+      <text x="18" y="22" class="step-title">② 匿名类 · 按定义顺序编号</text>
+      <text x="18" y="46" class="code"><tspan class="code-comment">// 同一个 Outer 中的多个匿名 listener / Runnable</tspan></text>
+      <text x="18" y="66" class="code"><tspan class="code-type">Outer</tspan>$<tspan class="code-out">1</tspan>  <tspan class="code-comment">// 第 1 个匿名类</tspan></text>
+      <text x="18" y="84" class="code"><tspan class="code-type">Outer</tspan>$<tspan class="code-out">2</tspan>  <tspan class="code-comment">// 第 2 个匿名类</tspan></text>
+      <text x="18" y="106" class="body" style="fill:#FBBF24">⚠ 编译后顺序可能受混淆 / 重构影响，需用 enumerateLoadedClasses 枚举</text>
+    </g>
+
+    <!-- Rule 3: 局部类 -->
+    <g transform="translate(30, 356)">
+      <rect x="0" y="0" width="492" height="80" rx="8" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="80" rx="2" fill="#A78BFA"/>
+      <text x="18" y="22" class="step-title">③ 方法内部局部类</text>
+      <text x="18" y="46" class="code"><tspan class="code-comment">// void run() { class MyTask { } }</tspan></text>
+      <text x="18" y="66" class="code"><tspan class="code-type">Outer</tspan>$<tspan class="code-out">1</tspan><tspan class="code-type">MyTask</tspan>  <tspan class="code-comment">// 编号 + 类名拼接</tspan></text>
+    </g>
+
+    <!-- Rule 4: 嵌套 -->
+    <g transform="translate(30, 450)">
+      <rect x="0" y="0" width="492" height="78" rx="8" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="78" rx="2" fill="#A78BFA"/>
+      <text x="18" y="22" class="step-title">④ 多层嵌套 · 用多个 $</text>
+      <text x="18" y="46" class="code"><tspan class="code-comment">// class A { class B { class C { } } }</tspan></text>
+      <text x="18" y="66" class="code"><tspan class="code-type">A</tspan>$<tspan class="code-type">B</tspan>$<tspan class="code-type">C</tspan>  <tspan class="code-comment">// 一层一个 $，从外到内</tspan></text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="704" class="footer-text"><tspan class="footer-em">速记：</tspan>$init = 构造函数；$Inner / $1 / $1Local = 内部类层级 — 看到 <tspan style="font-family:'SF Mono','Menlo',monospace; fill:#A78BFA">$</tspan> 就别用 <tspan style="font-family:'SF Mono','Menlo',monospace; fill:#A78BFA">.</tspan></text>
+</svg>

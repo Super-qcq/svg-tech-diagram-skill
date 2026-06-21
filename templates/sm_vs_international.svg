@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 760" width="1200" height="760"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-eq" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main { font-size: 26px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .col-title { font-size: 18px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; text-anchor: middle; }
+    .label { font-size: 12px; fill: #94A3B8; dominant-baseline: central; font-weight: 600; letter-spacing: 0.3px; }
+    .body { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-type { fill: #A5F3FC; }
+    .code-string { fill: #FCD34D; }
+    .algo-name { font-size: 22px; font-weight: 800; dominant-baseline: central; text-anchor: middle; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="760" fill="url(#canvasBg)"/>
+
+  <text x="600" y="42" class="title-main">国密 vs 国际算法<tspan class="title-accent"> · </tspan>对照表</text>
+  <text x="600" y="72" class="subtitle">金融 / 政务 / 银行 App 必备 — SM4/SM3/SM2 与 AES/SHA-256/ECDSA 一一对应</text>
+
+  <!-- Column headers -->
+  <g transform="translate(36, 100)">
+    <rect x="0" y="0" width="500" height="48" rx="10" fill="#0C2B44" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="250" y="22" class="col-title" style="fill:#7DD3FC">国密(GM/T)</text>
+    <text x="250" y="40" class="body" style="text-anchor:middle;font-size:12px;fill:#94A3B8">中国国家密码管理局标准</text>
+  </g>
+  <text x="600" y="124" class="body" style="text-anchor:middle;font-weight:700;fill:#94A3B8;font-size:18px">≈</text>
+  <g transform="translate(664, 100)">
+    <rect x="0" y="0" width="500" height="48" rx="10" fill="#0C2B44" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="250" y="22" class="col-title" style="fill:#7DD3FC">国际算法</text>
+    <text x="250" y="40" class="body" style="text-anchor:middle;font-size:12px;fill:#94A3B8">NIST / ISO 标准</text>
+  </g>
+
+  <!-- Row 1: SM4 ≈ AES -->
+  <g transform="translate(36, 164)">
+    <!-- left: SM4 (Cyan,与右侧 AES 对齐) -->
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#38BDF8"/>
+    <text x="60" y="44" class="algo-name" style="fill:#38BDF8">SM4</text>
+    <text x="120" y="36" class="body" style="font-weight:700">分组密码 · 对称加密</text>
+    <text x="120" y="56" class="body" style="font-size:12px;fill:#7DD3FC">128 位密钥 · 128 位分组</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#1E3A5F" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">Cipher</tspan>.getInstance(<tspan class="code-string">"SM4/CBC/PKCS5Padding"</tspan>)</text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ 走 JCE 路径,第 12 篇 Cipher Hook 已自动覆盖</text>
+
+    <!-- center "≈" -->
+  </g>
+  <text x="600" y="248" class="body" style="text-anchor:middle;font-weight:700;fill:#94A3B8;font-size:22px">≈</text>
+
+  <g transform="translate(664, 164)">
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#38BDF8"/>
+    <text x="60" y="44" class="algo-name" style="fill:#38BDF8">AES</text>
+    <text x="120" y="36" class="body" style="font-weight:700">分组密码 · 对称加密</text>
+    <text x="120" y="56" class="body" style="font-size:12px;fill:#7DD3FC">128/192/256 位密钥</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#1E3A5F" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">Cipher</tspan>.getInstance(<tspan class="code-string">"AES/CBC/PKCS5Padding"</tspan>)</text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ 业务最常用,登录密码 / 配置加密首选</text>
+  </g>
+
+  <!-- Row 2: SM3 ≈ SHA-256 -->
+  <g transform="translate(36, 340)">
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#A78BFA"/>
+    <text x="60" y="44" class="algo-name" style="fill:#A78BFA">SM3</text>
+    <text x="120" y="36" class="body" style="font-weight:700">哈希 · 不可逆摘要</text>
+    <text x="120" y="56" class="body" style="font-size:12px;fill:#C4B5FD">输出 256 位 · 32 字节</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#3B1D7A" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">MessageDigest</tspan>.getInstance(<tspan class="code-string">"SM3"</tspan>) <tspan class="code-string">// 需 BC Provider</tspan></text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ 国密签名场景中常配合 SM2 使用</text>
+  </g>
+  <text x="600" y="424" class="body" style="text-anchor:middle;font-weight:700;fill:#94A3B8;font-size:22px">≈</text>
+
+  <g transform="translate(664, 340)">
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#A78BFA"/>
+    <text x="80" y="44" class="algo-name" style="fill:#A78BFA;font-size:20px">SHA-256</text>
+    <text x="180" y="36" class="body" style="font-weight:700">哈希 · 不可逆摘要</text>
+    <text x="180" y="56" class="body" style="font-size:12px;fill:#C4B5FD">SHA-2 家族,输出 256 位</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#3B1D7A" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#3B1D7A" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">MessageDigest</tspan>.getInstance(<tspan class="code-string">"SHA-256"</tspan>)</text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ 国际场景默认哈希,文件校验 / 签名 / API 防伪</text>
+  </g>
+
+  <!-- Row 3: SM2 ≈ ECDSA / RSA -->
+  <g transform="translate(36, 516)">
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#34D399"/>
+    <text x="60" y="44" class="algo-name" style="fill:#34D399">SM2</text>
+    <text x="120" y="36" class="body" style="font-weight:700">非对称 · 加密 + 签名</text>
+    <text x="120" y="56" class="body" style="font-size:12px;fill:#6EE7B7">基于椭圆曲线密码学 (ECC)</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#052E1A" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#052E1A" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">Signature</tspan>.getInstance(<tspan class="code-string">"SM3withSM2"</tspan>) / <tspan class="code-type">Cipher</tspan>("SM2")</text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ 移动银行 / 数字证书签发 / 数字身份认证</text>
+  </g>
+  <text x="600" y="600" class="body" style="text-anchor:middle;font-weight:700;fill:#94A3B8;font-size:22px">≈</text>
+
+  <g transform="translate(664, 516)">
+    <rect x="0" y="0" width="500" height="160" rx="12" fill="#0F2A1F" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="500" height="5" rx="12" fill="#34D399"/>
+    <text x="80" y="44" class="algo-name" style="fill:#34D399;font-size:18px">ECDSA / RSA</text>
+    <text x="200" y="36" class="body" style="font-weight:700">非对称 · 签名 / 加密</text>
+    <text x="200" y="56" class="body" style="font-size:12px;fill:#6EE7B7">ECDSA(签名) · RSA(签名+加密)</text>
+    <line x1="20" y1="74" x2="480" y2="74" stroke="#052E1A" stroke-width="1"/>
+
+    <text x="20" y="96" class="label">JCE 调用</text>
+    <rect x="20" y="108" width="460" height="22" rx="4" fill="#020617" stroke="#052E1A" stroke-width="1"/>
+    <text x="34" y="123" class="code" style="font-size:11px"><tspan class="code-type">Signature</tspan>.getInstance(<tspan class="code-string">"SHA256withECDSA"</tspan>)</text>
+    <text x="20" y="146" class="body" style="font-size:11px;fill:#94A3B8">→ HTTPS 证书 / iOS 数字签名 / OAuth 等场景</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(36, 696)">
+    <rect x="0" y="0" width="1128" height="50" rx="12" fill="#0F1E2E" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="20" y="20" style="font-size:13px;fill:#7DD3FC;font-weight:700">两条 Hook 路径</text>
+    <text x="20" y="40" class="body" style="font-size:12px"><tspan style="fill:#86EFAC">·</tspan> JCE 路径 → 第 12 篇 Cipher / MessageDigest Hook 自动覆盖    <tspan style="fill:#FBBF24">·</tspan> 直接 BouncyCastle API → 需 Hook SM4Engine / SM3Digest 等底层类</text>
+  </g>
+</svg>

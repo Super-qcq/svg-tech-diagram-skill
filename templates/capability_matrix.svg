@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 920" width="1200" height="920"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .title-main   { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle     { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .row-label    { font-size: 13px; fill: #F1F5F9; font-weight: 700; dominant-baseline: central; }
+    .row-sub      { font-size: 11px; fill: #94A3B8; dominant-baseline: central; }
+    .col-name     { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .col-sub      { font-size: 11px; text-anchor: middle; dominant-baseline: central; fill: #94A3B8; }
+    .cell-text    { font-size: 12px; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .cell-sym     { font-size: 26px; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .cell-detail  { font-size: 10px; text-anchor: middle; dominant-baseline: central; fill: #94A3B8; }
+    .legend-text  { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-text  { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-em    { fill: #38BDF8; font-weight: 600; }
+  </style>
+  <rect width="1200" height="920" fill="url(#canvasBg)"/>
+
+  <!-- title -->
+  <text x="600" y="42" class="title-main">能力矩阵 <tspan class="title-accent">·</tspan> 你能做什么取决于你选了谁</text>
+  <text x="600" y="72" class="subtitle">行 = Backend, 列 = 8 项关键能力, 一目了然知道选谁牺牲了什么</text>
+
+  <!-- Matrix container -->
+  <g transform="translate(40, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="1120" height="640" rx="12"
+          fill="#0F1E2E" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="1120" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="1120" height="4" fill="#38BDF8"/>
+
+    <!-- Column header bar -->
+    <rect x="0" y="14" width="1120" height="80" fill="#1E293B"/>
+
+    <!-- Row label column header -->
+    <text x="120" y="46" class="col-name" style="fill:#F1F5F9">Backend \ 能力</text>
+
+    <!-- Column headers (8 columns) -->
+    <!-- left col: 240 wide for backend names -->
+    <!-- 8 cols * 110 = 880, total 240+880=1120 -->
+    <g transform="translate(240, 0)">
+      <text x="55" y="42" class="col-name" style="fill:#38BDF8">指令 Hook</text>
+      <text x="55" y="62" class="col-sub">CodeHook</text>
+
+      <text x="165" y="42" class="col-name" style="fill:#38BDF8">内存监控</text>
+      <text x="165" y="62" class="col-sub">Read/WriteHook</text>
+
+      <text x="275" y="42" class="col-name" style="fill:#38BDF8">Trace</text>
+      <text x="275" y="62" class="col-sub">指令追踪</text>
+
+      <text x="385" y="42" class="col-name" style="fill:#A78BFA">多线程</text>
+      <text x="385" y="62" class="col-sub">JNI_OnLoad</text>
+
+      <text x="495" y="42" class="col-name" style="fill:#FBBF24">macOS</text>
+      <text x="495" y="62" class="col-sub">M 系列</text>
+
+      <text x="605" y="42" class="col-name" style="fill:#FBBF24">Linux x86</text>
+      <text x="605" y="62" class="col-sub">通用服务器</text>
+
+      <text x="715" y="42" class="col-name" style="fill:#FBBF24">Linux ARM</text>
+      <text x="715" y="62" class="col-sub">Graviton 等</text>
+
+      <text x="825" y="42" class="col-name" style="fill:#34D399">性能</text>
+      <text x="825" y="62" class="col-sub">vs Unicorn</text>
+    </g>
+
+    <line x1="0" y1="94" x2="1120" y2="94" stroke="#334155" stroke-width="1.4"/>
+    <line x1="240" y1="14" x2="240" y2="630" stroke="#334155" stroke-width="0.8"/>
+
+    <!-- Row 1: Unicorn (rose) -->
+    <g transform="translate(0, 94)">
+      <rect x="0" y="0" width="240" height="108" fill="#260B13"/>
+      <rect x="0" y="0" width="5" height="108" fill="#FB7185"/>
+      <text x="20" y="38" class="row-label" style="fill:#FB7185">Unicorn</text>
+      <text x="20" y="62" class="row-sub">QEMU 2.x · 解释执行</text>
+      <text x="20" y="86" class="row-sub">最早的 Backend</text>
+
+      <g transform="translate(240, 54)">
+        <text x="55"  y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="165" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="275" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="385" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="385" y="18" class="cell-detail">不支持</text>
+        <text x="495" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="605" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="715" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="825" y="0" class="cell-text" fill="#FCA5A5">1x</text>
+        <text x="825" y="18" class="cell-detail">基准</text>
+      </g>
+    </g>
+
+    <!-- Row 2: Unicorn2 (cyan) -->
+    <g transform="translate(0, 202)">
+      <rect x="0" y="0" width="240" height="108" fill="#0F1E2E"/>
+      <rect x="0" y="0" width="5" height="108" fill="#38BDF8"/>
+      <text x="20" y="38" class="row-label" style="fill:#38BDF8">Unicorn2 ★</text>
+      <text x="20" y="62" class="row-sub">QEMU 5.x · 协作多线程</text>
+      <text x="20" y="86" class="row-sub">日常分析默认推荐</text>
+
+      <g transform="translate(240, 54)">
+        <text x="55"  y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="165" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="275" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="385" y="0" class="cell-sym" fill="#FCD34D">◐</text>
+        <text x="385" y="18" class="cell-detail">协作式</text>
+        <text x="495" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="605" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="715" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="825" y="0" class="cell-text" fill="#7DD3FC">1.2x</text>
+        <text x="825" y="18" class="cell-detail">略快</text>
+      </g>
+    </g>
+
+    <!-- Row 3: Dynarmic (emerald) -->
+    <g transform="translate(0, 310)">
+      <rect x="0" y="0" width="240" height="108" fill="#0A1F14"/>
+      <rect x="0" y="0" width="5" height="108" fill="#34D399"/>
+      <text x="20" y="38" class="row-label" style="fill:#34D399">Dynarmic</text>
+      <text x="20" y="62" class="row-sub">JIT 重编译</text>
+      <text x="20" y="86" class="row-sub">高并发生产首选</text>
+
+      <g transform="translate(240, 54)">
+        <text x="55"  y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="165" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="275" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="385" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="495" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="605" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="715" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="825" y="0" class="cell-text" fill="#6EE7B7">~ 40x</text>
+        <text x="825" y="18" class="cell-detail">JIT 加速</text>
+      </g>
+    </g>
+
+    <!-- Row 4: HypervisorBackend (amber) -->
+    <g transform="translate(0, 418)">
+      <rect x="0" y="0" width="240" height="108" fill="#2A1F08"/>
+      <rect x="0" y="0" width="5" height="108" fill="#FBBF24"/>
+      <text x="20" y="38" class="row-label" style="fill:#FBBF24">Hypervisor</text>
+      <text x="20" y="62" class="row-sub">Hypervisor.framework</text>
+      <text x="20" y="86" class="row-sub">M 芯片开发机加速</text>
+
+      <g transform="translate(240, 54)">
+        <text x="55"  y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="165" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="275" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="385" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="495" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="495" y="18" class="cell-detail">仅 M 系列</text>
+        <text x="605" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="715" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="825" y="0" class="cell-text" fill="#FCD34D">~ 80x</text>
+        <text x="825" y="18" class="cell-detail">近原生</text>
+      </g>
+    </g>
+
+    <!-- Row 5: KVM (violet) -->
+    <g transform="translate(0, 526)">
+      <rect x="0" y="0" width="240" height="104" fill="#1F1240"/>
+      <rect x="0" y="0" width="5" height="104" fill="#A78BFA"/>
+      <text x="20" y="38" class="row-label" style="fill:#A78BFA">KVM</text>
+      <text x="20" y="62" class="row-sub">/dev/kvm · 内核虚拟化</text>
+      <text x="20" y="86" class="row-sub">ARM 服务器最高吞吐</text>
+
+      <g transform="translate(240, 52)">
+        <text x="55"  y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="165" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="275" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="385" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="495" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="605" y="0" class="cell-sym" fill="#FCA5A5">×</text>
+        <text x="715" y="0" class="cell-sym" fill="#6EE7B7">✓</text>
+        <text x="715" y="18" class="cell-detail">含 ARM32</text>
+        <text x="825" y="0" class="cell-text" fill="#C4B5FD">~ 80x</text>
+        <text x="825" y="18" class="cell-detail">近原生</text>
+      </g>
+    </g>
+
+    <!-- column dividers -->
+    <g stroke="#1E293B" stroke-width="0.6">
+      <line x1="350" y1="94" x2="350" y2="630"/>
+      <line x1="460" y1="94" x2="460" y2="630"/>
+      <line x1="570" y1="94" x2="570" y2="630"/>
+      <line x1="680" y1="94" x2="680" y2="630"/>
+      <line x1="790" y1="94" x2="790" y2="630"/>
+      <line x1="900" y1="94" x2="900" y2="630"/>
+      <line x1="1010" y1="94" x2="1010" y2="630"/>
+    </g>
+    <!-- row dividers -->
+    <g stroke="#1E293B" stroke-width="0.6">
+      <line x1="0" y1="202" x2="1120" y2="202"/>
+      <line x1="0" y1="310" x2="1120" y2="310"/>
+      <line x1="0" y1="418" x2="1120" y2="418"/>
+      <line x1="0" y1="526" x2="1120" y2="526"/>
+    </g>
+  </g>
+
+  <!-- ============ Legend ============ -->
+  <g transform="translate(40, 770)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="1120" height="60" rx="10"
+          fill="#0F1E2E" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="22" class="row-sub" style="font-size:13px; fill:#F1F5F9; font-weight:700">图例</text>
+
+    <text x="80" y="42" class="cell-sym" fill="#6EE7B7" style="text-anchor:start">✓</text>
+    <text x="112" y="42" class="legend-text">完整支持</text>
+
+    <text x="232" y="42" class="cell-sym" fill="#FCD34D" style="text-anchor:start">◐</text>
+    <text x="264" y="42" class="legend-text">部分 / 受限</text>
+
+    <text x="388" y="42" class="cell-sym" fill="#FCA5A5" style="text-anchor:start">×</text>
+    <text x="416" y="42" class="legend-text">不支持</text>
+
+    <text x="500" y="42" class="legend-text" style="fill:#94A3B8">x ARM32: 仅 Hypervisor 不支持 32 位 SO</text>
+    <text x="820" y="42" class="legend-text" style="fill:#94A3B8">x 性能为同 SO 调用耗时倒数比</text>
+  </g>
+
+  <!-- ============ takeaway ============ -->
+  <text x="600" y="870" class="footer-text" text-anchor="middle">
+    <tspan class="footer-em">观察规律: </tspan>三类自省能力同生同死, 后三个 Backend 牺牲它们换来 30~80 倍性能
+  </text>
+  <text x="600" y="894" class="footer-text" text-anchor="middle" style="font-size:12px; fill:#94A3B8">
+    这不是工程缺陷, 而是 "观察必然干扰被观察对象" 的物理约束
+  </text>
+</svg>

@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 980" width="1200" height="980"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+  <style>
+    .title-main   { font-size: 24px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #38BDF8; }
+    .subtitle     { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .root-title   { font-size: 18px; fill: #F8FAFC; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .root-desc    { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .card-title   { font-size: 19px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .card-sub     { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .section-label{ font-size: 12px; fill: #94A3B8; font-weight: 600; letter-spacing: 0.5px; dominant-baseline: central; }
+    .body-text    { font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .code         { font-family: 'SF Mono','Menlo',monospace; font-size: 12px; fill: #E2E8F0; dominant-baseline: central; }
+    .code-comment { font-family: 'SF Mono','Menlo',monospace; font-size: 11px; fill: #64748B; font-style: italic; dominant-baseline: central; }
+    .code-kw      { fill: #F472B6; }
+    .code-str     { fill: #FCD34D; }
+    .code-type    { fill: #A5F3FC; }
+    .pill-txt     { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .step-num     { font-family: 'SF Mono','Menlo',monospace; font-size: 24px; font-weight: 800; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+    .footer-text  { font-size: 13px; fill: #CBD5E1; dominant-baseline: central; }
+    .footer-em    { fill: #38BDF8; font-weight: 600; }
+    .small        { font-size: 11px; fill: #94A3B8; dominant-baseline: central; }
+  </style>
+  <rect width="1200" height="980" fill="url(#canvasBg)"/>
+
+  <!-- title -->
+  <text x="600" y="42" class="title-main">JNI 取值工具箱 <tspan class="title-accent">·</tspan> 从真机拿到标准答案</text>
+  <text x="600" y="72" class="subtitle">按 "简单先用, 覆盖广度往上递进" 的顺序选工具, 不要一上来就上重武器</text>
+
+  <!-- Root: 需求入口 -->
+  <g transform="translate(340, 110)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="520" height="74" rx="12"
+          fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.6"/>
+    <rect x="0" y="0" width="4" height="74" rx="2" fill="#38BDF8"/>
+    <text x="260" y="26" class="root-title">需要一个真实的 Java 返回值</text>
+    <text x="260" y="54" class="root-desc">不能拍脑袋, 必须对得上真机, 否则签名算出来就是脏的</text>
+  </g>
+  <line x1="600" y1="184" x2="600" y2="214" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-down)"/>
+
+  <!-- 2x2 grid of tool cards -->
+  <!-- Tool 1: adb shell (Emerald, cheapest) -->
+  <g transform="translate(80, 220)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="520" height="290" rx="12"
+          fill="#0A2318" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="520" height="5" rx="12" fill="#34D399"/>
+    <rect x="0" y="3" width="520" height="4" fill="#34D399"/>
+
+    <circle cx="46" cy="48" r="24" fill="#34D399" filter="url(#softShadow)"/>
+    <text x="46" y="48" class="step-num">1</text>
+
+    <text x="84" y="38" class="card-title">adb shell</text>
+    <text x="84" y="60" class="card-sub">设备全局属性 · 最轻量</text>
+
+    <rect x="380" y="36" width="120" height="24" rx="12" fill="#0A2318" stroke="#34D399" stroke-width="0.9"/>
+    <text x="440" y="48" class="pill-txt" fill="#34D399">✓ 几秒搞定</text>
+
+    <line x1="20" y1="90" x2="500" y2="90" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="108" class="section-label">适用场景</text>
+    <text x="20" y="128" class="body-text">Build 全家桶 · 屏幕分辨率 · 运营商 · SDK 版本</text>
+
+    <text x="20" y="152" class="section-label">常用命令</text>
+    <rect x="20" y="166" width="480" height="82" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="182" class="code-comment"># 设备型号 / 厂商</text>
+    <text x="32" y="200" class="code">adb shell getprop <tspan class="code-str">ro.product.model</tspan></text>
+    <text x="32" y="218" class="code">adb shell getprop <tspan class="code-str">ro.build.version.release</tspan></text>
+    <text x="32" y="236" class="code-comment"># 屏幕参数</text>
+
+    <rect x="20" y="258" width="480" height="22" rx="4" fill="#0A2318" opacity="0.5"/>
+    <text x="260" y="269" class="footer-text" text-anchor="middle" style="font-size:12px">
+      <tspan fill="#34D399" font-weight="600">局限: </tspan>拿不到权限字段 (IMEI) 和 App 内部状态
+    </text>
+  </g>
+
+  <!-- Tool 2: Frida (Amber) -->
+  <g transform="translate(600, 220)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="520" height="290" rx="12"
+          fill="#2A1F08" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="520" height="5" rx="12" fill="#FBBF24"/>
+    <rect x="0" y="3" width="520" height="4" fill="#FBBF24"/>
+
+    <circle cx="46" cy="48" r="24" fill="#FBBF24" filter="url(#softShadow)"/>
+    <text x="46" y="48" class="step-num">2</text>
+
+    <text x="84" y="38" class="card-title">Frida hook</text>
+    <text x="84" y="60" class="card-sub">单方法动态抓真值 · 精确可控</text>
+
+    <rect x="380" y="36" width="120" height="24" rx="12" fill="#2A1F08" stroke="#FBBF24" stroke-width="0.9"/>
+    <text x="440" y="48" class="pill-txt" fill="#FBBF24">✓ 单点精准</text>
+
+    <line x1="20" y1="90" x2="500" y2="90" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="108" class="section-label">适用场景</text>
+    <text x="20" y="128" class="body-text">digest 结果 · 签名字节 · API Key · 混淆字段</text>
+
+    <text x="20" y="152" class="section-label">两种模式</text>
+    <rect x="20" y="166" width="480" height="82" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="182" class="code-comment">// A. Hook 法 · 被动等 App 调</text>
+    <text x="32" y="200" class="code"><tspan class="code-type">Java.use</tspan>(klass).m.implementation = ...</text>
+    <text x="32" y="218" class="code-comment">// B. 主动 Call · 不等调用, 直接拿 Context 调</text>
+    <text x="32" y="236" class="code">currentApplication().<tspan class="code-type">getPackageInfo</tspan>(pkg, <tspan class="code-str">64</tspan>)</text>
+
+    <rect x="20" y="258" width="480" height="22" rx="4" fill="#2A1F08" opacity="0.5"/>
+    <text x="260" y="269" class="footer-text" text-anchor="middle" style="font-size:12px">
+      <tspan fill="#FBBF24" font-weight="600">局限: </tspan>一次一个, 要补 30 个字段会很累
+    </text>
+  </g>
+
+  <!-- Tool 3: r0tracer (Violet) -->
+  <g transform="translate(80, 530)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="520" height="290" rx="12"
+          fill="#1F1745" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="520" height="5" rx="12" fill="#A78BFA"/>
+    <rect x="0" y="3" width="520" height="4" fill="#A78BFA"/>
+
+    <circle cx="46" cy="48" r="24" fill="#A78BFA" filter="url(#softShadow)"/>
+    <text x="46" y="48" class="step-num">3</text>
+
+    <text x="84" y="38" class="card-title">r0tracer 批量</text>
+    <text x="84" y="60" class="card-sub">一次抓整个类 / 整个包的方法和字段</text>
+
+    <rect x="380" y="36" width="120" height="24" rx="12" fill="#1F1745" stroke="#A78BFA" stroke-width="0.9"/>
+    <text x="440" y="48" class="pill-txt" fill="#A78BFA">◆ 批量摸底</text>
+
+    <line x1="20" y1="90" x2="500" y2="90" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="108" class="section-label">适用场景</text>
+    <text x="20" y="128" class="body-text">Build · TelephonyManager 等几十个字段一起补</text>
+
+    <text x="20" y="152" class="section-label">配置示例</text>
+    <rect x="20" y="166" width="480" height="82" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="182" class="code-comment">// 批量 trace 一个类的所有方法 + 字段</text>
+    <text x="32" y="200" class="code"><tspan class="code-type">classMethodsTracer</tspan>(<tspan class="code-str">"android.telephony.TelephonyManager"</tspan>);</text>
+    <text x="32" y="218" class="code-comment">// 或整包一起走</text>
+    <text x="32" y="236" class="code"><tspan class="code-type">classAllMethodsTracer</tspan>(<tspan class="code-str">"android.os.Build"</tspan>);</text>
+
+    <rect x="20" y="258" width="480" height="22" rx="4" fill="#1F1745" opacity="0.5"/>
+    <text x="260" y="269" class="footer-text" text-anchor="middle" style="font-size:12px">
+      <tspan fill="#A78BFA" font-weight="600">技巧: </tspan>注释掉 backtrace 打印, 输出更清爽
+    </text>
+  </g>
+
+  <!-- Tool 4: jnitrace (Cyan) -->
+  <g transform="translate(600, 530)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="520" height="290" rx="12"
+          fill="#0F1E2E" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="0" width="520" height="5" rx="12" fill="#38BDF8"/>
+    <rect x="0" y="3" width="520" height="4" fill="#38BDF8"/>
+
+    <circle cx="46" cy="48" r="24" fill="#38BDF8" filter="url(#softShadow)"/>
+    <text x="46" y="48" class="step-num">4</text>
+
+    <text x="84" y="38" class="card-title">jnitrace</text>
+    <text x="84" y="60" class="card-sub">从 JNI 边界看 SO 的视角 · 直接抓签名</text>
+
+    <rect x="380" y="36" width="120" height="24" rx="12" fill="#082F49" stroke="#38BDF8" stroke-width="0.9"/>
+    <text x="440" y="48" class="pill-txt" fill="#38BDF8">◆ 看到签名</text>
+
+    <line x1="20" y1="90" x2="500" y2="90" stroke="#1E293B" stroke-width="1"/>
+
+    <text x="20" y="108" class="section-label">适用场景</text>
+    <text x="20" y="128" class="body-text">GetMethodID 反射签名 · RegisterNatives 动态注册</text>
+
+    <text x="20" y="152" class="section-label">输出样例</text>
+    <rect x="20" y="166" width="480" height="82" rx="6" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+    <text x="32" y="182" class="code">env-&gt;<tspan class="code-type">FindClass</tspan>(<tspan class="code-str">"android/os/Build"</tspan>)</text>
+    <text x="32" y="200" class="code">env-&gt;<tspan class="code-type">GetMethodID</tspan>(cls, <tspan class="code-str">"getDeviceId"</tspan>,</text>
+    <text x="32" y="218" class="code">           <tspan class="code-str">"()Ljava/lang/String;"</tspan>)</text>
+    <text x="32" y="236" class="code">env-&gt;<tspan class="code-type">CallObjectMethod</tspan>(...) = <tspan class="code-str">"864394010105011"</tspan></text>
+
+    <rect x="20" y="258" width="480" height="22" rx="4" fill="#0F1E2E" opacity="0.5"/>
+    <text x="260" y="269" class="footer-text" text-anchor="middle" style="font-size:12px">
+      <tspan fill="#38BDF8" font-weight="600">局限: </tspan>只看 JNI 边界, 看不到 Java 方法内部
+    </text>
+  </g>
+
+  <!-- 底部 takeaway -->
+  <g transform="translate(80, 850)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="1040" height="96" rx="12"
+          fill="#0F1E2E" stroke="#38BDF8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="4" height="96" rx="2" fill="#38BDF8"/>
+    <text x="520" y="26" class="footer-text" text-anchor="middle" style="font-size:14px">
+      <tspan class="footer-em">工具选择原则: </tspan>覆盖广度从小到大, 成本从低到高
+    </text>
+    <text x="520" y="52" class="footer-text" text-anchor="middle">
+      <tspan fill="#34D399" font-weight="600">adb</tspan>
+      <tspan fill="#94A3B8"> → </tspan>
+      <tspan fill="#FBBF24" font-weight="600">Frida 单点</tspan>
+      <tspan fill="#94A3B8"> → </tspan>
+      <tspan fill="#A78BFA" font-weight="600">r0tracer 批量</tspan>
+      <tspan fill="#94A3B8"> → </tspan>
+      <tspan fill="#38BDF8" font-weight="600">jnitrace 看边界</tspan>
+      <tspan fill="#94A3B8"> → </tspan>
+      <tspan fill="#F472B6" font-weight="600">JADX 抄 Java 实现</tspan>
+    </text>
+    <text x="520" y="78" class="small" text-anchor="middle" style="font-size:12px">
+      实战: 先 jnitrace 摸清 SO 要哪些签名, 再用 r0tracer 批量抓这些类的返回值
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 690" width="1200" height="690"
+     font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A"/>
+      <stop offset="100%" style="stop-color:#1E293B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feOffset dx="0" dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/></marker>
+  </defs>
+  <style>
+    .title-main { font-size: 25px; fill: #F1F5F9; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .title-accent { fill: #A78BFA; }
+    .subtitle { font-size: 14px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .node-t { font-size: 16px; fill: #F8FAFC; font-weight: 700; dominant-baseline: central; }
+    .node-mono { font-family: 'SF Mono','Menlo',monospace; font-size: 13px; dominant-baseline: central; }
+    .node-d { font-size: 12px; fill: #CBD5E1; dominant-baseline: central; }
+    .tag { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .zone-name { font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .zone-sub { font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+    .zone-num { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .side { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .side-em { font-weight: 700; }
+    .step-t { font-size: 13px; fill: #E2E8F0; dominant-baseline: central; }
+    .footer-text { font-size: 13px; fill: #CBD5E1; text-anchor: middle; dominant-baseline: central; }
+    .footer-em { fill: #A78BFA; font-weight: 600; }
+  </style>
+  <rect width="1200" height="690" fill="url(#canvasBg)"/>
+
+  <text x="600" y="42" class="title-main">真凶追踪法<tspan class="title-accent"> · </tspan>从弹窗反查到检测数据源</text>
+  <text x="600" y="72" class="subtitle">hook 看得见的 UI 显示点，顺调用栈一路反查，直到藏在最底层的数据源</text>
+
+  <!-- ===================== PHASE TRAYS (背景分组，明确边界) ===================== -->
+  <!-- tray 1: 现象 (rose) -->
+  <rect x="50" y="110" width="760" height="92" rx="14" fill="#FB7185" fill-opacity="0.07" stroke="#FB7185" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="50" y="110" width="5" height="92" rx="2.5" fill="#FB7185"/>
+  <circle cx="112" cy="136" r="13" fill="#450A0A" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="112" y="136" class="zone-num" fill="#FDA4AF">1</text>
+  <text x="112" y="168" class="zone-name" fill="#FDA4AF">现象</text>
+
+  <!-- tray 2: 反查 (violet) -->
+  <rect x="50" y="218" width="760" height="308" rx="14" fill="#A78BFA" fill-opacity="0.07" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="50" y="218" width="5" height="308" rx="2.5" fill="#A78BFA"/>
+  <circle cx="112" cy="352" r="13" fill="#2E1065" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="112" y="352" class="zone-num" fill="#DDD6FE">2</text>
+  <text x="112" y="384" class="zone-name" fill="#C4B5FD">反查</text>
+  <text x="112" y="406" class="zone-sub" fill="#C4B5FD">顺栈往上</text>
+
+  <!-- tray 3: 数据源 (amber) -->
+  <rect x="50" y="542" width="760" height="92" rx="14" fill="#FBBF24" fill-opacity="0.07" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="50" y="542" width="5" height="92" rx="2.5" fill="#FBBF24"/>
+  <circle cx="112" cy="568" r="13" fill="#713F12" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="112" y="568" class="zone-num" fill="#FDE68A">3</text>
+  <text x="112" y="600" class="zone-name" fill="#FDE68A">数据源</text>
+
+  <!-- ===================== CHAIN NODES (x=180, width=610, 中线 x=485) ===================== -->
+  <!-- node 1: 弹窗 (rose, 现象) -->
+  <g transform="translate(180,124)">
+    <rect width="610" height="64" rx="10" fill="#2E1421" stroke="#FB7185" stroke-width="1.3" filter="url(#softShadow)"/>
+    <rect width="610" height="4" rx="10" fill="#FB7185"/>
+    <text x="20" y="27" class="node-t" fill="#FDA4AF">看得见：弹窗 Activity「注入风险」</text>
+    <text x="20" y="49" class="node-mono" fill="#FBA4B4">com.a.b.c.DECMsgDialog</text>
+  </g>
+  <line x1="485" y1="190" x2="485" y2="228" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrow-down)"/>
+
+  <!-- node 2 -->
+  <g transform="translate(180,232)">
+    <rect width="610" height="54" rx="10" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="20" y="22" class="node-t" style="font-size:15px">hook Instrumentation.execStartActivity 抓栈</text>
+    <text x="20" y="42" class="node-d">谁启动了这个 Activity？顺调用栈往上看</text>
+  </g>
+  <line x1="485" y1="286" x2="485" y2="302" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrow-down)"/>
+
+  <!-- node 3 -->
+  <g transform="translate(180,304)">
+    <rect width="610" height="54" rx="10" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="20" y="22" class="node-mono" fill="#DDD6FE" style="font-size:14px">MsgDialog.show → showMessage</text>
+    <text x="20" y="42" class="node-d">弹窗的直接调用者</text>
+  </g>
+  <line x1="485" y1="358" x2="485" y2="374" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrow-down)"/>
+
+  <!-- node 4 -->
+  <g transform="translate(180,376)">
+    <rect width="610" height="54" rx="10" fill="#2D1B3D" stroke="#334155" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="20" y="22" class="node-mono" fill="#DDD6FE" style="font-size:14px">CheckTask.onPostExecute</text>
+    <text x="20" y="42" class="node-d">周期轮询任务的回调，拿到结果后决定弹不弹</text>
+  </g>
+  <line x1="485" y1="430" x2="485" y2="446" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrow-down)"/>
+
+  <!-- node 5: 拦截点 (emerald) -->
+  <g transform="translate(180,448)">
+    <rect width="610" height="64" rx="10" fill="#0F2A1F" stroke="#34D399" stroke-width="1.4" filter="url(#softShadow)"/>
+    <rect width="610" height="4" rx="10" fill="#34D399"/>
+    <text x="20" y="27" class="node-mono" fill="#86EFAC" style="font-size:14px">getCheckResult(key)  →  0 / 1</text>
+    <text x="20" y="49" class="node-d">检测结果的总闸 —— <tspan fill="#6EE7B7" font-weight="700">伪装就拦在这（Tier A：return 0）</tspan></text>
+    <rect x="498" y="17" width="92" height="22" rx="11" fill="#052E1A" stroke="#34D399" stroke-width="1"/>
+    <text x="544" y="29" class="tag" fill="#6EE7B7">✓ 拦截点</text>
+  </g>
+  <line x1="485" y1="512" x2="485" y2="552" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrow-down)"/>
+
+  <!-- node 6: 数据源 (amber) -->
+  <g transform="translate(180,556)">
+    <rect width="610" height="64" rx="10" fill="#2A1F08" stroke="#FBBF24" stroke-width="1.3" filter="url(#softShadow)"/>
+    <rect width="610" height="4" rx="10" fill="#FBBF24"/>
+    <text x="20" y="27" class="node-t" fill="#FDE68A">真凶数据源：读 envc.push 文件</text>
+    <text x="20" y="49" class="node-d">16 字节 AES-128 密文，每次启动随机化</text>
+  </g>
+
+  <!-- ===================== RIGHT COLUMN ===================== -->
+  <!-- 通用套路卡（method card，填充右上空白） -->
+  <g transform="translate(840,110)">
+    <rect width="320" height="360" rx="14" fill="#2D1B3D" stroke="#4C1D95" stroke-width="1.2" filter="url(#softShadow)"/>
+    <rect width="320" height="4" rx="14" fill="#A78BFA"/>
+    <text x="20" y="32" class="node-t" fill="#DDD6FE">通用套路</text>
+    <text x="20" y="56" class="node-d">任何检测弹窗，都套这 6 步反查</text>
+
+    <circle cx="40" cy="96" r="13" fill="#450A0A" stroke="#FB7185" stroke-width="1.2"/>
+    <text x="40" y="96" class="zone-num" fill="#FDA4AF">1</text>
+    <text x="66" y="96" class="step-t">抓 UI 显示点（弹窗/Toast）</text>
+
+    <circle cx="40" cy="144" r="13" fill="#2E1065" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="40" y="144" class="zone-num" fill="#DDD6FE">2</text>
+    <text x="66" y="144" class="step-t">hook 它，dump Java 栈</text>
+
+    <circle cx="40" cy="192" r="13" fill="#2E1065" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="40" y="192" class="zone-num" fill="#DDD6FE">3</text>
+    <text x="66" y="192" class="step-t">顺栈反查触发链</text>
+
+    <circle cx="40" cy="240" r="13" fill="#052E1A" stroke="#34D399" stroke-width="1.2"/>
+    <text x="40" y="240" class="zone-num" fill="#6EE7B7">4</text>
+    <text x="66" y="240" class="step-t">定位检测函数（总闸）</text>
+
+    <circle cx="40" cy="288" r="13" fill="#713F12" stroke="#FBBF24" stroke-width="1.2"/>
+    <text x="40" y="288" class="zone-num" fill="#FDE68A">5</text>
+    <text x="66" y="288" class="step-t">找检测读取的数据源</text>
+
+    <circle cx="40" cy="336" r="13" fill="#052E1A" stroke="#34D399" stroke-width="1.2"/>
+    <text x="40" y="336" class="zone-num" fill="#6EE7B7">6</text>
+    <text x="66" y="336" class="step-t">在拦截点 / 源头伪装</text>
+  </g>
+
+  <!-- envc.push 旁注（连到 node6） -->
+  <line x1="790" y1="588" x2="840" y2="560" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <g transform="translate(840,488)">
+    <rect width="320" height="150" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="18" y="28" class="side side-em" fill="#FBBF24">envc.push 谁写的？</text>
+    <text x="18" y="54" class="side">写者用 raw syscall 绕过 libc，</text>
+    <text x="18" y="76" class="side">普通 hook 抓不到（见正文第 3 节）</text>
+    <text x="18" y="108" class="side" fill="#6EE7B7">但伪装不必解开它 ——</text>
+    <text x="18" y="130" class="side" fill="#6EE7B7">拦在第 ④ 步「拦截点」就够</text>
+  </g>
+
+  <!-- footer -->
+  <text x="430" y="662" class="footer-text"><tspan class="footer-em">现象在表层 · 真凶在底层 —— </tspan>伪装只需拦中间的「总闸」</text>
+</svg>
